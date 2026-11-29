@@ -41,11 +41,53 @@
   --sh1:0 1px 2px rgba(70,45,25,.06),0 6px 16px -8px rgba(70,45,25,.16);
   --sh2:0 2px 4px rgba(70,45,25,.05),0 22px 44px -20px rgba(70,45,25,.30);
   --ease:cubic-bezier(.2,.8,.2,1);
+  --peer:#F7F1E7; --rule:rgba(43,36,32,.78); --progTxt:#8A6A2E; --halo1:#F8EDD8; --halo2:#F1E1C3; --pauseBg:rgba(250,246,239,.94); --hover:#fff;
+  --sky1:#FAF6EF; --sky2:#FAF6EF; --sky3:#FAF6EF;
 }
+/* ---------- sky moods (follow the real sun over the chosen city) ---------- */
+html[data-sky=dawn]{--sky1:#E7DCEB;--sky2:#F5DCCF;--sky3:#FAF2E6;--halo1:#FBE9DC;--halo2:#F3D6C4}
+html[data-sky=day]{--sky1:#DCE7EC;--sky2:#EEF0EC;--sky3:#FAF6EF}
+html[data-sky=golden]{--sky1:#F3D3A8;--sky2:#F8E6CC;--sky3:#FAF4EA;--halo1:#FBEBD0;--halo2:#F2D5A6}
+html[data-sky=dusk]{--sky1:#8E83AE;--sky2:#D9A3A2;--sky3:#F4DDCB;--halo1:#F6E1D6;--halo2:#E9C3B8}
+html[data-sky=night]{
+  --sky1:#0E1229; --sky2:#191D3C; --sky3:#262448;
+  --bg:#191D3C; --surface:#24284A; --sunk:#2F3358; --line:#373B60; --line2:#4A4E75;
+  --ink:#F4EEE4; --ink2:#BDB6CF; --ink3:#878199;
+  --claret:#E0798A; --claretD:#C9606F; --claretT:#4A2E44;
+  --terra:#E59A72; --terraT:#4B3445;
+  --sage:#86A27F; --sageD:#A9C99F; --sageT:#2E3D3E;
+  --champ:#D9BC86; --champT:#40394A;
+  --err:#F09486; --errT:#4D2C3A;
+  --peer:#2B2F52; --rule:rgba(244,238,228,.62); --progTxt:#E3C68E; --halo1:#3A3D66; --halo2:#2C2F55; --pauseBg:rgba(25,29,60,.94); --hover:#2C3055;
+  --sh1:0 1px 2px rgba(0,0,0,.25),0 8px 20px -10px rgba(0,0,0,.5);
+  --sh2:0 2px 4px rgba(0,0,0,.25),0 24px 48px -20px rgba(0,0,0,.6);
+}
+html[data-sky=night] .cta{background:#A33A4C;box-shadow:0 10px 24px -12px rgba(0,0,0,.7)}
+html[data-sky=night] .cta:hover{background:#8E2F3B}
+html[data-sky=night] .medal.on .m{color:#8E2F3B}
+html[data-sky=night] .key.used{opacity:.28}
+.sky{position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 42%,var(--sky3) 100%);transition:background 1.2s ease}
+.sky .orb{position:absolute;top:84px;inset-inline-end:7%;width:150px;height:150px;border-radius:50%;opacity:0;transition:opacity 1.2s ease}
+html[data-sky=dawn] .sky .orb,html[data-sky=golden] .sky .orb{opacity:1;background:radial-gradient(closest-side,rgba(255,236,200,.95),rgba(255,214,160,.35) 55%,rgba(255,214,160,0))}
+html[data-sky=day] .sky .orb{opacity:1;background:radial-gradient(closest-side,rgba(255,250,235,.9),rgba(255,244,214,.25) 55%,rgba(255,244,214,0))}
+html[data-sky=dusk] .sky .orb{opacity:1;top:120px;background:radial-gradient(closest-side,rgba(255,210,185,.7),rgba(255,190,170,.2) 55%,rgba(255,190,170,0))}
+.sky .moon{position:absolute;top:96px;inset-inline-end:9%;width:46px;height:46px;opacity:0;transition:opacity 1.2s ease;filter:drop-shadow(0 0 14px rgba(255,240,210,.35))}
+html[data-sky=night] .sky .moon{opacity:1}
+.sky .stars{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
+html[data-sky=night] .sky .stars{opacity:1}
+html[data-sky=dusk] .sky .stars{opacity:.35}
+.sky .stars i{position:absolute;border-radius:50%;background:#FFF6E4}
+.sky .stars i.tw{animation:twinkle var(--t) ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.25}}
+body:not([data-view=home]) .sky .moon,body:not([data-view=home]) .sky .orb{opacity:0 !important}
+.skypick{position:relative;display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 12px;border-radius:999px;background:var(--sunk);font-size:14px;font-weight:700;color:var(--ink)}
+.skypick svg{flex:none}
+.skypick select{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer;font-size:16px}
+.tops{display:flex;align-items:center;gap:8px}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 [hidden]{display:none !important}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased;min-height:100vh}
+body{margin:0;background:transparent;color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased;min-height:100vh}
 a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:2px solid var(--claret);outline-offset:3px;border-radius:8px}
@@ -95,7 +137,7 @@ svg{display:block}
 .sec-head h2{font-family:var(--serif);font-size:28px;line-height:1;letter-spacing:-.005em}
 .iconbtn{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ink);background:var(--surface);box-shadow:var(--sh1);transition:transform .15s var(--ease),background-color .2s}
 .iconbtn:active{transform:scale(.92)}
-.iconbtn:hover{background:#fff}
+.iconbtn:hover{background:var(--hover)}
 .cta{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;height:62px;padding-block:0;padding-inline:26px 8px;border-radius:999px;background:var(--claret);color:#FFF8F2;box-shadow:0 10px 24px -12px rgba(142,47,59,.7);transition:transform .15s var(--ease),background-color .2s}
 .cta:hover{background:var(--claretD)}
 .cta:active{transform:scale(.98)}
@@ -119,7 +161,7 @@ svg{display:block}
 .home-grid{display:grid;gap:20px;margin-top:8px}
 .welcome{text-align:center}
 .hero-owl{position:relative;display:block;width:224px;margin:0 auto}
-.hero-owl .halo{position:absolute;left:50%;top:14%;width:80%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 50% 42%,#F8EDD8 0,#F1E1C3 70%)}
+.hero-owl .halo{position:absolute;left:50%;top:14%;width:80%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 50% 42%,var(--halo1) 0,var(--halo2) 70%);transition:background 1.2s ease}
 .hero-owl .owl{position:relative}
 .greet{font-family:var(--serif);font-size:38px;line-height:1.05;letter-spacing:-.01em;margin-top:4px}
 .greet em{color:var(--claret)}
@@ -176,7 +218,7 @@ svg{display:block}
 .pz.st-done{background:var(--sageT)}
 .pz.st-done .pz-s{color:var(--sageD)}
 .pz.st-prog{background:var(--champT)}
-.pz.st-prog .pz-s{color:#8A6A2E}
+.pz.st-prog .pz-s{color:var(--progTxt)}
 .pz .mark{position:absolute;top:12px;inset-inline-end:12px;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--sage);color:#fff}
 .alldone{display:flex;align-items:center;gap:14px;margin:18px 0 14px;padding:14px 16px;border-radius:16px;background:var(--sageT)}
 .alldone .ad-owl{width:64px;flex:none;border-radius:50%;overflow:hidden;background:var(--champT)}
@@ -209,7 +251,7 @@ svg{display:block}
 .chips4 a{height:44px;border-radius:12px;background:var(--sunk);display:flex;align-items:center;justify-content:center;gap:5px;font-size:13px;font-weight:700;color:var(--ink);transition:transform .15s var(--ease)}
 .chips4 a:active{transform:scale(.95)}
 .chips4 a.st-done{background:var(--sageT);color:var(--sageD)}
-.chips4 a.st-prog{background:var(--champT);color:#8A6A2E}
+.chips4 a.st-prog{background:var(--champT);color:var(--progTxt)}
 .pempty{text-align:center;max-width:360px;margin:30px auto 0}
 .pempty .g-owl{width:180px;margin:0 auto}
 .pempty h2{font-family:var(--serif);font-size:30px;line-height:1.1;margin-top:10px}
@@ -230,16 +272,16 @@ svg{display:block}
 .cowl .mini img{display:block;width:100%;height:100%}
 .cowl .full{display:none}
 .say{font-family:var(--serif);font-style:italic;font-size:20px;line-height:1.2;color:var(--ink);animation:say .35s var(--ease) both}
-.boardwrap{grid-area:board;position:relative;border-radius:var(--r-m);background:var(--surface);box-shadow:var(--sh2);padding:0;overflow:hidden;border:2px solid rgba(43,36,32,.78)}
+.boardwrap{grid-area:board;position:relative;border-radius:var(--r-m);background:var(--surface);box-shadow:var(--sh2);padding:0;overflow:hidden;border:2px solid var(--rule)}
 .board{container-type:inline-size;width:100%;aspect-ratio:1;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));grid-template-rows:repeat(9,minmax(0,1fr))}
 .board.art-on{display:block}
 .c{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;border-radius:0;font-family:var(--sans);font-size:6.3cqw;font-weight:600;line-height:1;color:var(--sageD);background:var(--surface);border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background-color .18s ease}
-.c.tr{border-right:2px solid rgba(43,36,32,.78)}
-.c.tb{border-bottom:2px solid rgba(43,36,32,.78)}
+.c.tr{border-right:2px solid var(--rule)}
+.c.tb{border-bottom:2px solid var(--rule)}
 .c.lc{border-right:0}
 .c.lr{border-bottom:0}
 .c.given{color:var(--ink);font-weight:800}
-.c.peer{background:#F7F1E7}
+.c.peer{background:var(--peer)}
 .c.match{background:var(--champT)}
 .c.wrong{color:var(--err);background:var(--errT)}
 .c.sel{background:var(--terraT);box-shadow:inset 0 0 0 2px var(--terra);z-index:1}
@@ -250,7 +292,7 @@ svg{display:block}
 .c:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--claret)}
 .notes{position:absolute;inset:0;padding:2px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));align-items:center;justify-items:center;font-size:2.5cqw;font-weight:700;line-height:1;color:var(--ink2)}
 .notes .hit{color:var(--claret)}
-.pause-ov{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;background:rgba(250,246,239,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);animation:enter .3s var(--ease) both}
+.pause-ov{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;background:var(--pauseBg);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);animation:enter .3s var(--ease) both}
 .pause-ov .po-owl{width:132px;margin-bottom:-8px}
 .pause-ov h2{font-family:var(--serif);font-size:38px;line-height:1}
 .pause-ov p{color:var(--ink2);font-weight:500}
@@ -384,6 +426,8 @@ svg{display:block}
   .lede{font-size:18px}
   .daily{max-width:520px;margin:30px auto 0}
   .progress{position:sticky;top:24px}
+  .sky .moon{top:118px;inset-inline-end:auto;inset-inline-start:calc(50% + 73px)}
+  .sky .orb{top:70px;inset-inline-end:auto;inset-inline-start:calc(50% + 20px)}
   .card.more{max-width:520px;margin:20px auto 0}
   .play{max-width:1000px;grid-template-columns:minmax(0,560px) 360px;grid-template-rows:auto auto auto auto 1fr;grid-template-areas:"bar bar" "board coach" "board tools" "board pad" "board finish";column-gap:44px;row-gap:22px;align-items:start}
   .pbar{max-width:none}
@@ -409,6 +453,7 @@ svg{display:block}
 </style>
 </head>
 <body>
+<div class="sky" aria-hidden="true"><div class="stars" id="stars"></div><span class="orb"></span><svg class="moon" id="moon" viewBox="-1.1 -1.1 2.2 2.2"></svg></div>
 <main class="page" id="view"></main>
 <noscript><p style="padding:24px">This Sudoku needs JavaScript to run.</p></noscript>
 <script>
@@ -965,11 +1010,78 @@ function artHTML(sol, lookIdx, animate) {
 }
 
 /* =====================================================================
+   Sky: the background follows the real sun over the chosen city
+   ===================================================================== */
+const CITIES = [
+  ['tehran', 'Tehran', 'تهران', 35.6892, 51.3890], ['isfahan', 'Isfahan', 'اصفهان', 32.6546, 51.6680], ['shiraz', 'Shiraz', 'شیراز', 29.5918, 52.5837],
+  ['mashhad', 'Mashhad', 'مشهد', 36.2605, 59.6168], ['tabriz', 'Tabriz', 'تبریز', 38.0962, 46.2738], ['rasht', 'Rasht', 'رشت', 37.2808, 49.5832],
+  ['kerman', 'Kerman', 'کرمان', 30.2839, 57.0834], ['la', 'Los Angeles', 'لس‌آنجلس', 34.0522, -118.2437], ['toronto', 'Toronto', 'تورنتو', 43.6532, -79.3832],
+  ['london', 'London', 'لندن', 51.5072, -0.1276]
+];
+let cityKey = Store.get('city', 'tehran');
+const cityOf = () => CITIES.filter(function (c) { return c[0] === cityKey; })[0] || CITIES[0];
+function sunState(date, lat, lon) {
+  const rad = Math.PI / 180, d = (date.getTime() - Date.UTC(2000, 0, 1, 12)) / 86400000;
+  const g = (357.529 + 0.98560028 * d) * rad, q = 280.459 + 0.98564736 * d;
+  const L = (q + 1.915 * Math.sin(g) + 0.020 * Math.sin(2 * g)) * rad, e = (23.439 - 0.00000036 * d) * rad;
+  const ra = Math.atan2(Math.cos(e) * Math.sin(L), Math.cos(L)) / rad, dec = Math.asin(Math.sin(e) * Math.sin(L));
+  const gmst = ((18.697374558 + 24.06570982441908 * d) % 24 + 24) % 24;
+  let H = ((gmst * 15 + lon - ra) % 360 + 540) % 360 - 180;
+  const alt = Math.asin(Math.sin(lat * rad) * Math.sin(dec) + Math.cos(lat * rad) * Math.cos(dec) * Math.cos(H * rad)) / rad;
+  return { alt: alt, rising: H < 0 };
+}
+function skyMood(date) {
+  const c = cityOf(), s = sunState(date, c[3], c[4]);
+  if (s.alt < -9) return 'night';
+  if (s.alt < 3) return s.rising ? 'dawn' : 'dusk';
+  if (s.alt < 14) return 'golden';
+  return 'day';
+}
+function moonSVG(date) {
+  const f = (((date.getTime() - Date.UTC(2000, 0, 6, 18, 14)) / 86400000) % 29.530588853 + 29.530588853) % 29.530588853 / 29.530588853;
+  const rx = Math.abs(Math.cos(2 * Math.PI * f)).toFixed(3);
+  let lit;
+  if (f < 0.5) lit = 'M0 -1A1 1 0 0 1 0 1A' + rx + ' 1 0 0 ' + (f < 0.25 ? 0 : 1) + ' 0 -1Z';
+  else lit = 'M0 -1A1 1 0 0 0 0 1A' + rx + ' 1 0 0 ' + (f < 0.75 ? 0 : 1) + ' 0 -1Z';
+  return '<circle r="1" fill="#3A3E63"/><path d="' + lit + '" fill="#FBF1DC"/>';
+}
+function buildStars() {
+  const box = $('#stars');
+  if (!box || box.childNodes.length) return;
+  let s = 1337; const rnd = function () { s = (s * 16807) % 2147483647; return s / 2147483647; };
+  let h = '';
+  for (let k = 0; k < 90; k++) {
+    const sz = rnd() < 0.85 ? 1.5 : 2.5, y = Math.pow(rnd(), 1.4) * 78;
+    h += '<i' + (k % 4 === 0 ? ' class="tw" style="--t:' + (3 + rnd() * 4).toFixed(1) + 's;' : ' style="') + 'left:' + (rnd() * 100).toFixed(2) + '%;top:' + y.toFixed(2) + '%;width:' + sz + 'px;height:' + sz + 'px;opacity:' + (0.35 + rnd() * 0.6).toFixed(2) + '"></i>';
+  }
+  box.innerHTML = h;
+}
+let forcedSky = null;
+try { const m = location.search.match(/[?&]sky=(dawn|day|golden|dusk|night)/); if (m) forcedSky = m[1]; } catch (e) {}
+function applySky() {
+  const now = new Date(), mood = forcedSky || skyMood(now);
+  document.documentElement.setAttribute('data-sky', mood);
+  const tc = document.querySelector('meta[name=theme-color]');
+  if (tc) tc.setAttribute('content', getComputedStyle(document.documentElement).getPropertyValue('--sky1').trim() || '#FAF6EF');
+  if (mood === 'night' || mood === 'dusk') buildStars();
+  const mn = $('#moon'); if (mn) mn.innerHTML = moonSVG(now);
+}
+function skyPickHTML() {
+  const icon = (document.documentElement.getAttribute('data-sky') === 'night')
+    ? '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg>'
+    : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>';
+  let opts = '';
+  CITIES.forEach(function (c) { opts += '<option value="' + c[0] + '"' + (c[0] === cityKey ? ' selected' : '') + '>' + tr(c[1], c[2]) + '</option>'; });
+  return '<label class="skypick" title="' + tr('Sky follows this city', 'آسمان این شهر') + '">' + icon + '<span>' + tr(cityOf()[1], cityOf()[2]) + '</span><select id="citySel" aria-label="' + tr('City for the sky', 'شهر برای آسمان') + '">' + opts + '</select></label>';
+}
+
+/* =====================================================================
    Views
    ===================================================================== */
 const root = $('#view');
 function setView(name) {
   view = name;
+  document.body.setAttribute('data-view', name.split(':')[0]);
   clearInterval(timerId); timerId = null;
 }
 
@@ -1033,7 +1145,7 @@ function homeHTML() {
   }
 
   return '<header class="top"><a class="wordmark" href="#home">' + tr('Sudoku <em>for Maman</em>', 'سودوکو <em>برای مامان</em>') + '</a>' +
-    '<button type="button" class="langbtn" id="langBtn" lang="' + tr('fa', 'en') + '">' + tr('<span class="fa">فارسی</span>', 'English') + '</button></header>' +
+    '<div class="tops">' + skyPickHTML() + '<button type="button" class="langbtn" id="langBtn" lang="' + tr('fa', 'en') + '">' + tr('<span class="fa">فارسی</span>', 'English') + '</button></div></header>' +
   '<div class="home-grid">' +
     '<section class="welcome">' +
       '<button type="button" class="hero-owl live" id="mascot" aria-label="' + tr('Say hello to the owl', 'سلام به جغد') + '"><span class="halo"></span><span class="oshadow"></span><span class="sw" id="mascotArt">' + owl('wave') + '</span></button>' +
@@ -1066,6 +1178,7 @@ function mountHome() {
   setView('home');
   root.innerHTML = '<div class="view">' + homeHTML() + '</div>';
   $('#langBtn').addEventListener('click', function () { setLang(FA() ? 'en' : 'fa'); });
+  $('#citySel').addEventListener('change', function (e) { cityKey = e.target.value; Store.set('city', cityKey); applySky(); mountHome(); });
   let winkT = null;
   $('#mascot').addEventListener('click', function () {
     jumpN++;
@@ -1410,6 +1523,8 @@ document.addEventListener('keydown', function (e) {
 ['happy','wink','kind','point','sleep','cheer','excited','think','read'].forEach(function (n) { const a = new Image(); a.src = 'img/owl-' + n + '.webp'; const b = new Image(); b.src = 'img/face-' + n + '.webp'; });
 applyLang();
 if ('serviceWorker' in navigator && location.protocol === 'https:' && location.hostname.indexOf('github.io') > 0) { window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); }); }
+applySky();
+setInterval(function () { const before = document.documentElement.getAttribute('data-sky'); applySky(); if (view === 'home' && before !== document.documentElement.getAttribute('data-sky')) mountHome(); }, 60000);
 digitObserver.observe(root, { childList: true, subtree: true, characterData: true });
 route();
 })();

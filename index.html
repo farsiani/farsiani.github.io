@@ -428,12 +428,12 @@ svg{display:block}
 .falcard.open .fal-seal{display:none}
 .falcard.open .fal-body{display:block}
 .falcard.opening .fal-body{animation:up .6s var(--ease) both}
-.ghazal{font-family:'Amiri','Noto Naskh Arabic',serif;font-size:21px;line-height:1.95;color:inherit}
-.ghazal .m1,.ghazal .m2{text-wrap:balance}
+.ghazal{font-family:'Amiri','Noto Naskh Arabic',serif;font-size:21px;line-height:1.95;color:inherit;container-type:inline-size}
+.ghazal .beit{font-size:clamp(15px,calc(100cqi / 17.4),22px)}
 .ghazal .beit{display:flex;flex-direction:column;padding:6px 0}
 .ghazal .m1{text-align:start}
 .ghazal .m2{text-align:end}
-.falcard .ghazal{margin-top:10px;padding:0 4px;font-size:20px;line-height:1.9}
+.falcard .ghazal{margin-top:10px;padding:0 2px;line-height:1.9}
 .fal-t{font-size:15px;line-height:1.95;font-weight:500;color:#5A483E;margin-top:8px;text-align:start}
 .falcard .textlink{color:#6A564A}
 .fal-wait{font-size:15px;color:var(--ink2);padding:12px 0}
@@ -540,9 +540,8 @@ p,h1,h2{text-wrap:pretty}
   .piece{grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:56px;align-items:start}
   .loomcard{grid-template-columns:220px minmax(0,1fr);gap:34px;padding:28px}
   .grid.rugs{grid-template-columns:repeat(5,minmax(0,1fr))}
-  .ghazal.full .beit{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+  .ghazal.full .beit{display:grid;grid-template-columns:1fr 1fr;gap:36px;font-size:clamp(15px,calc(100cqi / 36.5),22px)}
   .ghazal.full .m1,.ghazal.full .m2{text-align:center}
-  .ghazal.full{font-size:24px}
   .p-title{font-size:64px;margin-top:8px}
   [lang=fa] .p-title{font-size:48px}
 }
@@ -972,7 +971,7 @@ function finishIfSolved() {
   if (!isSolvedNow()) return;
   const before = earned(pieces);
   G.solved = true; G.paused = false;
-  pieces.push({ id: Date.now(), pid: G.id, kind: G.kind, pdate: G.date, idx: G.idx, sol: G.sol, level: G.level, secs: G.seconds, errors: G.errors, hints: G.hints, date: Date.now(), fal: Math.floor(Math.random() * 495) });
+  pieces.push({ id: Date.now(), pid: G.id, kind: G.kind, pdate: G.date, idx: G.idx, sol: G.sol, level: G.level, secs: G.seconds, errors: G.errors, hints: G.hints, date: Date.now(), fal: Math.floor(Math.random() * FAL_N) });
   Store.set('pieces', pieces);
   celebrate = { fresh: earned(pieces).filter(function (id) { return before.indexOf(id) < 0; }) };
 }
@@ -1086,7 +1085,7 @@ const TIMED = {
     evening: { home: ['What’s for dinner?', 'One puzzle before dinner’s ready.', 'Long day? Let’s do a calm one.', 'Is your show on yet? One puzzle till then!', 'How was your day today?'],
       win: ['Bravo! So, what’s for dinner?', 'Lovely! Now enjoy your dinner.'], back: ['Welcome back! Was dinner good?'] },
     night: { home: ['One calm puzzle before bed?', 'A cup of herbal tea and one puzzle.', 'Night time is quiet thinking time.', 'Just one, then sweet dreams!', 'Have you seen the moon tonight?'],
-      win: ['Bravo! Now sleep sweetly.', 'Lovely work. Good night, Maman.'] },
+      win: ['Bravo! Now sleep sweetly.', 'So proud of you. Good night, Maman.'] },
     late: { home: ['Still awake? It’s late!', 'Owls stay up all night, but you should sleep!', 'Just one, then off to bed. Promise?', 'Can’t sleep? An easy puzzle might help.'],
       win: ['Done! Now off to bed!', 'Finished! Time to close your eyes.'] }
   },
@@ -1374,7 +1373,8 @@ function loadHafez(cb) {
   hafezBusy = true;
   fetch('hafez.json').then(function (r) { return r.json(); }).then(function (d) { HAFEZ = d; hafezWait.splice(0).forEach(function (f) { f(); }); }).catch(function () { hafezBusy = false; });
 }
-function falOf(p) { if (typeof p.fal !== 'number') p.fal = hashStr(String(p.id)) % 495; return p.fal; }
+const FAL_N = 472; /* ghazals in hafez.json (Arabic-verse ghazals left out) */
+function falOf(p) { if (typeof p.fal !== 'number') p.fal = hashStr(String(p.id)) % FAL_N; return p.fal % FAL_N; }
 function beitHTML(b) { return '<div class="beit"><span class="m1">' + b[0] + '</span><span class="m2">' + (b[1] || '') + '</span></div>'; }
 function firstSentences(t, n) { const parts = t.split(/(?<=[.!؟])\s+/); return parts.slice(0, n).join(' '); }
 function falCardHTML(k, open) {
@@ -1390,8 +1390,8 @@ function fillFal(card) {
   if (!p || !body) return;
   if (!HAFEZ) { body.innerHTML = '<p class="fal-wait">' + tr('Opening the Divan…', 'دیوان حافظ را باز می‌کنیم…') + '</p>'; loadHafez(function () { fillFal(card); }); return; }
   const g = HAFEZ[falOf(p)];
-  body.innerHTML = '<div class="ghazal">' + beitHTML(g[0][0]) + '</div><p class="fal-t">' + firstSentences(g[1], 2) + '</p>' +
-    '<a class="textlink" href="#fal-' + k + '">' + tr('Read the whole ghazal', 'خواندن کامل غزل و فال') + '</a>';
+  body.innerHTML = '<div class="ghazal">' + g[0].slice(0, 2).map(beitHTML).join('') + '</div>' +
+    '<a class="textlink" href="#fal-' + k + '">' + tr('Read the whole ghazal', 'خواندن کامل غزل') + '</a>';
 }
 function wireFal(card) {
   if (!card) return;
@@ -1905,17 +1905,16 @@ function mountFal(k) {
   const n = falOf(p);
   root.innerHTML = '<div class="view">' +
     '<article class="falpage">' + subbar('gallery', tr('Carpets & fals', 'قالی‌ها و فال‌ها')) + '<div class="fal-k">' + IC.scroll + tr('Fal-e Hafez', 'فال حافظ') + '</div>' +
-    '<h1 class="p-title">' + tr('Ghazal ' + (n + 1), 'غزل ' + (n + 1)) + '</h1><p class="p-meta">' + fmtDate(p.date) + tr(' · after ', '، بعد از ') + pieceLabel(p) + '</p>' +
+    '<h1 class="p-title" id="gtitle">' + tr('Ghazal', 'غزل') + '</h1><p class="p-meta">' + fmtDate(p.date) + tr(' · after ', '، بعد از ') + pieceLabel(p) + '</p>' +
     '<div class="card ghazalcard" lang="fa" dir="rtl"><div class="ghazal full" id="ghz"><p class="fal-wait">' + tr('Opening the Divan…', 'دیوان حافظ را باز می‌کنیم…') + '</p></div></div>' +
-    '<section class="card tafsir" lang="fa" dir="rtl"><h2 class="gh">تعبیر فال</h2><p id="tfs"></p></section>' +
     (pieces.length > 1 ? '<div class="p-nav"><button type="button" class="iconbtn" id="prev" aria-label="' + tr('Previous fal', 'فال قبلی') + '">' + IC.back + '</button><span class="p-count">' + (k + 1) + tr(' of ', ' از ') + pieces.length + '</span><button type="button" class="iconbtn" id="next" aria-label="' + tr('Next fal', 'فال بعدی') + '">' + IC.next + '</button></div>' : '') +
-    '<p class="credit">' + tr('Text: Qazvini–Ghani edition via Ganjoor and the Open Philology Project. Interpretations: HafezFaalDatabase.', 'متن غزل: تصحیح قزوینی و غنی (گنجور، پروژهٔ فیلولوژی باز). تعبیر: پایگاه دادهٔ فال حافظ.') + '</p></article></div>';
+    '<p class="credit">' + tr('Text: Qazvini–Ghani edition, via Ganjoor and the Open Philology Project.', 'متن غزل: تصحیح قزوینی و غنی، از گنجور و پروژهٔ فیلولوژی باز.') + '</p></article></div>';
   if (!p.opened) { p.opened = true; Store.set('pieces', pieces); }
   loadHafez(function () {
     if (view !== 'fal:' + k) return;
     const g = HAFEZ[n];
     $('#ghz').innerHTML = g[0].map(beitHTML).join('');
-    $('#tfs').textContent = g[1];
+    $('#gtitle').textContent = tr('Ghazal ' + g[1], 'غزل ' + g[1]);
   });
   if (pieces.length > 1) {
     $('#prev').addEventListener('click', function () { location.hash = 'fal-' + ((k + pieces.length - 1) % pieces.length); });

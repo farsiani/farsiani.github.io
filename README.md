@@ -13,6 +13,5 @@ Everything runs in the browser; progress is saved on the device. No server, no t
 
 Credits
 - Poems of Hafez: Qazvini–Ghani edition, from Ganjoor via the Open Philology Project (PerseusDL canonical-farsiLit).
-- Fal interpretations: HafezFaalDatabase by Mahmoud Eskandari (GPL-3.0), https://github.com/mahmoud-eskandari/HafezFaalDatabase
 
 Made by Farshad.

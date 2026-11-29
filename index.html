@@ -1040,12 +1040,14 @@ const TIMED = {
 /* Special days (Persian calendar) and Fridays */
 const SPECIAL = {
   en: {
+    birthday: { home: ['Happy birthday, Maman! I love you.', 'Today is all about you. Happy birthday!', 'A birthday and Nowruz together. Double the joy!', 'Happy birthday! Have you had some cake yet?'], win: ['Happy birthday! Best present: a solved puzzle.', 'Bravo, birthday girl!'], hello: ['Happy birthday! This one’s for you.'] },
     nowruz: { home: ['Happy Nowruz, Maman!', 'My Nowruz gift to you: fresh puzzles!', 'Is your sabzeh growing nicely?'], win: ['Happy Nowruz! What a lovely way to start the year.'] },
     sizdah: { home: ['Happy Sizdah Bedar! Did you tie the sabzeh?', 'Picnic day! One puzzle before we head out?'], win: ['Bravo! Now off to the picnic!'] },
     yalda: { home: ['Happy Yalda! Are the pomegranates ready?', 'The longest night: plenty of time for puzzles!', 'Watermelon, pomegranate, and a puzzle. Perfect Yalda!'], win: ['Happy Yalda! Now a bowl of pomegranate.'] },
     friday: { home: ['It’s Friday! A relaxed puzzle day.', 'Fridays are for resting, and puzzles.'] }
   },
   fa: {
+    birthday: { home: ['تولدت مبارک مامان جان! خیلی دوستت دارم.', 'امروز روز توئه. تولدت مبارک!', 'تولد و نوروز با هم؛ شادیت دوبرابر!', 'تولدت مبارک! کیک خوردی؟'], win: ['تولدت مبارک! بهترین کادو: یه پازل حل‌شده.', 'آفرین تولدی!'], hello: ['تولدت مبارک! این پازل تقدیم به تو.'] },
     nowruz: { home: ['نوروز مبارک مامان جان!', 'عیدی من به تو: پازل‌های تازه!', 'سبزه‌ات خوب سبز شده؟'], win: ['نوروز مبارک! چه شروع قشنگی برای سال نو.'] },
     sizdah: { home: ['سیزده‌بدر مبارک! سبزه رو گره زدی؟', 'روز پیک‌نیکه! یه پازل قبل از رفتن؟'], win: ['آفرین! حالا بریم پیک‌نیک!'] },
     yalda: { home: ['یلدا مبارک! انار دون کردی؟', 'بلندترین شب ساله، وقت زیاده برای پازل!', 'هندونه، انار و یه پازل. یلدای کامل!'], win: ['یلدا مبارک! حالا یه کاسه انار حقته.'] },
@@ -1062,6 +1064,7 @@ function specialNow() {
   try { new Intl.DateTimeFormat('en-u-ca-persian-nu-latn', { month: 'numeric', day: 'numeric' }).formatToParts(d).forEach(function (x) { if (x.type === 'month') pm = +x.value; if (x.type === 'day') pd = +x.value; }); } catch (e) {}
   const h = d.getHours();
   if ((pm === 9 && pd === 30 && h >= 14) || (pm === 10 && pd === 1 && h < 5)) return 'yalda';
+  if (pm === 1 && pd === 5) return 'birthday';
   if (pm === 1 && pd >= 1 && pd <= 12) return 'nowruz';
   if (pm === 1 && pd === 13) return 'sizdah';
   if (d.getDay() === 5) return 'friday';
@@ -1072,7 +1075,7 @@ function linesFor(kind) {
   const t = (TIMED[lang][slotNow()] || {})[kind] || [];
   const sp = specialNow(), s = sp ? (SPECIAL[lang][sp][kind] || []) : [];
   if (kind === 'home') return sp && sp !== 'friday' ? s : t.concat(s);
-  if (kind === 'hello') { const th = (TIMED[lang][slotNow()] || {}).home || [], sh = sp ? (SPECIAL[lang][sp].home || []) : []; return base.concat(th, sh); }
+  if (kind === 'hello') { const th = (TIMED[lang][slotNow()] || {}).home || [], sh = sp ? (SPECIAL[lang][sp].home || []).concat(SPECIAL[lang][sp].hello || []) : []; return base.concat(th, sh); }
   return base.concat(t, t, s, s);
 }
 const bags = {};
@@ -1273,7 +1276,7 @@ function homeHTML() {
   '<div class="home-grid">' +
     '<section class="welcome">' +
       '<button type="button" class="hero-owl live" id="mascot" aria-label="' + tr('Say hello to the owl', 'سلام به جغد') + '"><span class="halo"></span><span class="oshadow"></span><span class="sw" id="mascotArt">' + owl('wave') + '</span></button>' +
-      '<h1 class="greet">' + greeting() + tr(', <em>Maman</em>', '، <em>مامان</em>') + '</h1>' +
+      '<h1 class="greet">' + (specialNow() === 'birthday' ? tr('Happy birthday', 'تولدت مبارک') : greeting()) + tr(', <em>Maman</em>', '، <em>مامان</em>') + '</h1>' +
       '<p class="quip" id="quip">' + homeQuip() + '</p>' +
       '<p class="lede">' + (solvedToday === 4 ? tr('You’ve finished today’s four.', 'پازل‌های امروز رو تموم کردی!') : solvedToday ? tr(solvedToday + ' of today’s four done.', solvedToday + ' از چهار پازل امروز رو حل کردی.') : tr('Four new puzzles are waiting for you.', 'چهار پازل تازه منتظرته.')) + '</p>' +
       '<div class="card daily">' +

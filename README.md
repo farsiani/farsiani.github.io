@@ -6,7 +6,7 @@ A calm, beautiful Sudoku made for Maman, with love.
 - A bank of 60 hand-checked puzzles, plus fresh puzzles on demand
 - Missed days stay playable
 - English and Farsi (right-to-left, Persian numerals, Imperial calendar)
-- Every finished puzzle weaves a row of a Persian carpet and opens a fal of Hafez
+- Every finished puzzle weaves a row of a Persian carpet and adds a ghazal of Hafez to her collection; collect all 495 to win the golden Divan
 - Works offline and can be added to a phone's home screen
 
 Everything runs in the browser; progress is saved on the device. No server, no tracking.

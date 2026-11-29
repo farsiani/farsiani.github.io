@@ -400,7 +400,8 @@ svg{display:block}
 .lastfal{display:block;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
 .lf-k,.fal-k{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:var(--claret);letter-spacing:.01em}
 .lf-k svg,.fal-k svg{width:17px;height:17px}
-.lf-v,.fr-v{display:block;font-family:'Amiri','Noto Naskh Arabic',serif;font-size:20px;line-height:1.85;color:var(--ink);margin-top:2px}
+.lastfal,.falrow{container-type:inline-size}
+.lf-v,.fr-v{display:block;font-family:'Amiri','Noto Naskh Arabic',serif;font-size:clamp(15px,calc(100cqi / 17.4),20px);line-height:1.85;color:var(--ink);margin-top:2px}
 .loomcard{display:grid;grid-template-columns:132px minmax(0,1fr);gap:20px;align-items:center;margin-top:26px}
 .loombig a{display:block}
 .lname{font-family:var(--serif);font-size:32px;line-height:1.05;margin-top:4px}
@@ -420,6 +421,23 @@ svg{display:block}
 /* fal */
 .falcard{margin-top:20px;border-radius:18px;padding:18px 18px 20px;text-align:center;background:linear-gradient(180deg,#FBF4E6,#F3E4CA);box-shadow:inset 0 0 0 1px rgba(150,110,50,.22);color:#3A2A22}
 .falcard .fal-k{color:#8E2F3B}
+.fal-n{font-size:12.5px;font-weight:700;color:#8A6A3A;margin-top:4px}
+.divan{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 14px rgba(70,30,15,.25))}
+.divancard .lname{font-size:28px}
+[lang=fa] .divancard .lname{font-size:24px}
+.divancard{display:grid;grid-template-columns:132px minmax(0,1fr);gap:20px;align-items:center;margin-top:16px}
+.dvart{padding:0 8px}
+.bar.gold i{background:linear-gradient(90deg,#C9973F,#E8C374)}
+.divancard.won{background:linear-gradient(180deg,#FFF9EC,var(--surface))}
+.dv-shine{animation:dvshine 3.2s 1s ease-in-out infinite}
+@keyframes dvshine{0%{transform:skewX(-18deg) translateX(0)}60%,100%{transform:skewX(-18deg) translateX(260px)}}
+.lf-c{margin-inline-start:auto;color:var(--ink3);font-weight:700}
+.lastfal .lf-k{display:flex}
+.trophywin{margin-top:20px;padding:20px;border-radius:18px;background:linear-gradient(180deg,#FFF6E2,#F6E6C4);box-shadow:inset 0 0 0 1px rgba(170,125,50,.3);color:#3A2A22}
+.trophywin .dvart{width:120px;margin:0 auto;animation:medal .9s var(--ease) both}
+.trophywin .k{font-size:12.5px;font-weight:800;color:#8E2F3B;margin-top:12px}
+.trophywin h3{font-family:var(--serif);font-size:26px;line-height:1.15;margin-top:4px}
+[lang=fa] .trophywin h3{font-family:inherit;font-size:20px;font-weight:800;line-height:1.6}
 .fal-seal p{font-size:15px;font-weight:600;color:#6A564A;margin:12px 0 14px}
 .seal{width:68px;height:68px;margin:14px auto 0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 38% 32%,#B24A57,#8E2F3B 60%,#6E2029);box-shadow:inset 0 0 0 4px rgba(255,255,255,.08),inset 0 0 0 6px rgba(0,0,0,.12),0 6px 14px -6px rgba(110,32,41,.7)}
 .seal span{font-family:'Noto Naskh Arabic',serif;font-weight:700;font-size:20px;color:#EED9A8;transform:translateY(-1px)}
@@ -539,6 +557,8 @@ p,h1,h2{text-wrap:pretty}
   .days{grid-template-columns:repeat(2,minmax(0,1fr))}
   .piece{grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:56px;align-items:start}
   .loomcard{grid-template-columns:220px minmax(0,1fr);gap:34px;padding:28px}
+  .divancard{grid-template-columns:220px minmax(0,1fr);gap:34px;padding:28px}
+  .divancard .dvart{padding:0 34px}
   .grid.rugs{grid-template-columns:repeat(5,minmax(0,1fr))}
   .ghazal.full .beit{display:grid;grid-template-columns:1fr 1fr;gap:36px;font-size:clamp(15px,calc(100cqi / 36.5),22px)}
   .ghazal.full .m1,.ghazal.full .m2{text-align:center}
@@ -971,7 +991,7 @@ function finishIfSolved() {
   if (!isSolvedNow()) return;
   const before = earned(pieces);
   G.solved = true; G.paused = false;
-  pieces.push({ id: Date.now(), pid: G.id, kind: G.kind, pdate: G.date, idx: G.idx, sol: G.sol, level: G.level, secs: G.seconds, errors: G.errors, hints: G.hints, date: Date.now(), fal: Math.floor(Math.random() * FAL_N) });
+  pieces.push({ id: Date.now(), pid: G.id, kind: G.kind, pdate: G.date, idx: G.idx, sol: G.sol, level: G.level, secs: G.seconds, errors: G.errors, hints: G.hints, date: Date.now(), fal: pickGhazal() });
   Store.set('pieces', pieces);
   celebrate = { fresh: earned(pieces).filter(function (id) { return before.indexOf(id) < 0; }) };
 }
@@ -1373,16 +1393,78 @@ function loadHafez(cb) {
   hafezBusy = true;
   fetch('hafez.json').then(function (r) { return r.json(); }).then(function (d) { HAFEZ = d; hafezWait.splice(0).forEach(function (f) { f(); }); }).catch(function () { hafezBusy = false; });
 }
-const FAL_N = 472; /* ghazals in hafez.json (Arabic-verse ghazals left out) */
+function divanSVG(progress, uid) {
+  uid = 'dv' + (uid || '');
+  const p = Math.max(0, Math.min(1, progress));
+  const r2 = function (x) { return Math.round(x * 10) / 10; };
+  const lobes = function (cx, cy, R, n, depth) {
+    let d = '';
+    for (let k = 0; k < n * 8; k++) { const t = k / (n * 8) * Math.PI * 2, rr = R * (1 - depth + depth * Math.pow(Math.abs(Math.cos(n * t / 2)), 0.7)); d += (k ? 'L' : 'M') + r2(cx + rr * Math.sin(t)) + ',' + r2(cy - rr * Math.cos(t)); }
+    return d + 'Z';
+  };
+  const star = function (cx, cy, R, r, n) {
+    let d = '';
+    for (let k = 0; k < n * 2; k++) { const t = k / (n * 2) * Math.PI * 2, rr = k % 2 ? r : R; d += (k ? 'L' : 'M') + r2(cx + rr * Math.sin(t)) + ',' + r2(cy - rr * Math.cos(t)); }
+    return d + 'Z';
+  };
+  const book = function (c) {
+    /* c: leather, leather2, spine, gold, gold2, ink */
+    let s = '';
+    s += '<rect x="14" y="8" width="138" height="190" rx="7" fill="' + c.page + '"/>';                        /* page edges */
+    s += '<rect x="16" y="11" width="136" height="186" rx="6" fill="none" stroke="' + c.pageline + '" stroke-width=".6" stroke-dasharray="1 1.6"/>';
+    s += '<rect x="6" y="4" width="140" height="194" rx="8" fill="url(#' + uid + c.id + 'l)"/>';                /* cover */
+    s += '<rect x="6" y="4" width="16" height="194" rx="6" fill="' + c.spine + '" opacity=".55"/>';             /* spine shade */
+    s += '<line x1="22" y1="6" x2="22" y2="196" stroke="#000" stroke-opacity=".18"/>';
+    s += '<rect x="30" y="14" width="106" height="174" rx="3" fill="none" stroke="' + c.gold + '" stroke-width="2.2"/>';
+    s += '<rect x="35" y="19" width="96" height="164" rx="2" fill="none" stroke="' + c.gold + '" stroke-width=".9"/>';
+    s += '<rect x="30" y="14" width="106" height="174" rx="3" fill="none" stroke="' + c.gold2 + '" stroke-width="1" stroke-dasharray="0 4.2" stroke-linecap="round" transform="translate(0 0)"/>';
+    [[35, 19, 0], [131, 19, 90], [131, 183, 180], [35, 183, 270]].forEach(function (q) {
+      s += '<g transform="translate(' + q[0] + ' ' + q[1] + ') rotate(' + q[2] + ')"><path d="M0 0h18c-2 7-7 12-12 13-3 1-6 4-6 5z" fill="' + c.gold + '"/><circle cx="6" cy="6" r="2.2" fill="' + c.leather + '"/></g>';
+    });
+    s += '<path d="' + lobes(83, 92, 37, 12, 0.16) + '" fill="' + c.gold + '"/>';
+    s += '<path d="' + lobes(83, 92, 30, 12, 0.18) + '" fill="' + c.leather + '" stroke="' + c.gold2 + '" stroke-width=".8"/>';
+    s += '<path d="' + star(83, 92, 24, 15, 8) + '" fill="none" stroke="' + c.gold + '" stroke-width="1.4"/>';
+    s += '<circle cx="83" cy="92" r="12.5" fill="' + c.gold + '"/><circle cx="83" cy="92" r="9.5" fill="' + c.leather + '"/>';
+    s += '<path d="' + star(83, 92, 6.5, 2.8, 8) + '" fill="' + c.gold + '"/>';
+    [-1, 1].forEach(function (d) { s += '<path d="M83 ' + (92 + d * 39) + 'l-6 ' + (d * 7) + 'l6 ' + (d * 7) + 'l6 ' + (-d * 7) + 'z" fill="' + c.gold + '"/><line x1="83" y1="' + (92 + d * 53) + '" x2="83" y2="' + (92 + d * 60) + '" stroke="' + c.gold + '" stroke-width="1.6"/>'; });
+    s += '<text x="83" y="166" text-anchor="middle" font-family="Amiri,Noto Naskh Arabic,serif" font-size="15" font-weight="700" fill="' + c.gold + '" direction="rtl">دیوان حافظ</text>';
+    s += '<path d="M14 34c4-1 6-1 8 0M14 172c4-1 6-1 8 0" stroke="' + c.gold + '" stroke-width="1.2" fill="none"/>';
+    return s;
+  };
+  const gold = { id: 'g', leather: '#7E2431', leather2: '#5E1622', spine: '#3E0D16', gold: '#D8AE57', gold2: '#F3DA9A', page: '#E9DCBF', pageline: '#BFA878' };
+  const grey = { id: 's', leather: '#CFC6BA', leather2: '#BDB3A6', spine: '#A79C8F', gold: '#E4DCD0', gold2: '#F0EAE0', page: '#EEE8DE', pageline: '#D3CABD' };
+  const defs = '<defs><linearGradient id="' + uid + 'gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + gold.leather + '"/><stop offset="1" stop-color="' + gold.leather2 + '"/></linearGradient>' +
+    '<linearGradient id="' + uid + 'sl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + grey.leather + '"/><stop offset="1" stop-color="' + grey.leather2 + '"/></linearGradient>' +
+    '<linearGradient id="' + uid + 'sh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>' +
+    '<clipPath id="' + uid + 'c"><rect x="0" y="' + r2(202 - p * 202) + '" width="160" height="' + r2(p * 202 + 2) + '"/></clipPath></defs>';
+  let out = defs;
+  if (p < 1) out += '<g>' + book(grey) + '</g>';
+  out += '<g clip-path="url(#' + uid + 'c)">' + book(gold) + '</g>';
+  if (p >= 1) out += '<rect class="dv-shine" x="-60" y="4" width="50" height="194" fill="url(#' + uid + 'sh)" transform="skewX(-18)"/>';
+  if (p > 0 && p < 1) out += '<line x1="6" x2="146" y1="' + r2(202 - p * 202) + '" y2="' + r2(202 - p * 202) + '" stroke="#F3DA9A" stroke-width="1.2" opacity=".9"/>';
+  return '<svg class="divan" viewBox="0 0 160 204" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Divan of Hafez">' + out + '</svg>';
+}
+
+
+const FAL_N = 495; /* every ghazal of the Divan: the collection */
 function falOf(p) { if (typeof p.fal !== 'number') p.fal = hashStr(String(p.id)) % FAL_N; return p.fal % FAL_N; }
+function collected(list) { const s = {}; (list || pieces).forEach(function (p) { s[falOf(p)] = 1; }); return Object.keys(s).length; }
+function pickGhazal() {
+  const have = {}; pieces.forEach(function (p) { have[falOf(p)] = 1; });
+  const left = []; for (let i = 0; i < FAL_N; i++) if (!have[i]) left.push(i);
+  return left.length ? left[Math.floor(Math.random() * left.length)] : Math.floor(Math.random() * FAL_N);
+}
+function isNewGhazal(k) { const p = pieces[k]; if (!p) return false; const n = falOf(p); for (let j = 0; j < k; j++) if (falOf(pieces[j]) === n) return false; return true; }
+function collectedUpTo(k) { return collected(pieces.slice(0, k + 1)); }
 function beitHTML(b) { return '<div class="beit"><span class="m1">' + b[0] + '</span><span class="m2">' + (b[1] || '') + '</span></div>'; }
 function firstSentences(t, n) { const parts = t.split(/(?<=[.!؟])\s+/); return parts.slice(0, n).join(' '); }
 function falCardHTML(k, open) {
   const p = pieces[k];
   return '<div class="falcard' + (open ? ' open' : '') + '" id="falCard" data-k="' + k + '">' +
-    '<div class="fal-k">' + IC.scroll + tr('Fal-e Hafez', 'فال حافظ') + '</div>' +
-    '<div class="fal-seal"><div class="seal" aria-hidden="true"><span>حافظ</span></div><p>' + tr('Make a wish, then open your fal.', 'نیت کنید، بعد فالتان را باز کنید.') + '</p>' +
-    '<button type="button" class="cta fal-open"><span class="cta-label">' + tr('Open my fal', 'باز کردن فال') + '</span></button></div>' +
+    '<div class="fal-k">' + IC.scroll + tr('A ghazal of Hafez', 'غزل حافظ') + '</div>' +
+    (isNewGhazal(k) ? '<div class="fal-n">' + tr('A new ghazal for your Divan · ' + collectedUpTo(k) + ' of ' + FAL_N, 'غزلی تازه برای دیوان شما، ' + collectedUpTo(k) + ' از ' + FAL_N) + '</div>' : '') +
+    '<div class="fal-seal"><div class="seal" aria-hidden="true"><span>حافظ</span></div><p>' + tr('A new ghazal is waiting for you.', 'یک غزل تازه منتظر شماست.') + '</p>' +
+    '<button type="button" class="cta fal-open"><span class="cta-label">' + tr('Open the ghazal', 'باز کردن غزل') + '</span></button></div>' +
     '<div class="fal-body" lang="fa" dir="rtl"></div></div>';
 }
 function fillFal(card) {
@@ -1540,8 +1622,8 @@ function homeHTML() {
     thumbs = '<a class="loomrow" href="#gallery"><div class="loommini">' + loomHTML(c, rows, undefined, 'h') + '</div><div class="loomtxt"><div class="ln">' + rugName(c) + '</div>' +
       '<div class="lm">' + (rows ? tr(rows + ' of ' + ROWS + ' rows woven', rows + ' رج از ' + ROWS + ' رج بافته شده') : tr('Ready on the loom', 'آماده روی دار قالی')) + '</div>' +
       '<div class="bar"><i style="width:' + (rows / ROWS * 100) + '%"></i></div>' +
-      '<p class="lnote">' + tr('Every puzzle you finish weaves one row and opens a fal of Hafez.', 'هر پازلی که حل کنید یک رج از قالی را می‌بافد و یک فال حافظ برایتان باز می‌کند.') + '</p></div></a>';
-    if (last >= 0) thumbs += '<a class="lastfal" href="#fal-' + last + '"><span class="lf-k">' + IC.scroll + tr('Your latest fal', 'آخرین فال شما') + '</span><span class="lf-v" lang="fa" dir="rtl" data-fal="' + last + '">…</span></a>';
+      '<p class="lnote">' + tr('Every puzzle you finish weaves one row and adds a ghazal of Hafez to your collection.', 'هر پازلی که حل کنید یک رج از قالی را می‌بافد و یک غزل حافظ به مجموعه‌تان اضافه می‌کند.') + '</p></div></a>';
+    if (last >= 0) thumbs += '<a class="lastfal" href="#fal-' + last + '"><span class="lf-k">' + IC.scroll + tr('Your latest ghazal', 'آخرین غزل شما') + '<span class="lf-c">' + tr(collected() + ' of ' + FAL_N + ' ghazals', collected() + ' از ' + FAL_N + ' غزل') + '</span></span><span class="lf-v" lang="fa" dir="rtl" data-fal="' + last + '">…</span></a>';
   }
 
   return '<header class="top"><a class="wordmark" href="#home">' + tr('Sudoku <em>for Maman</em>', 'سودوکو <em>برای مامان</em>') + '</a>' +
@@ -1570,7 +1652,7 @@ function homeHTML() {
         '<div><div class="stat-n">' + best + '</div><div class="stat-l">' + tr('Best time', 'بهترین زمان') + '</div></div>' +
         '<div><div class="stat-n">' + bestStreak(pieces) + '</div><div class="stat-l">' + tr('Longest streak', 'رکورد پیاپی') + '</div></div></div></section>' +
       '<section class="card"><div class="sec-head"><h2>' + tr('Achievements', 'دستاوردها') + '</h2><span class="muted">' + got.length + tr(' of ', ' از ') + ACH.length + '</span></div><div class="medals">' + medals + '</div></section>' +
-      '<section class="card"><div class="sec-head"><h2>' + tr('Carpets & fals', 'قالی‌ها و فال‌ها') + '</h2>' + (pieces.length ? '<a class="seeall" href="#gallery">' + tr('See all ', 'همه ') + IC.next.replace('width="22" height="22"', 'width="16" height="16"') + '</a>' : '') + '</div>' + thumbs + '</section>' +
+      '<section class="card"><div class="sec-head"><h2>' + tr('Carpets & ghazals', 'قالی‌ها و غزل‌ها') + '</h2>' + (pieces.length ? '<a class="seeall" href="#gallery">' + tr('See all ', 'همه ') + IC.next.replace('width="22" height="22"', 'width="16" height="16"') + '</a>' : '') + '</div>' + thumbs + '</section>' +
     '</aside>' +
   '</div>' +
   '<footer class="foot"><div class="foot-l">' + IC.heart + tr('Made for Maman, with love', 'ساخته‌شده با عشق، برای مامان') + '</div><div class="sig">' + tr('Farshad', 'فرشاد') + '</div></footer>';
@@ -1820,10 +1902,11 @@ function showDone(fresh) {
     '<div class="stats3"><div><div class="stat-n">' + fmtTime(G.seconds) + '</div><div class="stat-l">' + tr('Time', 'زمان') + '</div></div>' +
     '<div><div class="stat-n">' + G.errors + '</div><div class="stat-l">' + tr(G.errors === 1 ? 'Mistake' : 'Mistakes', 'اشتباه') + '</div></div>' +
     '<div><div class="stat-n">' + G.hints + '</div><div class="stat-l">' + tr(G.hints === 1 ? 'Hint' : 'Hints', 'راهنما') + '</div></div></div>' +
+    (p && fresh && isNewGhazal(pieces.indexOf(p)) && collectedUpTo(pieces.indexOf(p)) === FAL_N ? '<div class="trophywin"><div class="dvart">' + divanSVG(1, 'w') + '</div><div class="k">' + tr('Trophy won', 'جایزه گرفتید') + '</div><h3>' + tr('You’ve collected the whole Divan of Hafez!', 'همهٔ دیوان حافظ را جمع کردید!') + '</h3></div>' : '') +
     (p ? falCardHTML(pieces.indexOf(p), !!p.opened) : '') +
     unlock +
     (next ? '<button type="button" class="cta" data-act="next"><span><span class="cta-label">' + tr('Next puzzle', 'پازل بعدی') + '</span><span class="cta-sub">' + (G.kind === 'r' ? LEVELS[G.level] : labelOf(parseId(next))) + '</span></span><span class="cta-ic">' + IC.arrow + '</span></button>' : '<p class="d-sub">' + tr('You’ve solved every puzzle there is. New ones arrive tomorrow.', 'همهٔ پازل‌ها را حل کرده‌اید. فردا پازل‌های تازه می‌رسد.') + '</p>') +
-    (p ? '<a class="textlink" href="#gallery">' + tr('See your carpets and fals', 'دیدن قالی‌ها و فال‌ها') + '</a>' : '<a class="textlink" href="#home">' + tr('Back to home', 'بازگشت به خانه') + '</a>');
+    (p ? '<a class="textlink" href="#gallery">' + tr('See your carpets and ghazals', 'دیدن قالی‌ها و غزل‌ها') + '</a>' : '<a class="textlink" href="#home">' + tr('Back to home', 'بازگشت به خانه') + '</a>');
   wireFal($('#falCard'));
   box.hidden = false;
   box.style.animation = 'up .6s var(--ease) both';
@@ -1854,11 +1937,17 @@ function subbar(href, label) { return '<div class="subbar"><a class="iconbtn" hr
 function mountGallery() {
   setView('gallery');
   const c = curCarpet(), rows = rowsDone(c);
-  let body = '<h1 class="title">' + tr('Carpets & fals', 'قالی‌ها و فال‌ها') + '</h1><p class="subtitle">' + tr('Every puzzle you finish weaves one row of a Persian carpet and opens a fal of Hafez.', 'هر پازلی که حل کنید یک رج از یک قالی ایرانی را می‌بافد و یک فال حافظ برایتان باز می‌کند.') + '</p>';
+  let body = '<h1 class="title">' + tr('Carpets & ghazals', 'قالی‌ها و غزل‌ها') + '</h1><p class="subtitle">' + tr('Every puzzle you finish weaves one row of a Persian carpet and adds a ghazal of Hafez to your collection.', 'هر پازلی که حل کنید یک رج از یک قالی ایرانی را می‌بافد و یک غزل حافظ به مجموعه‌تان اضافه می‌کند.') + '</p>';
   body += '<section class="card loomcard"><div class="loombig"><a href="#carpet-' + c + '">' + loomHTML(c, rows, undefined, 'g') + '</a></div><div class="loominfo"><div class="daily-k">' + tr('On the loom', 'روی دار قالی') + '</div>' +
     '<h2 class="lname">' + rugName(c) + '</h2><div class="lm">' + tr(rows + ' of ' + ROWS + ' rows woven', rows + ' رج از ' + ROWS + ' رج بافته شده') + '</div><div class="bar"><i style="width:' + (rows / ROWS * 100) + '%"></i></div>' +
     '<p class="lnote">' + (rows ? tr((ROWS - rows) + ' more puzzles and it’s finished.', (ROWS - rows) + ' پازل دیگر تا تمام شدن این قالی.') : tr('Finish a puzzle to weave the first row.', 'با حل اولین پازل، اولین رج بافته می‌شود.')) + '</p>' +
     (pieces.length ? '' : '<a class="cta" href="#play/' + (nextId(0) || 'b:0:0') + '"><span class="cta-label">' + tr('Play a puzzle', 'یک پازل بازی کنید') + '</span><span class="cta-ic">' + IC.arrow + '</span></a>') + '</div></section>';
+  {
+    const n = collected(), done = n >= FAL_N;
+    body += '<section class="card divancard' + (done ? ' won' : '') + '"><div class="dvart">' + divanSVG(n / FAL_N, 'g') + '</div><div class="loominfo"><div class="daily-k">' + (done ? tr('Trophy won', 'جایزه گرفتید') : tr('Your collection', 'مجموعهٔ شما')) + '</div>' +
+      '<h2 class="lname">' + tr('Divan of Hafez', 'دیوان حافظ') + '</h2><div class="lm">' + tr(n + ' of ' + FAL_N + ' ghazals collected', n + ' غزل از ' + FAL_N + ' غزل جمع شده') + '</div><div class="bar gold"><i style="width:' + (n / FAL_N * 100) + '%"></i></div>' +
+      '<p class="lnote">' + (done ? tr('You’ve collected every ghazal. The golden Divan is yours.', 'همهٔ غزل‌ها را جمع کرده‌اید. دیوان طلایی حافظ مال شماست.') : tr('Every puzzle brings a ghazal you don’t have yet. Collect all ' + FAL_N + ' to win the golden Divan.', 'هر پازل یک غزل تازه برایتان می‌آورد. همهٔ ' + FAL_N + ' غزل را جمع کنید تا دیوان طلایی حافظ جایزهٔ شما شود.')) + '</p></div></section>';
+  }
   if (c > 0) {
     let t = '';
     for (let i = c - 1; i >= 0; i--) {
@@ -1873,7 +1962,7 @@ function mountGallery() {
       const p = pieces[k];
       f += '<a class="falrow" href="#fal-' + k + '"><span class="fr-v" lang="fa" dir="rtl" data-fal="' + k + '">…</span><span class="fr-m">' + fmtDate(p.date) + tr(' · ', '، ') + pieceLabel(p) + '</span></a>';
     }
-    body += '<section class="gsec"><h2 class="gh">' + tr('Your book of fals', 'دفتر فال‌های شما') + '</h2><div class="card falbook">' + f + '</div></section>';
+    body += '<section class="gsec"><h2 class="gh">' + tr('Your ghazals', 'غزل‌های شما') + '</h2><div class="card falbook">' + f + '</div></section>';
   }
   root.innerHTML = '<div class="view"><div class="gwrap">' + subbar('home', tr('Home', 'خانه')) + body + '</div></div>';
   if (pieces.length) loadHafez(function () { $$('.fr-v').forEach(function (el) { const p = pieces[+el.getAttribute('data-fal')]; if (p) el.textContent = HAFEZ[falOf(p)][0][0][0]; }); });
@@ -1886,7 +1975,7 @@ function mountCarpet(c) {
   const secs = ps.reduce(function (a, p) { return a + (p.secs || 0); }, 0);
   let meta = done ? tr('Woven from ', 'بافته‌شده از ') + fmtDate(ps[0].date) + tr(' to ', ' تا ') + fmtDate(ps[ps.length - 1].date) : tr(rows + ' of ' + ROWS + ' rows woven so far', 'تا اینجا ' + rows + ' رج از ' + ROWS + ' رج بافته شده');
   const r = rugOf(c);
-  root.innerHTML = '<div class="view">' + subbar('gallery', tr('Carpets & fals', 'قالی‌ها و فال‌ها')) +
+  root.innerHTML = '<div class="view">' + subbar('gallery', tr('Carpets & ghazals', 'قالی‌ها و غزل‌ها')) +
     '<div class="piece"><div class="rugview">' + (done ? carpetSVG(c, 1, { uid: 'v' }) : loomHTML(c, rows, undefined, 'v')) + '</div>' +
     '<div><h1 class="p-title">' + rugName(c) + '</h1><p class="p-meta">' + meta + '</p>' +
     '<div class="stats3"><div><div class="stat-n">' + rows + '</div><div class="stat-l">' + tr('Puzzles', 'پازل') + '</div></div><div><div class="stat-n">' + fmtTime(secs) + '</div><div class="stat-l">' + tr('Total time', 'زمان کل') + '</div></div><div><div class="stat-n">' + ps.filter(function (p) { return p.errors === 0; }).length + '</div><div class="stat-l">' + tr('Without mistakes', 'بدون اشتباه') + '</div></div></div>' +
@@ -1904,10 +1993,10 @@ function mountFal(k) {
   setView('fal:' + k);
   const n = falOf(p);
   root.innerHTML = '<div class="view">' +
-    '<article class="falpage">' + subbar('gallery', tr('Carpets & fals', 'قالی‌ها و فال‌ها')) + '<div class="fal-k">' + IC.scroll + tr('Fal-e Hafez', 'فال حافظ') + '</div>' +
+    '<article class="falpage">' + subbar('gallery', tr('Carpets & ghazals', 'قالی‌ها و غزل‌ها')) + '<div class="fal-k">' + IC.scroll + tr('Divan of Hafez', 'دیوان حافظ') + '</div>' +
     '<h1 class="p-title" id="gtitle">' + tr('Ghazal', 'غزل') + '</h1><p class="p-meta">' + fmtDate(p.date) + tr(' · after ', '، بعد از ') + pieceLabel(p) + '</p>' +
     '<div class="card ghazalcard" lang="fa" dir="rtl"><div class="ghazal full" id="ghz"><p class="fal-wait">' + tr('Opening the Divan…', 'دیوان حافظ را باز می‌کنیم…') + '</p></div></div>' +
-    (pieces.length > 1 ? '<div class="p-nav"><button type="button" class="iconbtn" id="prev" aria-label="' + tr('Previous fal', 'فال قبلی') + '">' + IC.back + '</button><span class="p-count">' + (k + 1) + tr(' of ', ' از ') + pieces.length + '</span><button type="button" class="iconbtn" id="next" aria-label="' + tr('Next fal', 'فال بعدی') + '">' + IC.next + '</button></div>' : '') +
+    (pieces.length > 1 ? '<div class="p-nav"><button type="button" class="iconbtn" id="prev" aria-label="' + tr('Previous ghazal', 'غزل قبلی') + '">' + IC.back + '</button><span class="p-count">' + (k + 1) + tr(' of ', ' از ') + pieces.length + '</span><button type="button" class="iconbtn" id="next" aria-label="' + tr('Next ghazal', 'غزل بعدی') + '">' + IC.next + '</button></div>' : '') +
     '<p class="credit">' + tr('Text: Qazvini–Ghani edition, via Ganjoor and the Open Philology Project.', 'متن غزل: تصحیح قزوینی و غنی، از گنجور و پروژهٔ فیلولوژی باز.') + '</p></article></div>';
   if (!p.opened) { p.opened = true; Store.set('pieces', pieces); }
   loadHafez(function () {

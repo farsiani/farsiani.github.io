@@ -22,7 +22,7 @@
 <link rel="preload" as="image" href="img/owl-wave.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@500;600;700;800&family=Noto+Naskh+Arabic:wght@500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@500;600;700;800&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* =====================================================================
    Design tokens
@@ -385,6 +385,69 @@ svg{display:block}
 .sw button{width:42px;height:42px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(43,36,32,.12);transition:transform .15s var(--ease)}
 .sw button:active{transform:scale(.9)}
 .sw button[aria-pressed=true]{box-shadow:inset 0 0 0 1px rgba(43,36,32,.12),0 0 0 3px var(--bg),0 0 0 5px var(--claret)}
+/* carpets */
+.rug{display:block;width:100%;height:auto}
+.board.loom-on{display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 90% at 50% 35%,rgba(255,250,240,.85),rgba(236,222,198,.55));overflow:hidden}
+.loomframe{height:100%;padding:5% 0;display:flex;justify-content:center;align-items:center}
+.loomframe .rug{height:100%;width:auto;filter:drop-shadow(0 12px 16px rgba(70,40,15,.28))}
+.loommini .rug,.loombig .rug,.tile .rug,.rugview .rug{filter:drop-shadow(0 8px 12px rgba(70,40,15,.22))}
+.loomrow{display:grid;grid-template-columns:84px minmax(0,1fr);gap:18px;align-items:center}
+.ln{font-size:17px;font-weight:800}
+.lm{font-size:13px;font-weight:600;color:var(--ink2);margin-top:3px}
+.bar{height:6px;border-radius:99px;background:var(--sunk);margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:inherit;background:var(--claret)}
+.lnote{font-size:13px;font-weight:500;color:var(--ink2);margin-top:10px;line-height:1.55}
+.lastfal{display:block;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.lf-k,.fal-k{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:var(--claret);letter-spacing:.01em}
+.lf-k svg,.fal-k svg{width:17px;height:17px}
+.lf-v,.fr-v{display:block;font-family:'Amiri','Noto Naskh Arabic',serif;font-size:20px;line-height:1.85;color:var(--ink);margin-top:2px}
+.loomcard{display:grid;grid-template-columns:132px minmax(0,1fr);gap:20px;align-items:center;margin-top:26px}
+.loombig a{display:block}
+.lname{font-family:var(--serif);font-size:32px;line-height:1.05;margin-top:4px}
+[lang=fa] .lname{font-family:inherit;font-size:24px;line-height:1.5;font-weight:800}
+.loominfo .cta{margin-top:16px}
+.gsec{margin-top:36px}
+.gh{font-family:var(--serif);font-size:28px;line-height:1.1;margin-bottom:14px}
+[lang=fa] .gh{font-family:inherit;font-size:21px;font-weight:800;line-height:1.5}
+.grid.rugs .tile a{display:block;transition:transform .25s var(--ease)}
+.grid.rugs .tile a:hover{transform:translateY(-4px)}
+.falbook{padding:4px 22px}
+.falrow{display:block;padding:14px 0;border-bottom:1px solid var(--line)}
+.falrow:last-child{border-bottom:0}
+.fr-m{display:block;font-size:12.5px;font-weight:600;color:var(--ink2);margin-top:2px}
+.rugview .rug{max-height:72vh;width:auto;max-width:100%;margin:0 auto}
+.rugnote{color:var(--ink2);font-weight:500;margin-top:18px}
+/* fal */
+.falcard{margin-top:20px;border-radius:18px;padding:18px 18px 20px;text-align:center;background:linear-gradient(180deg,#FBF4E6,#F3E4CA);box-shadow:inset 0 0 0 1px rgba(150,110,50,.22);color:#3A2A22}
+.falcard .fal-k{color:#8E2F3B}
+.fal-seal p{font-size:15px;font-weight:600;color:#6A564A;margin:12px 0 14px}
+.seal{width:68px;height:68px;margin:14px auto 0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 38% 32%,#B24A57,#8E2F3B 60%,#6E2029);box-shadow:inset 0 0 0 4px rgba(255,255,255,.08),inset 0 0 0 6px rgba(0,0,0,.12),0 6px 14px -6px rgba(110,32,41,.7)}
+.seal span{font-family:'Noto Naskh Arabic',serif;font-weight:700;font-size:20px;color:#EED9A8;transform:translateY(-1px)}
+.fal-open{display:inline-flex;height:50px;padding:0 26px;justify-content:center}
+.falcard .fal-body{display:none}
+.falcard.open .fal-seal{display:none}
+.falcard.open .fal-body{display:block}
+.falcard.opening .fal-body{animation:up .6s var(--ease) both}
+.ghazal{font-family:'Amiri','Noto Naskh Arabic',serif;font-size:21px;line-height:1.95;color:inherit}
+.ghazal .m1,.ghazal .m2{text-wrap:balance}
+.ghazal .beit{display:flex;flex-direction:column;padding:6px 0}
+.ghazal .m1{text-align:start}
+.ghazal .m2{text-align:end}
+.falcard .ghazal{margin-top:10px;padding:0 4px;font-size:20px;line-height:1.9}
+.fal-t{font-size:15px;line-height:1.95;font-weight:500;color:#5A483E;margin-top:8px;text-align:start}
+.falcard .textlink{color:#6A564A}
+.fal-wait{font-size:15px;color:var(--ink2);padding:12px 0}
+.falpage{max-width:720px;margin:0 auto}
+.gwrap{max-width:880px;margin:0 auto}
+.falpage .fal-k{margin-top:18px}
+.falpage .p-title{margin-top:8px}
+.ghazalcard{margin-top:22px;padding:22px 24px}
+.ghazal.full .beit{padding:10px 0;border-bottom:1px dashed var(--line2)}
+.ghazal.full .beit:last-child{border-bottom:0}
+.tafsir{margin-top:16px}
+.tafsir p{font-size:16px;line-height:2;font-weight:500;color:var(--ink2)}
+.credit{font-size:12px;color:var(--ink3);margin-top:24px;line-height:1.6}
+
 
 /* =====================================================================
    Language (Farsi, right-to-left)
@@ -475,6 +538,11 @@ p,h1,h2{text-wrap:pretty}
   .bt{font-size:32px}
   .days{grid-template-columns:repeat(2,minmax(0,1fr))}
   .piece{grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:56px;align-items:start}
+  .loomcard{grid-template-columns:220px minmax(0,1fr);gap:34px;padding:28px}
+  .grid.rugs{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .ghazal.full .beit{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+  .ghazal.full .m1,.ghazal.full .m2{text-align:center}
+  .ghazal.full{font-size:24px}
   .p-title{font-size:64px;margin-top:8px}
   [lang=fa] .p-title{font-size:48px}
 }
@@ -764,6 +832,8 @@ const IC = {
   clock: sv('<circle cx="12" cy="12.5" r="8"/><path d="M12 8.2v4.3l2.8 1.8M9.5 2.8h5"/>'),
   flame: sv('<path d="M12 3.2c.4 3.1 4.9 4.9 4.9 10a4.9 4.9 0 0 1-9.8 0c0-2.4 1.2-3.9 2.3-4.9.2 1.6 1 2.8 2.1 3.2-.2-3.2.1-5.8.5-8.3z"/>'),
   star8: sv('<path d="M12 3.5 14.5 6h3.5v3.5l2.5 2.5-2.5 2.5V18h-3.5L12 20.5 9.5 18H6v-3.5L3.5 12 6 9.5V6h3.5z"/>'),
+  rug: sv('<rect x="5" y="4" width="14" height="16" rx="1.5"/><path d="M12 8.2 15 12l-3 3.8L9 12z"/><path d="M8 2v2M12 2v2M16 2v2M8 20v2M12 20v2M16 20v2"/>'),
+  scroll: sv('<path d="M7 4h11a2 2 0 0 1 2 2v1H9"/><path d="M9 7v11a2 2 0 0 1-4 0v-2h2"/><path d="M9 18h9a2 2 0 0 0 2-2V7"/><path d="M12 10.5h5M12 13.5h5"/>'),
   frames: sv('<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>')
 };
 
@@ -794,7 +864,7 @@ const ACH = [
   { id: 'swift', name: ['Under 5 minutes', 'زیر پنج دقیقه'], icon: 'clock', test: function (ps) { return ps.some(function (p) { return p.secs < 300; }); } },
   { id: 'streak', name: ['Three days running', 'سه روز پیاپی'], icon: 'flame', test: function (ps) { return bestStreak(ps) >= 3; } },
   { id: 'expert', name: ['Expert solve', 'پازل حرفه‌ای'], icon: 'star8', test: function (ps) { return ps.some(function (p) { return p.level === 3; }); } },
-  { id: 'ten', name: ['Ten pieces', 'ده اثر'], icon: 'frames', test: function (ps) { return ps.length >= 10; } }
+  { id: 'carpet', name: ['First carpet', 'اولین قالی'], icon: 'rug', test: function (ps) { return ps.length >= ROWS; } }
 ];
 function earned(list) { return ACH.filter(function (a) { return a.test(list); }).map(function (a) { return a.id; }); }
 function medalHTML(a, on, fresh, delay) {
@@ -902,7 +972,7 @@ function finishIfSolved() {
   if (!isSolvedNow()) return;
   const before = earned(pieces);
   G.solved = true; G.paused = false;
-  pieces.push({ id: Date.now(), pid: G.id, kind: G.kind, pdate: G.date, idx: G.idx, sol: G.sol, level: G.level, secs: G.seconds, errors: G.errors, hints: G.hints, date: Date.now(), look: pieces.length % 4 });
+  pieces.push({ id: Date.now(), pid: G.id, kind: G.kind, pdate: G.date, idx: G.idx, sol: G.sol, level: G.level, secs: G.seconds, errors: G.errors, hints: G.hints, date: Date.now(), fal: Math.floor(Math.random() * 495) });
   Store.set('pieces', pieces);
   celebrate = { fresh: earned(pieces).filter(function (id) { return before.indexOf(id) < 0; }) };
 }
@@ -1121,13 +1191,218 @@ function owlSay(kind) {
 /* =====================================================================
    Art: a finished grid drawn as shapes
    ===================================================================== */
-function artHTML(sol, lookIdx, animate) {
-  let h = '<div class="art look' + lookIdx + (animate ? ' pop' : '') + '" role="img" aria-label="' + tr('Finished puzzle drawn as shapes', 'پازل حل‌شده به شکل نقش‌ها') + '">';
-  for (let i = 0; i < 81; i++) {
-    const style = animate ? ' style="animation-delay:' + ((Math.floor(i / 9) + (i % 9)) * 26) + 'ms"' : '';
-    h += '<i class="s' + sol[i] + '"' + style + '></i>';
+/* Persian carpet, drawn as SVG. carpetSVG(index, progress 0..1, opts) */
+const RUGS = [
+  { id: 'kashan',  en: 'Kashan',  fa: 'کاشان',  F: '#8C2131', F2: '#A23443', B: '#1E2A4D', G: '#E9DCC0', M1: '#1E2A4D', M2: '#E9DCC0', M3: '#8C2131', C1: '#1E2A4D', C2: '#C9A04A', A: '#C9A04A', L: '#E9DCC0', n: 16, geo: false },
+  { id: 'nain',    en: 'Nain',    fa: 'نائین',  F: '#ECE2CC', F2: '#DCCDAE', B: '#24375E', G: '#ECE2CC', M1: '#24375E', M2: '#8DA6C4', M3: '#ECE2CC', C1: '#24375E', C2: '#8DA6C4', A: '#B88F4C', L: '#ECE2CC', n: 12, geo: false },
+  { id: 'heriz',   en: 'Heriz',   fa: 'هریس',   F: '#A9442D', F2: '#BC5A41', B: '#1F2B45', G: '#E6D6B5', M1: '#1F2B45', M2: '#E6D6B5', M3: '#A9442D', C1: '#E6D6B5', C2: '#1F2B45', A: '#6F8F7A', L: '#E6D6B5', n: 8, geo: true },
+  { id: 'isfahan', en: 'Isfahan', fa: 'اصفهان', F: '#EFE6D2', F2: '#E0D2B4', B: '#8E2232', G: '#1F2C50', M1: '#8E2232', M2: '#1F2C50', M3: '#EFE6D2', C1: '#1F2C50', C2: '#8E2232', A: '#C39A48', L: '#EFE6D2', n: 16, geo: false },
+  { id: 'kerman',  en: 'Kerman',  fa: 'کرمان',  F: '#F1E4D6', F2: '#E6CFC0', B: '#6F8B78', G: '#F1E4D6', M1: '#C46B6B', M2: '#F1E4D6', M3: '#6F8B78', C1: '#6F8B78', C2: '#C46B6B', A: '#D9A85C', L: '#F1E4D6', n: 12, geo: false },
+  { id: 'bijar',   en: 'Bijar',   fa: 'بیجار',  F: '#1D2742', F2: '#2A3657', B: '#8B2631', G: '#E5D6B6', M1: '#8B2631', M2: '#E5D6B6', M3: '#1D2742', C1: '#8B2631', C2: '#E5D6B6', A: '#C99A43', L: '#E5D6B6', n: 8, geo: true },
+  { id: 'qom',     en: 'Qom',     fa: 'قم',     F: '#3E7F94', F2: '#4B90A6', B: '#EEE4CC', G: '#7A2533', M1: '#EEE4CC', M2: '#7A2533', M3: '#3E7F94', C1: '#EEE4CC', C2: '#7A2533', A: '#C9A04A', L: '#7A2533', n: 16, geo: false },
+  { id: 'tabriz',  en: 'Tabriz',  fa: 'تبریز',  F: '#E9DCC4', F2: '#D9C7A6', B: '#7E2B2B', G: '#E9DCC4', M1: '#2F4A3F', M2: '#E9DCC4', M3: '#7E2B2B', C1: '#7E2B2B', C2: '#2F4A3F', A: '#C49445', L: '#E9DCC4', n: 12, geo: false },
+  { id: 'qazvin',  en: 'Qazvin',  fa: 'قزوین',  F: '#7B1F2E', F2: '#902F3D', B: '#E8D9B8', G: '#1E2A44', M1: '#E8D9B8', M2: '#1E2A44', M3: '#C99C45', C1: '#E8D9B8', C2: '#1E2A44', A: '#C99C45', L: '#1E2A44', n: 16, geo: false }
+];
+function rugOf(i) { return RUGS[i % RUGS.length]; }
+
+function carpetSVG(index, progress, opts) {
+  opts = opts || {};
+  const r = rugOf(index), uid = 'c' + index + (opts.uid || '');
+  const W = 240, H = 360, Y0 = 12;                 /* carpet body; fringe above and below */
+  const p = Math.max(0, Math.min(1, progress));
+  const f2 = function (x) { return Math.round(x * 10) / 10; };
+  const out = [];
+  const lobes = function (cx, cy, R, n, depth, rot, geo) {
+    const pts = [], N = geo ? n * 2 : n * 24;
+    for (let k = 0; k < N; k++) {
+      const t = rot + (k / N) * Math.PI * 2;
+      const rr = geo ? (k % 2 ? R * (1 - depth) : R) : R * (1 - depth + depth * Math.pow(Math.abs(Math.cos(n * t / 2)), 0.7));
+      pts.push(f2(cx + rr * Math.sin(t)) + ',' + f2(cy - rr * Math.cos(t)));
+    }
+    return 'M' + pts.join('L') + 'Z';
+  };
+  const rosDefs = {};
+  let rosN = 0;
+  const rosette = function (cx, cy, R, c1, c2, c3) {
+    const key = c1 + c2 + c3;
+    if (!rosDefs[key]) {
+      let d = '<g id="' + uid + 'r' + (rosN++) + '"><circle r="10" fill="' + c1 + '"/>';
+      for (let k = 0; k < 8; k++) d += '<ellipse cy="-5.5" rx="2.2" ry="4.2" fill="' + c2 + '" transform="rotate(' + (k * 45) + ')"/>';
+      rosDefs[key] = { id: uid + 'r' + (rosN - 1), d: d + '<circle r="2.6" fill="' + c3 + '"/></g>' };
+    }
+    return '<use href="#' + rosDefs[key].id + '" transform="translate(' + f2(cx) + ' ' + f2(cy) + ') scale(' + f2(R / 10) + ')"/>';
+  };
+  out.push('<defs>');
+  /* field allover: small flowers on a diagonal lattice */
+  out.push('<pattern id="' + uid + 'f" width="16" height="16" patternUnits="userSpaceOnUse">' +
+    '<path d="M8 3.2L9.3 6.7 12.8 8 9.3 9.3 8 12.8 6.7 9.3 3.2 8 6.7 6.7Z" fill="' + r.F2 + '"/>' +
+    '<circle cx="8" cy="8" r="1.1" fill="' + r.A + '" opacity=".75"/>' +
+    '<circle cx="0" cy="0" r="1.3" fill="' + r.F2 + '"/><circle cx="16" cy="0" r="1.3" fill="' + r.F2 + '"/><circle cx="0" cy="16" r="1.3" fill="' + r.F2 + '"/><circle cx="16" cy="16" r="1.3" fill="' + r.F2 + '"/></pattern>');
+  /* knot texture */
+  out.push('<pattern id="' + uid + 'k" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="2" height="1" fill="#000" opacity=".07"/><rect x="1" y="1" width="1" height="1" fill="#fff" opacity=".05"/></pattern>');
+  out.push('<pattern id="' + uid + 'wp" width="3" height="10" patternUnits="userSpaceOnUse"><rect x="1.5" width="1" height="10" fill="#D9CBB1"/></pattern>');
+  out.push('<radialGradient id="' + uid + 'g" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".13"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></radialGradient>');
+  const fx = 46, fy = Y0 + 46, fw = W - 92, fh = H - 92;
+  out.push('<clipPath id="' + uid + 'fc"><rect x="' + fx + '" y="' + fy + '" width="' + fw + '" height="' + fh + '"/></clipPath>');
+  const wovenTop = Y0 + H - p * H;
+  const from = (opts.from !== undefined && opts.from !== null && opts.from < p) ? Math.max(0, opts.from) : null;
+  const ANIM = function (attr, a, b) { return '<animate attributeName="' + attr + '" from="' + f2(a) + '" to="' + f2(b) + '" begin="' + (opts.delay || 0.35) + 's" dur="1.5s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".25 .8 .25 1"/>'; };
+  if (from !== null) {
+    const ft = Y0 + H - from * H;
+    out.push('<clipPath id="' + uid + 'w"><rect x="-20" y="' + f2(ft) + '" width="' + (W + 40) + '" height="' + f2(from * H + 20) + '">' + ANIM('y', ft, wovenTop) + ANIM('height', from * H + 20, p * H + 20) + '</rect></clipPath>');
+  } else out.push('<clipPath id="' + uid + 'w"><rect x="-20" y="' + f2(wovenTop) + '" width="' + (W + 40) + '" height="' + f2(p * H + 20) + '"/></clipPath>');
+  out.push('</defs>');
+
+  /* fringe (bottom always: the warp ends; top once finished) */
+  const fringe = function (y0, y1) {
+    const d = y1 > y0 ? 1 : -1;
+    let a = '', b = '', k = '';
+    for (let x = 3.5; x < W - 2; x += 3) { const x2 = f2(x + (((x * 7) % 3) - 1) * 0.6); a += 'M' + x + ' ' + y0 + 'L' + x2 + ' ' + y1; b += 'M' + x + ' ' + y0 + 'L' + x2 + ' ' + f2(y1 - d * 0.6); }
+    for (let x = 6; x < W - 3; x += 6) k += 'M' + f2(x - 2.2) + ' ' + (d > 0 ? y0 : y0 - 3) + 'h4.4v3h-4.4z';
+    return '<path d="' + a + '" stroke="#CDBE9F" stroke-width="1.5" stroke-linecap="round"/><path d="' + b + '" stroke="#F3EBDA" stroke-width=".8" stroke-linecap="round"/><path d="' + k + '" fill="#E2D5BA" stroke="#C4B391" stroke-width=".5"/>';
+  };
+  out.push(fringe(Y0 + H, Y0 + H + 10));
+  if (p >= 1) out.push(from !== null ? '<g opacity="0">' + fringe(Y0, Y0 - 10) + '<animate attributeName="opacity" from="0" to="1" begin="' + ((opts.delay || 0.35) + 1.4) + 's" dur=".6s" fill="freeze"/></g>' : fringe(Y0, Y0 - 10));
+
+  /* unwoven warp on the loom */
+  if (p < 1 || from !== null) {
+    out.push('<rect x="0" y="' + Y0 + '" width="' + W + '" height="' + H + '" fill="#F3EBDD"/><rect x="0" y="' + Y0 + '" width="' + W + '" height="' + H + '" fill="url(#' + uid + 'wp)"/>');
   }
-  return h + '</div>';
+
+  const g = [];
+  g.push('<rect x="0" y="' + Y0 + '" width="' + W + '" height="' + H + '" fill="' + r.B + '"/>');
+  /* outer guard */
+  g.push('<rect x="5" y="' + (Y0 + 5) + '" width="' + (W - 10) + '" height="' + (H - 10) + '" fill="none" stroke="' + r.G + '" stroke-width="6"/>');
+  const dotsAlong = function (inset, step, rad, c1, c2) {
+    const x0 = inset, y0 = Y0 + inset, w = W - 2 * inset, h = H - 2 * inset;
+    const rr = '<rect x="' + x0 + '" y="' + y0 + '" width="' + w + '" height="' + h + '" fill="none" stroke-width="' + f2(rad * 2) + '" stroke-linecap="round" ';
+    return rr + 'stroke="' + c1 + '" stroke-dasharray="0 ' + (step * 2) + '"/>' + rr + 'stroke="' + c2 + '" stroke-dasharray="0 ' + (step * 2) + '" stroke-dashoffset="' + step + '"/>';
+  };
+  g.push(dotsAlong(5, 6, 1.4, r.F, r.A));
+  /* main border: vine with rosettes and leaves */
+  const bi = 25, bx0 = bi, by0 = Y0 + bi, bx1 = W - bi, by1 = Y0 + H - bi;
+  const side = function (ax, ay, bx, by) {
+    const len = Math.hypot(bx - ax, by - ay), n = Math.max(3, Math.round(len / 30)), ux = (bx - ax) / len, uy = (by - ay) / len, nx = -uy, ny = ux;
+    let path = '', s = '';
+    for (let k = 0; k <= n * 8; k++) {
+      const t = k / (n * 8), d = Math.sin(t * n * Math.PI * 2) * 5;
+      const x = ax + ux * len * t + nx * d, y = ay + uy * len * t + ny * d;
+      path += (k ? 'L' : 'M') + f2(x) + ',' + f2(y);
+    }
+    s += '<path d="' + path + '" fill="none" stroke="' + r.A + '" stroke-width="1.3" opacity=".9"/>';
+    for (let k = 1; k < n; k++) {
+      const t = k / n, x = ax + ux * len * t, y = ay + uy * len * t;
+      s += rosette(x, y, 7, r.F, r.L, r.A);
+      const tl = t + 0.5 / n, lx = ax + ux * len * tl, ly = ay + uy * len * tl, ang = Math.atan2(uy, ux) * 180 / Math.PI;
+      s += '<ellipse cx="' + f2(lx) + '" cy="' + f2(ly) + '" rx="5.5" ry="2.4" fill="' + r.L + '" opacity=".95" transform="rotate(' + f2(ang + 35) + ' ' + f2(lx) + ' ' + f2(ly) + ')"/>';
+      s += '<ellipse cx="' + f2(lx) + '" cy="' + f2(ly) + '" rx="5.5" ry="2.4" fill="' + r.A + '" opacity=".9" transform="rotate(' + f2(ang - 35) + ' ' + f2(lx) + ' ' + f2(ly) + ')"/>';
+    }
+    return s;
+  };
+  g.push(side(bx0, by0, bx1, by0) + side(bx1, by0, bx1, by1) + side(bx1, by1, bx0, by1) + side(bx0, by1, bx0, by0));
+  [[bx0, by0], [bx1, by0], [bx1, by1], [bx0, by1]].forEach(function (c) { g.push(rosette(c[0], c[1], 9, r.L, r.F, r.A)); });
+  /* field */
+  g.push('<rect x="' + fx + '" y="' + fy + '" width="' + fw + '" height="' + fh + '" fill="' + r.F + '"/>');
+  g.push('<rect x="' + fx + '" y="' + fy + '" width="' + fw + '" height="' + fh + '" fill="url(#' + uid + 'f)"/>');
+  /* corner pieces (lachak) */
+  let cs = '<g id="' + uid + 'cp">' +
+    '<path d="' + lobes(0, 0, 46, r.n, 0.15, 0, r.geo) + '" fill="' + r.C1 + '" stroke="' + r.A + '" stroke-width="1.3"/>' +
+    '<circle r="38" fill="none" stroke="' + r.A + '" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="0 9.95"/>' +
+    '<path d="' + lobes(0, 0, 31, r.n, 0.13, Math.PI / r.n, r.geo) + '" fill="' + r.C2 + '" stroke="' + r.C1 + '" stroke-width="1"/>' +
+    '<path d="' + lobes(0, 0, 21, r.n, 0.16, 0, r.geo) + '" fill="' + r.C1 + '" stroke="' + r.A + '" stroke-width=".8"/>' +
+    rosette(0, 0, 13, r.C2, r.A, r.C1) + '</g>';
+  rosDefs['__cp'] = { d: cs };
+  cs = '';
+  [[fx, fy], [fx + fw, fy], [fx + fw, fy + fh], [fx, fy + fh]].forEach(function (c) { cs += '<use href="#' + uid + 'cp" transform="translate(' + c[0] + ' ' + c[1] + ')"/>'; });
+  g.push('<g clip-path="url(#' + uid + 'fc)">' + cs + '</g>');
+  /* inner guard */
+  g.push('<rect x="' + (fx - 5) + '" y="' + (fy - 5) + '" width="' + (fw + 10) + '" height="' + (fh + 10) + '" fill="none" stroke="' + r.G + '" stroke-width="5"/>');
+  g.push(dotsAlong(fx - 5 , 5, 1, r.B, r.F));
+  /* medallion (toranj) with pendants */
+  const cx = W / 2, cy = Y0 + H / 2;
+  [-1, 1].forEach(function (d) {
+    const py = cy + d * 68;
+    g.push('<line x1="' + cx + '" y1="' + f2(cy + d * 40) + '" x2="' + cx + '" y2="' + f2(py + d * 10) + '" stroke="' + r.A + '" stroke-width="2"/>');
+    g.push('<path d="' + lobes(cx, py, 12, 8, 0.25, 0, r.geo) + '" fill="' + r.M1 + '" stroke="' + r.A + '" stroke-width="1"/>');
+    g.push('<circle cx="' + cx + '" cy="' + f2(py) + '" r="4.5" fill="' + r.M2 + '"/>');
+    g.push('<path d="M' + cx + ',' + f2(py + d * 13) + 'l-4,' + (d * 6) + 'l4,' + (d * 6) + 'l4,' + (-d * 6) + 'Z" fill="' + r.A + '"/>');
+  });
+  g.push('<path d="' + lobes(cx, cy, 52, r.n, 0.14, 0, r.geo) + '" fill="' + r.M1 + '" stroke="' + r.A + '" stroke-width="1.6"/>');
+  g.push('<circle cx="' + cx + '" cy="' + cy + '" r="45.5" fill="none" stroke="' + r.A + '" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="0 ' + f2(Math.PI * 91 / (r.n * 2)) + '"/>');
+  g.push('<path d="' + lobes(cx, cy, 40, r.n, 0.18, Math.PI / r.n, r.geo) + '" fill="' + r.M2 + '" stroke="' + r.A + '" stroke-width=".8"/>');
+  g.push('<path d="' + lobes(cx, cy, 29, r.n / 2, 0.3, 0, true) + '" fill="' + r.M3 + '" stroke="' + r.A + '" stroke-width="1"/>');
+  g.push(rosette(cx, cy, 13, r.M2, r.A, r.M1));
+  g.push('<rect x=".6" y="' + (Y0 + .6) + '" width="' + (W - 1.2) + '" height="' + (H - 1.2) + '" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="1.2"/>');
+  /* texture and light */
+  g.push('<rect x="0" y="' + Y0 + '" width="' + W + '" height="' + H + '" fill="url(#' + uid + 'k)"/>');
+  g.push('<rect x="0" y="' + Y0 + '" width="' + W + '" height="' + H + '" fill="url(#' + uid + 'g)"/>');
+
+  let rd = ''; for (const k in rosDefs) rd += rosDefs[k].d;
+  out.push('<defs>' + rd + '</defs><g clip-path="url(#' + uid + 'w)">' + g.join('') + '</g>');
+  if (p > 0 && p < 1) {
+    if (from !== null) { const ft = Y0 + H - from * H; out.push('<rect x="0" y="' + f2(ft - 1.5) + '" width="' + W + '" height="3" fill="#FFF7E6" opacity=".9">' + ANIM('y', ft - 1.5, wovenTop - 1.5) + '</rect>'); }
+    else out.push('<rect x="0" y="' + f2(wovenTop - 1.5) + '" width="' + W + '" height="3" fill="#FFF7E6" opacity=".85"/>');
+  }
+
+  const vb = opts.loom ? '-16 -14 272 402' : '0 0 240 384';
+  let loom = '';
+  if (opts.loom) {
+    loom = '<rect x="-16" y="-14" width="272" height="10" rx="5" fill="#8A5A3B"/><rect x="-16" y="-14" width="272" height="3" rx="1.5" fill="#A87452"/>' +
+      '<rect x="-16" y="378" width="272" height="10" rx="5" fill="#8A5A3B"/><rect x="-16" y="378" width="272" height="3" rx="1.5" fill="#A87452"/>';
+    if (p < 1 || from !== null) loom += '<rect x="0" y="-4" width="' + W + '" height="' + (Y0 + 4) + '" fill="url(#' + uid + 'wp)"/>';
+  }
+  return '<svg class="rug" viewBox="' + vb + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + (opts.label || '') + '">' + loom + out.join('') + '</svg>';
+}
+
+
+const ROWS = 20;
+function carpetOf(k) { return Math.floor(k / ROWS); }
+function rowsDone(c) { return Math.max(0, Math.min(ROWS, pieces.length - c * ROWS)); }
+function curCarpet() { return carpetOf(pieces.length); }
+function rugName(c) { const r = rugOf(c), n = Math.floor(c / RUGS.length); return tr(r.en + ' carpet', 'قالی ' + r.fa) + (n ? ' ' + (n + 1) : ''); }
+function loomHTML(c, rows, fromRows, uid) {
+  return carpetSVG(c, rows / ROWS, { loom: rows < ROWS || fromRows !== undefined, from: fromRows === undefined ? null : fromRows / ROWS, uid: uid || '', label: rugName(c) });
+}
+
+/* ---------- Hafez ---------- */
+let HAFEZ = null, hafezBusy = false;
+const hafezWait = [];
+function loadHafez(cb) {
+  if (HAFEZ) { if (cb) cb(); return; }
+  if (cb) hafezWait.push(cb);
+  if (hafezBusy) return;
+  hafezBusy = true;
+  fetch('hafez.json').then(function (r) { return r.json(); }).then(function (d) { HAFEZ = d; hafezWait.splice(0).forEach(function (f) { f(); }); }).catch(function () { hafezBusy = false; });
+}
+function falOf(p) { if (typeof p.fal !== 'number') p.fal = hashStr(String(p.id)) % 495; return p.fal; }
+function beitHTML(b) { return '<div class="beit"><span class="m1">' + b[0] + '</span><span class="m2">' + (b[1] || '') + '</span></div>'; }
+function firstSentences(t, n) { const parts = t.split(/(?<=[.!؟])\s+/); return parts.slice(0, n).join(' '); }
+function falCardHTML(k, open) {
+  const p = pieces[k];
+  return '<div class="falcard' + (open ? ' open' : '') + '" id="falCard" data-k="' + k + '">' +
+    '<div class="fal-k">' + IC.scroll + tr('Fal-e Hafez', 'فال حافظ') + '</div>' +
+    '<div class="fal-seal"><div class="seal" aria-hidden="true"><span>حافظ</span></div><p>' + tr('Make a wish, then open your fal.', 'نیت کنید، بعد فالتان را باز کنید.') + '</p>' +
+    '<button type="button" class="cta fal-open"><span class="cta-label">' + tr('Open my fal', 'باز کردن فال') + '</span></button></div>' +
+    '<div class="fal-body" lang="fa" dir="rtl"></div></div>';
+}
+function fillFal(card) {
+  const k = +card.getAttribute('data-k'), p = pieces[k], body = card.querySelector('.fal-body');
+  if (!p || !body) return;
+  if (!HAFEZ) { body.innerHTML = '<p class="fal-wait">' + tr('Opening the Divan…', 'دیوان حافظ را باز می‌کنیم…') + '</p>'; loadHafez(function () { fillFal(card); }); return; }
+  const g = HAFEZ[falOf(p)];
+  body.innerHTML = '<div class="ghazal">' + beitHTML(g[0][0]) + '</div><p class="fal-t">' + firstSentences(g[1], 2) + '</p>' +
+    '<a class="textlink" href="#fal-' + k + '">' + tr('Read the whole ghazal', 'خواندن کامل غزل و فال') + '</a>';
+}
+function wireFal(card) {
+  if (!card) return;
+  if (card.classList.contains('open')) { fillFal(card); return; }
+  loadHafez();
+  card.querySelector('.fal-open').addEventListener('click', function () {
+    const p = pieces[+card.getAttribute('data-k')];
+    if (p) { p.opened = true; Store.set('pieces', pieces); }
+    card.classList.add('open', 'opening');
+    fillFal(card);
+  });
 }
 
 /* =====================================================================
@@ -1260,15 +1535,13 @@ function homeHTML() {
   const chev = '<span class="chev">' + IC.next + '</span>';
 
   let thumbs;
-  if (pieces.length) {
-    thumbs = '<div class="thumbs">';
-    pieces.slice(-3).reverse().forEach(function (p) {
-      const idx = pieces.indexOf(p);
-      thumbs += '<a href="#piece-' + idx + '" aria-label="' + tr('Open ', 'باز کردن ') + pieceLabel(p) + '">' + artHTML(p.sol, p.look, false) + '</a>';
-    });
-    thumbs += '</div>';
-  } else {
-    thumbs = '<p class="empty-note">' + tr('Every puzzle you finish becomes a small piece of art. Your first one will appear here.', 'هر پازلی که حل کنید به یک اثر هنری کوچک تبدیل می‌شود. اولین اثرتان اینجا نمایش داده می‌شود.') + '</p>';
+  {
+    const c = curCarpet(), rows = rowsDone(c), last = pieces.length ? pieces.length - 1 : -1;
+    thumbs = '<a class="loomrow" href="#gallery"><div class="loommini">' + loomHTML(c, rows, undefined, 'h') + '</div><div class="loomtxt"><div class="ln">' + rugName(c) + '</div>' +
+      '<div class="lm">' + (rows ? tr(rows + ' of ' + ROWS + ' rows woven', rows + ' رج از ' + ROWS + ' رج بافته شده') : tr('Ready on the loom', 'آماده روی دار قالی')) + '</div>' +
+      '<div class="bar"><i style="width:' + (rows / ROWS * 100) + '%"></i></div>' +
+      '<p class="lnote">' + tr('Every puzzle you finish weaves one row and opens a fal of Hafez.', 'هر پازلی که حل کنید یک رج از قالی را می‌بافد و یک فال حافظ برایتان باز می‌کند.') + '</p></div></a>';
+    if (last >= 0) thumbs += '<a class="lastfal" href="#fal-' + last + '"><span class="lf-k">' + IC.scroll + tr('Your latest fal', 'آخرین فال شما') + '</span><span class="lf-v" lang="fa" dir="rtl" data-fal="' + last + '">…</span></a>';
   }
 
   return '<header class="top"><a class="wordmark" href="#home">' + tr('Sudoku <em>for Maman</em>', 'سودوکو <em>برای مامان</em>') + '</a>' +
@@ -1297,7 +1570,7 @@ function homeHTML() {
         '<div><div class="stat-n">' + best + '</div><div class="stat-l">' + tr('Best time', 'بهترین زمان') + '</div></div>' +
         '<div><div class="stat-n">' + bestStreak(pieces) + '</div><div class="stat-l">' + tr('Longest streak', 'رکورد پیاپی') + '</div></div></div></section>' +
       '<section class="card"><div class="sec-head"><h2>' + tr('Achievements', 'دستاوردها') + '</h2><span class="muted">' + got.length + tr(' of ', ' از ') + ACH.length + '</span></div><div class="medals">' + medals + '</div></section>' +
-      '<section class="card"><div class="sec-head"><h2>' + tr('Your gallery', 'گالری شما') + '</h2>' + (pieces.length ? '<a class="seeall" href="#gallery">' + tr('See all ', 'همه ') + IC.next.replace('width="22" height="22"', 'width="16" height="16"') + '</a>' : '') + '</div>' + thumbs + '</section>' +
+      '<section class="card"><div class="sec-head"><h2>' + tr('Carpets & fals', 'قالی‌ها و فال‌ها') + '</h2>' + (pieces.length ? '<a class="seeall" href="#gallery">' + tr('See all ', 'همه ') + IC.next.replace('width="22" height="22"', 'width="16" height="16"') + '</a>' : '') + '</div>' + thumbs + '</section>' +
     '</aside>' +
   '</div>' +
   '<footer class="foot"><div class="foot-l">' + IC.heart + tr('Made for Maman, with love', 'ساخته‌شده با عشق، برای مامان') + '</div><div class="sig">' + tr('Farshad', 'فرشاد') + '</div></footer>';
@@ -1305,6 +1578,8 @@ function homeHTML() {
 function mountHome() {
   setView('home');
   root.innerHTML = '<div class="view">' + homeHTML() + '</div>';
+  const lf = $('.lf-v');
+  if (lf) loadHafez(function () { if (!lf.isConnected) return; const pc = pieces[+lf.getAttribute('data-fal')]; if (pc) lf.textContent = HAFEZ[falOf(pc)][0][0][0]; });
   $('#langBtn').addEventListener('click', function () { setLang(FA() ? 'en' : 'fa'); });
   $('#citySel').addEventListener('change', function (e) { cityKey = e.target.value; Store.set('city', cityKey); applySky(); mountHome(); });
   let winkT = null;
@@ -1482,11 +1757,10 @@ function updatePlay() {
       if (celebrate) {
         board.className = 'board';
         board.innerHTML = cellsHTML(true);
-        setTimeout(function () { if (view !== 'play') return; board.className = 'board art-on'; const pc = pieceFor(G.id); board.innerHTML = artHTML(G.sol, pc ? pc.look : 0, true); showDone(true); }, 1050);
+        setTimeout(function () { if (view !== 'play') return; board.className = 'board loom-on'; board.innerHTML = boardLoom(true); showDone(true); }, 1050);
       } else {
-        board.className = 'board art-on';
-        const pc = pieceFor(G.id);
-        board.innerHTML = artHTML(G.sol, pc ? pc.look : 0, false);
+        board.className = 'board loom-on';
+        board.innerHTML = boardLoom(false);
         showDone(false);
       }
     }
@@ -1515,10 +1789,21 @@ function updatePlay() {
   $('.tool[data-act="notes"]').setAttribute('aria-pressed', String(!!G.notesMode));
   $('.tool[data-act="undo"]').disabled = !G.history.length;
 }
+function boardLoom(anim) {
+  const pc = pieceFor(G.id);
+  const k = pc ? pieces.indexOf(pc) : pieces.length - 1, c = carpetOf(Math.max(0, k)), rows = (Math.max(0, k) % ROWS) + 1;
+  return '<div class="loomframe">' + loomHTML(c, rows, anim ? rows - 1 : undefined, 'b') + '</div>';
+}
 function pieceFor(id) { for (let k = pieces.length - 1; k >= 0; k--) if (pieces[k].pid === id) return pieces[k]; return null; }
 function hashStr(x) { let h = 0; for (let i = 0; i < x.length; i++) h = (h * 31 + x.charCodeAt(i)) >>> 0; return h; }
 const winQuips = {};
 function winQuip(id) { const k = lang + ':' + id; if (!winQuips[k]) winQuips[k] = pickLine('win'); return winQuips[k]; }
+function weaveNote(p) {
+  if (!p) return labelOf(G);
+  const k = pieces.indexOf(p), c = carpetOf(k), rows = k % ROWS + 1;
+  if (rows === ROWS) return tr('Your ' + rugName(c) + ' is finished!', rugName(c) + ' تمام شد!');
+  return tr('One more row on your ' + rugName(c) + ' · ' + rows + ' of ' + ROWS, 'یک رج به ' + rugName(c) + ' اضافه شد، ' + rows + ' از ' + ROWS);
+}
 function showDone(fresh) {
   const box = $('#done');
   const p = pieceFor(G.id);
@@ -1531,13 +1816,15 @@ function showDone(fresh) {
     unlock += '</div></div>';
   }
   box.innerHTML = '<div class="d-owl live">' + owl('cheer') + '</div>' +
-    '<h2>' + (fresh ? SAY.title[hashStr(G.id) % SAY.title.length] : tr('Already solved', 'قبلاً حل شده')) + '</h2>' + (fresh ? '<p class="quip d-quip">' + winQuip(G.id) + '</p>' : '') + '<p class="d-sub">' + labelOf(G) + (p ? tr(' is in your gallery', ' در گالری شماست') : '') + '</p>' +
+    '<h2>' + (fresh ? SAY.title[hashStr(G.id) % SAY.title.length] : tr('Already solved', 'قبلاً حل شده')) + '</h2>' + (fresh ? '<p class="quip d-quip">' + winQuip(G.id) + '</p>' : '') + '<p class="d-sub">' + weaveNote(p) + '</p>' +
     '<div class="stats3"><div><div class="stat-n">' + fmtTime(G.seconds) + '</div><div class="stat-l">' + tr('Time', 'زمان') + '</div></div>' +
     '<div><div class="stat-n">' + G.errors + '</div><div class="stat-l">' + tr(G.errors === 1 ? 'Mistake' : 'Mistakes', 'اشتباه') + '</div></div>' +
     '<div><div class="stat-n">' + G.hints + '</div><div class="stat-l">' + tr(G.hints === 1 ? 'Hint' : 'Hints', 'راهنما') + '</div></div></div>' +
+    (p ? falCardHTML(pieces.indexOf(p), !!p.opened) : '') +
     unlock +
     (next ? '<button type="button" class="cta" data-act="next"><span><span class="cta-label">' + tr('Next puzzle', 'پازل بعدی') + '</span><span class="cta-sub">' + (G.kind === 'r' ? LEVELS[G.level] : labelOf(parseId(next))) + '</span></span><span class="cta-ic">' + IC.arrow + '</span></button>' : '<p class="d-sub">' + tr('You’ve solved every puzzle there is. New ones arrive tomorrow.', 'همهٔ پازل‌ها را حل کرده‌اید. فردا پازل‌های تازه می‌رسد.') + '</p>') +
-    (p ? '<a class="textlink" href="#piece-' + pieces.indexOf(p) + '">' + tr('View it in your gallery', 'دیدن در گالری') + '</a>' : '<a class="textlink" href="#home">' + tr('Back to home', 'بازگشت به خانه') + '</a>');
+    (p ? '<a class="textlink" href="#gallery">' + tr('See your carpets and fals', 'دیدن قالی‌ها و فال‌ها') + '</a>' : '<a class="textlink" href="#home">' + tr('Back to home', 'بازگشت به خانه') + '</a>');
+  wireFal($('#falCard'));
   box.hidden = false;
   box.style.animation = 'up .6s var(--ease) both';
   if (fresh) {
@@ -1561,57 +1848,79 @@ function confetti() {
   setTimeout(function () { layer.remove(); }, 4200);
 }
 
-/* ---------- gallery ---------- */
+/* ---------- gallery: carpets and fals ---------- */
 function pieceLabel(p) { return p.kind ? labelOf({ kind: p.kind, date: p.pdate, idx: p.idx, level: p.level }, true) : labelOf(p); }
-function pieceTitle(p) { return p.kind === 'd' ? shortDate(p.pdate) : p.kind === 'r' ? tr('Fresh puzzle', 'پازل تازه') : labelOf(p.kind ? { kind: p.kind, idx: p.idx, level: p.level } : p); }
+function subbar(href, label) { return '<div class="subbar"><a class="iconbtn" href="#' + href + '" aria-label="' + tr('Back', 'بازگشت') + '">' + IC.back + '</a><span class="crumb">' + label + '</span></div>'; }
 function mountGallery() {
   setView('gallery');
-  let body;
+  const c = curCarpet(), rows = rowsDone(c);
+  let body = '<h1 class="title">' + tr('Carpets & fals', 'قالی‌ها و فال‌ها') + '</h1><p class="subtitle">' + tr('Every puzzle you finish weaves one row of a Persian carpet and opens a fal of Hafez.', 'هر پازلی که حل کنید یک رج از یک قالی ایرانی را می‌بافد و یک فال حافظ برایتان باز می‌کند.') + '</p>';
+  body += '<section class="card loomcard"><div class="loombig"><a href="#carpet-' + c + '">' + loomHTML(c, rows, undefined, 'g') + '</a></div><div class="loominfo"><div class="daily-k">' + tr('On the loom', 'روی دار قالی') + '</div>' +
+    '<h2 class="lname">' + rugName(c) + '</h2><div class="lm">' + tr(rows + ' of ' + ROWS + ' rows woven', rows + ' رج از ' + ROWS + ' رج بافته شده') + '</div><div class="bar"><i style="width:' + (rows / ROWS * 100) + '%"></i></div>' +
+    '<p class="lnote">' + (rows ? tr((ROWS - rows) + ' more puzzles and it’s finished.', (ROWS - rows) + ' پازل دیگر تا تمام شدن این قالی.') : tr('Finish a puzzle to weave the first row.', 'با حل اولین پازل، اولین رج بافته می‌شود.')) + '</p>' +
+    (pieces.length ? '' : '<a class="cta" href="#play/' + (nextId(0) || 'b:0:0') + '"><span class="cta-label">' + tr('Play a puzzle', 'یک پازل بازی کنید') + '</span><span class="cta-ic">' + IC.arrow + '</span></a>') + '</div></section>';
+  if (c > 0) {
+    let t = '';
+    for (let i = c - 1; i >= 0; i--) {
+      const end = pieces[(i + 1) * ROWS - 1];
+      t += '<figure class="tile"><a href="#carpet-' + i + '">' + carpetSVG(i, 1, { uid: 't' + i }) + '</a><figcaption><div class="tn">' + rugName(i) + '</div><div class="tm">' + tr('Finished ', 'تمام‌شده در ') + fmtDate(end.date) + '</div></figcaption></figure>';
+    }
+    body += '<section class="gsec"><h2 class="gh">' + tr('Finished carpets', 'قالی‌های بافته‌شده') + '</h2><div class="grid rugs">' + t + '</div></section>';
+  }
   if (pieces.length) {
-    let tiles = '';
-    pieces.slice().reverse().forEach(function (p, k) {
-      const idx = pieces.indexOf(p), lb = pieceLabel(p);
-      tiles += '<figure class="tile" style="animation-delay:' + Math.min(k, 12) * 40 + 'ms"><a href="#piece-' + idx + '" aria-label="' + tr('Open ', 'باز کردن ') + lb + '">' + artHTML(p.sol, p.look, false) + '</a>' +
-        '<figcaption><div class="tn">' + lb + '</div><div class="tm">' + (p.kind === 'b' ? LEVELS[p.level] + tr(' · ', '، ') : p.kind === 'r' ? fmtDate(p.date) + tr(' · ', '، ') : '') + fmtTime(p.secs) + '</div></figcaption></figure>';
-    });
-    body = '<h1 class="title">' + tr('Gallery', 'گالری') + '</h1><p class="subtitle">' + (pieces.length === 1 ? tr('One piece so far, from the first puzzle you finished.', 'یک اثر، از اولین پازلی که حل کردید.') : pieces.length + tr(' pieces, one for every puzzle you’ve finished.', ' اثر، یکی برای هر پازلی که حل کرده‌اید.')) + '</p><div class="grid">' + tiles + '</div>';
-  } else {
-    body = '<div class="gempty"><div class="g-owl live">' + owl('read') + '</div><h2>' + tr('Your gallery is waiting', 'گالری شما منتظر است') + '</h2>' +
-      '<p>' + tr('Every puzzle you finish turns into a small piece of art and is kept here.', 'هر پازلی که حل کنید به یک اثر هنری کوچک تبدیل می‌شود و اینجا می‌ماند.') + '</p>' +
-      '<a class="cta" href="#play/' + (nextId(0) || 'b:0:0') + '"><span class="cta-label">' + tr('Play a puzzle', 'یک پازل بازی کنید') + '</span><span class="cta-ic">' + IC.arrow + '</span></a></div>';
+    let f = '';
+    for (let k = pieces.length - 1; k >= 0; k--) {
+      const p = pieces[k];
+      f += '<a class="falrow" href="#fal-' + k + '"><span class="fr-v" lang="fa" dir="rtl" data-fal="' + k + '">…</span><span class="fr-m">' + fmtDate(p.date) + tr(' · ', '، ') + pieceLabel(p) + '</span></a>';
+    }
+    body += '<section class="gsec"><h2 class="gh">' + tr('Your book of fals', 'دفتر فال‌های شما') + '</h2><div class="card falbook">' + f + '</div></section>';
   }
-  root.innerHTML = '<div class="view"><div class="subbar"><a class="iconbtn" href="#home" aria-label="' + tr('Back to home', 'بازگشت به خانه') + '">' + IC.back + '</a><span class="crumb">' + tr('Home', 'خانه') + '</span></div>' + body + '</div>';
+  root.innerHTML = '<div class="view"><div class="gwrap">' + subbar('home', tr('Home', 'خانه')) + body + '</div></div>';
+  if (pieces.length) loadHafez(function () { $$('.fr-v').forEach(function (el) { const p = pieces[+el.getAttribute('data-fal')]; if (p) el.textContent = HAFEZ[falOf(p)][0][0][0]; }); });
 }
-
-/* ---------- piece ---------- */
-function mountPiece(idx) {
-  const p = pieces[idx];
-  if (!p) { location.hash = 'gallery'; return; }
-  setView('piece:' + idx);
-  const looks = [['#FBF7F0', tr('Ivory', 'عاجی')], ['#E3E9DC', tr('Sage', 'سبز مریمی')], ['#8E2F3B', tr('Claret', 'شرابی')], ['#2E2622', tr('Espresso', 'قهوه‌ای تیره')]];
-  let sw = '';
-  looks.forEach(function (l, i) { sw += '<button type="button" data-look="' + i + '" style="background:' + l[0] + '" aria-pressed="' + (i === p.look) + '" aria-label="' + tr(l[1] + ' colorway', 'رنگ‌بندی ' + l[1]) + '"></button>'; });
-  root.innerHTML = '<div class="view"><div class="subbar"><a class="iconbtn" href="#gallery" aria-label="' + tr('Back to gallery', 'بازگشت به گالری') + '">' + IC.back + '</a><span class="crumb">' + tr('Gallery', 'گالری') + '</span></div>' +
-    '<div class="piece"><div id="artHold">' + artHTML(p.sol, p.look, true) + '</div>' +
-    '<div><h1 class="p-title">' + pieceTitle(p) + '</h1>' +
-    '<p class="p-meta">' + LEVELS[p.level] + tr(' · Finished ', '، حل‌شده در ') + fmtDate(p.date) + '</p>' +
-    '<div class="stats3"><div><div class="stat-n">' + fmtTime(p.secs) + '</div><div class="stat-l">' + tr('Time', 'زمان') + '</div></div><div><div class="stat-n">' + p.errors + '</div><div class="stat-l">' + tr(p.errors === 1 ? 'Mistake' : 'Mistakes', 'اشتباه') + '</div></div><div><div class="stat-n">' + p.hints + '</div><div class="stat-l">' + tr(p.hints === 1 ? 'Hint' : 'Hints', 'راهنما') + '</div></div></div>' +
-    '<div class="colorway"><div class="k">' + tr('Colorway', 'رنگ‌بندی') + ' <span class="muted" id="lookName">' + looks[p.look][1] + '</span></div><div class="sw">' + sw + '</div></div>' +
-    (pieces.length > 1 ? '<div class="p-nav"><button type="button" class="iconbtn" id="prev" aria-label="' + tr('Previous piece', 'اثر قبلی') + '">' + IC.back + '</button><span class="p-count">' + (idx + 1) + tr(' of ', ' از ') + pieces.length + '</span><button type="button" class="iconbtn" id="next" aria-label="' + tr('Next piece', 'اثر بعدی') + '">' + IC.next + '</button></div>' : '') +
+function mountCarpet(c) {
+  const cur = curCarpet();
+  if (!(c >= 0 && c <= cur)) { location.replace('#gallery'); return; }
+  setView('carpet:' + c);
+  const rows = rowsDone(c), done = rows === ROWS, ps = pieces.slice(c * ROWS, c * ROWS + rows);
+  const secs = ps.reduce(function (a, p) { return a + (p.secs || 0); }, 0);
+  let meta = done ? tr('Woven from ', 'بافته‌شده از ') + fmtDate(ps[0].date) + tr(' to ', ' تا ') + fmtDate(ps[ps.length - 1].date) : tr(rows + ' of ' + ROWS + ' rows woven so far', 'تا اینجا ' + rows + ' رج از ' + ROWS + ' رج بافته شده');
+  const r = rugOf(c);
+  root.innerHTML = '<div class="view">' + subbar('gallery', tr('Carpets & fals', 'قالی‌ها و فال‌ها')) +
+    '<div class="piece"><div class="rugview">' + (done ? carpetSVG(c, 1, { uid: 'v' }) : loomHTML(c, rows, undefined, 'v')) + '</div>' +
+    '<div><h1 class="p-title">' + rugName(c) + '</h1><p class="p-meta">' + meta + '</p>' +
+    '<div class="stats3"><div><div class="stat-n">' + rows + '</div><div class="stat-l">' + tr('Puzzles', 'پازل') + '</div></div><div><div class="stat-n">' + fmtTime(secs) + '</div><div class="stat-l">' + tr('Total time', 'زمان کل') + '</div></div><div><div class="stat-n">' + ps.filter(function (p) { return p.errors === 0; }).length + '</div><div class="stat-l">' + tr('Without mistakes', 'بدون اشتباه') + '</div></div></div>' +
+    '<p class="rugnote">' + tr('Woven in the style of ' + r.en + ', one row for every puzzle.', 'به سبک قالی‌های ' + r.fa + '، یک رج برای هر پازل.') + '</p>' +
+    (cur > 0 ? '<div class="p-nav"><button type="button" class="iconbtn" id="prev" aria-label="' + tr('Previous carpet', 'قالی قبلی') + '">' + IC.back + '</button><span class="p-count">' + (c + 1) + tr(' of ', ' از ') + (cur + 1) + '</span><button type="button" class="iconbtn" id="next" aria-label="' + tr('Next carpet', 'قالی بعدی') + '">' + IC.next + '</button></div>' : '') +
     '</div></div></div>';
-  if (pieces.length > 1) {
-    $('#prev').addEventListener('click', function () { location.hash = 'piece-' + ((idx + pieces.length - 1) % pieces.length); });
-    $('#next').addEventListener('click', function () { location.hash = 'piece-' + ((idx + 1) % pieces.length); });
+  if (cur > 0) {
+    $('#prev').addEventListener('click', function () { location.hash = 'carpet-' + ((c + cur) % (cur + 1)); });
+    $('#next').addEventListener('click', function () { location.hash = 'carpet-' + ((c + 1) % (cur + 1)); });
   }
-  $$('.sw button').forEach(function (b) {
-    b.addEventListener('click', function () {
-      p.look = parseInt(b.getAttribute('data-look'), 10);
-      Store.set('pieces', pieces);
-      $$('.sw button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-      $('#lookName').textContent = looks[p.look][1];
-      $('#artHold').innerHTML = artHTML(p.sol, p.look, true);
-    });
+}
+function mountFal(k) {
+  const p = pieces[k];
+  if (!p) { location.replace('#gallery'); return; }
+  setView('fal:' + k);
+  const n = falOf(p);
+  root.innerHTML = '<div class="view">' +
+    '<article class="falpage">' + subbar('gallery', tr('Carpets & fals', 'قالی‌ها و فال‌ها')) + '<div class="fal-k">' + IC.scroll + tr('Fal-e Hafez', 'فال حافظ') + '</div>' +
+    '<h1 class="p-title">' + tr('Ghazal ' + (n + 1), 'غزل ' + (n + 1)) + '</h1><p class="p-meta">' + fmtDate(p.date) + tr(' · after ', '، بعد از ') + pieceLabel(p) + '</p>' +
+    '<div class="card ghazalcard" lang="fa" dir="rtl"><div class="ghazal full" id="ghz"><p class="fal-wait">' + tr('Opening the Divan…', 'دیوان حافظ را باز می‌کنیم…') + '</p></div></div>' +
+    '<section class="card tafsir" lang="fa" dir="rtl"><h2 class="gh">تعبیر فال</h2><p id="tfs"></p></section>' +
+    (pieces.length > 1 ? '<div class="p-nav"><button type="button" class="iconbtn" id="prev" aria-label="' + tr('Previous fal', 'فال قبلی') + '">' + IC.back + '</button><span class="p-count">' + (k + 1) + tr(' of ', ' از ') + pieces.length + '</span><button type="button" class="iconbtn" id="next" aria-label="' + tr('Next fal', 'فال بعدی') + '">' + IC.next + '</button></div>' : '') +
+    '<p class="credit">' + tr('Text: Qazvini–Ghani edition via Ganjoor and the Open Philology Project. Interpretations: HafezFaalDatabase.', 'متن غزل: تصحیح قزوینی و غنی (گنجور، پروژهٔ فیلولوژی باز). تعبیر: پایگاه دادهٔ فال حافظ.') + '</p></article></div>';
+  if (!p.opened) { p.opened = true; Store.set('pieces', pieces); }
+  loadHafez(function () {
+    if (view !== 'fal:' + k) return;
+    const g = HAFEZ[n];
+    $('#ghz').innerHTML = g[0].map(beitHTML).join('');
+    $('#tfs').textContent = g[1];
   });
+  if (pieces.length > 1) {
+    $('#prev').addEventListener('click', function () { location.hash = 'fal-' + ((k + pieces.length - 1) % pieces.length); });
+    $('#next').addEventListener('click', function () { location.hash = 'fal-' + ((k + 1) % pieces.length); });
+  }
 }
 
 /* ---------- router ---------- */
@@ -1624,7 +1933,9 @@ function route() {
   else if (h === 'bank') mountBank();
   else if (h === 'past') mountPast();
   else if (h === 'gallery') mountGallery();
-  else if (h.indexOf('piece-') === 0) mountPiece(parseInt(h.slice(6), 10));
+  else if (h.indexOf('piece-') === 0) { location.replace('#fal-' + parseInt(h.slice(6), 10)); return; }
+  else if (h.indexOf('fal-') === 0) mountFal(parseInt(h.slice(4), 10));
+  else if (h.indexOf('carpet-') === 0) mountCarpet(parseInt(h.slice(7), 10));
   else mountHome();
   window.scrollTo(0, 0);
 }
@@ -1645,10 +1956,10 @@ document.addEventListener('keydown', function (e) {
     else if (k === 'n' || k === 'N') { G.notesMode = !G.notesMode; saveGame(); updatePlay(); }
     else if (k === 'h' || k === 'H') hint();
     else if (k === 'z' || k === 'Z') { undo(); e.preventDefault(); }
-  } else if (view.indexOf('piece:') === 0 && pieces.length > 1) {
-    const idx = parseInt(view.slice(6), 10);
-    if (e.key === 'ArrowLeft') location.hash = 'piece-' + ((idx + pieces.length - 1) % pieces.length);
-    else if (e.key === 'ArrowRight') location.hash = 'piece-' + ((idx + 1) % pieces.length);
+  } else if (view.indexOf('fal:') === 0 && pieces.length > 1) {
+    const idx = parseInt(view.slice(4), 10);
+    if (e.key === 'ArrowLeft') location.hash = 'fal-' + (FA() ? (idx + 1) % pieces.length : (idx + pieces.length - 1) % pieces.length);
+    else if (e.key === 'ArrowRight') location.hash = 'fal-' + (FA() ? (idx + pieces.length - 1) % pieces.length : (idx + 1) % pieces.length);
   }
 });
 

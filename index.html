@@ -165,6 +165,13 @@ svg{display:block}
 .hero-owl .owl{position:relative}
 .greet{font-family:var(--serif);font-size:38px;line-height:1.05;letter-spacing:-.01em;margin-top:4px}
 .greet em{color:var(--claret)}
+.quip{font-family:var(--serif);font-style:italic;font-size:20px;line-height:1.35;color:var(--claret);margin-top:10px;text-wrap:balance;animation:quipIn .5s var(--ease) both}
+@keyframes quipIn{from{transform:translateY(4px)}to{transform:none}}
+[lang=fa] .quip{font-style:normal;font-size:18px;line-height:1.7;font-weight:600}
+.quip + .lede{margin-top:4px}
+.d-quip{font-size:19px;margin-top:6px}
+[lang=fa] .d-quip{font-size:17px}
+.finish .d-quip + .d-sub{margin-top:6px}
 .lede{color:var(--ink2);font-size:16px;font-weight:500;margin-top:8px}
 .daily{margin-top:24px;text-align:start}
 .daily-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
@@ -444,6 +451,8 @@ p,h1,h2{text-wrap:pretty}
   .greet{font-size:56px}
   [lang=fa] .greet{font-size:46px}
   .lede{font-size:18px}
+  .quip{font-size:25px}
+  [lang=fa] .quip{font-size:21px}
   .daily{max-width:520px;margin:30px auto 0}
   .progress{position:sticky;top:24px}
   .sky .moon{top:118px;inset-inline-end:auto;inset-inline-start:calc(50% + 73px)}
@@ -969,28 +978,118 @@ function setPaused(p) {
    ===================================================================== */
 const SAYS = {
   en: {
-    hello: ['Take your time. I’m right here.', 'A fresh puzzle, just for you.', 'Ready when you are.'],
-    good: ['Lovely.', 'Beautiful move.', 'Exactly right.', 'You’re on a roll.', 'Very nice.'],
-    oops: ['Not quite. Try another number.', 'Almost. Look at that row again.', 'No worries, it happens.'],
-    hint: ['Here’s a little help.', 'Let me show you one.'],
-    pause: ['I’ll wait right here.'],
-    back: ['Welcome back.'],
-    win: ['You did it, Maman!'],
-    roll: ['You’re on a roll!', 'Five in a row. Wonderful.'],
-    notes: ['Notes on. Jot down the possibilities.']
+    hello: ['Take your time. I’m right here.', 'A fresh puzzle, just for you.', 'Ready when you are.', 'Let’s see what this one hides.'],
+    good: ['Lovely.', 'Exactly right.', 'Very nice.', 'Beautiful move.', 'Spot on!', 'Yes!', 'Nicely done.', 'That’s the one!', 'Clever!'],
+    oops: ['Not quite. Try another number.', 'Almost! Look at that row again.', 'No worries, it happens.', 'Are your glasses on?', 'Well, now we know!'],
+    hint: ['Here’s a little help.', 'Let me show you one.', 'A little hint, just between us!'],
+    pause: ['I’ll wait right here.', 'Go on, I’ll keep an eye on it.', 'Grab a cup of tea and come back!'],
+    back: ['Welcome back.', 'Hello again! Where did you go?', 'Oh good, you’re back!'],
+    win: ['You did it, Maman!', 'Brilliant, just brilliant!', 'Easy as pie for you!', 'I told you you’re the best!'],
+    roll: ['You’re on a roll!', 'Five in a row. Wonderful!', 'Nobody can stop you now!'],
+    notes: ['Notes on. Jot down the possibilities.', 'Pencil ready. Write down your guesses.'],
+    title: ['Beautifully done', 'Wonderful', 'Bravo, Maman', 'Lovely work']
   },
   fa: {
-    hello: ['سر فرصت. من همین‌جا هستم.', 'یک پازل تازه، فقط برای شما.', 'هر وقت آماده بودید، شروع کنید.'],
-    good: ['عالی!', 'چه حرکت قشنگی.', 'درست است.', 'آفرین!', 'خیلی خوب.'],
-    oops: ['نه، این نیست. عدد دیگری را امتحان کنید.', 'نزدیک بود. دوباره به آن ردیف نگاه کنید.', 'اشکالی ندارد، پیش می‌آید.'],
-    hint: ['این هم یک کمک کوچک.', 'بگذارید یکی را نشانتان بدهم.'],
-    pause: ['من همین‌جا منتظرتان می‌مانم.'],
-    back: ['خوش برگشتید.'],
-    win: ['آفرین مامان جان!'],
-    roll: ['دارید عالی پیش می‌روید!', 'پنج تا پشت سر هم. فوق‌العاده است!'],
-    notes: ['یادداشت روشن شد. حدس‌هایتان را بنویسید.']
+    hello: ['سر فرصت، من همین‌جام.', 'یه پازل تازه، فقط برای تو.', 'هر وقت آماده بودی شروع کن.', 'ببینیم این یکی چی تو چنته داره!'],
+    good: ['عالی!', 'آفرین!', 'به‌به!', 'دقیقاً!', 'چه قشنگ!', 'درسته!', 'همینه!', 'باریکلا!', 'ایول!'],
+    oops: ['نه، این نیست. یه عدد دیگه امتحان کن.', 'نزدیک بود! یه نگاه دیگه به اون ردیف بنداز.', 'اشکالی نداره، پیش میاد.', 'عینکت رو زدی؟', 'خب، اینم یاد گرفتیم!'],
+    hint: ['اینم یه کمک کوچولو.', 'بذار یکی رو نشونت بدم.', 'یه راهنمایی، بین خودمون بمونه!'],
+    pause: ['من همین‌جا منتظرتم.', 'برو به کارت برس، من حواسم هست.', 'یه چایی بریز و برگرد!'],
+    back: ['خوش برگشتی!', 'سلام دوباره! کجا بودی؟', 'به‌به، برگشتی!'],
+    win: ['آفرین مامان جان!', 'دستت درد نکنه، عالی بود!', 'مثل آب خوردن حلش کردی!', 'من که گفتم تو بهترینی!'],
+    roll: ['داری عالی پیش میری!', 'پنج تا پشت سر هم! فوق‌العاده‌ست!', 'دیگه کسی جلودارت نیست!'],
+    notes: ['یادداشت روشن شد. حدس‌هات رو بنویس.', 'مداد دستته، هرچی به ذهنت رسید بنویس.'],
+    title: ['آفرین، چه زیبا!', 'عالی بود!', 'به‌به، چه قشنگ!', 'دمت گرم مامان!']
   }
 };
+/* Lines that depend on the time of day (her device clock) */
+const TIMED = {
+  en: {
+    dawn: { home: ['Good morning! Have you had breakfast?', 'Up with the birds! Is the tea brewing?', 'A puzzle goes nicely with tea and toast.', 'Even the roosters are still asleep!', 'Breakfast first, then sudoku. Deal?'],
+      win: ['Well done! You’ve earned a proper breakfast.', 'Now that’s a good start to the day!'] },
+    morning: { home: ['Had breakfast? Brains need fuel!', 'Pour a cup of tea and solve one.', 'Mornings are the best time for thinking.', 'How are you today? I hope wonderful.', 'Fresh mind, perfect time for a hard one!'],
+      win: ['Well done! What a lovely start to the day.', 'Now that’s a good morning!'] },
+    lunch: { home: ['What’s for lunch?', 'Do I smell ghormeh sabzi, or am I dreaming?', 'One puzzle while lunch is cooking.', 'One puzzle while the tahdig gets crispy!', 'A calm puzzle after lunch hits the spot.'],
+      win: ['Done! So… what’s for lunch?', 'Puzzle done. I call dibs on the tahdig!'], back: ['Welcome back! Was lunch good?'] },
+    afternoon: { home: ['Time for afternoon tea!', 'Tea and a puzzle make the afternoon.', 'Had a little nap? Now it’s puzzle time.', 'Put your feet up and try an easy one.', 'Don’t forget a cookie with that tea!'],
+      win: ['Bravo! Now a fresh cup of tea.', 'Wonderful! Have a cookie, you earned it.'], back: ['Welcome back! Did you finish your tea?'] },
+    evening: { home: ['What’s for dinner?', 'One puzzle before dinner’s ready.', 'Long day? Let’s do a calm one.', 'Is your show on yet? One puzzle till then!', 'How was your day today?'],
+      win: ['Bravo! So, what’s for dinner?', 'Lovely! Now enjoy your dinner.'], back: ['Welcome back! Was dinner good?'] },
+    night: { home: ['One calm puzzle before bed?', 'A cup of herbal tea and one puzzle.', 'Night time is quiet thinking time.', 'Just one, then sweet dreams!', 'Have you seen the moon tonight?'],
+      win: ['Bravo! Now sleep sweetly.', 'Lovely work. Good night, Maman.'] },
+    late: { home: ['Still awake? It’s late!', 'Owls stay up all night, but you should sleep!', 'Just one, then off to bed. Promise?', 'Can’t sleep? An easy puzzle might help.'],
+      win: ['Done! Now off to bed!', 'Finished! Time to close your eyes.'] }
+  },
+  fa: {
+    dawn: { home: ['صبحت بخیر! صبحونه خوردی؟', 'سحرخیزِ من! چایی دم کردی؟', 'یه پازل با چای و نون پنیر می‌چسبه.', 'خروس‌ها هم هنوز بیدار نشدن!', 'اول صبحونه، بعد سودوکو. قبول؟'],
+      win: ['آفرین! حالا یه صبحونهٔ مفصل حقته.', 'به این میگن شروع یه روز خوب!'] },
+    morning: { home: ['صبحونه خوردی؟ بدون صبحونه مغز کار نمی‌کنه!', 'یه چایی بریز، یه پازل حل کن.', 'صبح بهترین وقت برای فکر کردنه.', 'امروز حالت چطوره؟ امیدوارم عالی!', 'ذهنت تازه‌ست، وقتشه یه پازل سخت بزنی!'],
+      win: ['آفرین! چه صبح قشنگی شد.', 'به این میگن یه صبح خوب!'] },
+    lunch: { home: ['ناهار چی داریم؟', 'بوی قورمه‌سبزی میاد؟ یا من خیالاتی شدم؟', 'یه پازل تا ناهار حاضر بشه.', 'یه پازل تا ته‌دیگ برشته بشه!', 'بعد از ناهار، یه پازل آروم می‌چسبه.'],
+      win: ['آفرین! حالا ناهار چی داریم؟', 'پازل تموم شد. ته‌دیگ سهم منه!'], back: ['خوش برگشتی! ناهار خوشمزه بود؟'] },
+    afternoon: { home: ['وقت چای عصرونه‌ست!', 'چای و یه پازل، عصر رو کامل می‌کنه.', 'یه چرت کوچولو زدی؟ حالا وقت پازله.', 'خستگی در کن، یه پازل آروم بزن.', 'یه شیرینی کنار چایی یادت نره!'],
+      win: ['آفرین! حالا یه چای تازه‌دم می‌چسبه.', 'عالی بود! یه شیرینی جایزه‌ته.'], back: ['خوش برگشتی! چایی‌ت رو خوردی؟'] },
+    evening: { home: ['شام چی داریم؟', 'یه پازل تا شام حاضر بشه.', 'خسته نباشی! یه پازل آروم بزنیم؟', 'سریالت شروع نشده؟ یه پازل تا اون موقع!', 'امروز چطور گذشت؟'],
+      win: ['آفرین! حالا شام چی داریم؟', 'عالی بود! حالا با خیال راحت شام بخور.'], back: ['خوش برگشتی! شام چسبید؟'] },
+    night: { home: ['یه پازل آروم قبل از خواب؟', 'یه دمنوش بخور و یه پازل حل کن.', 'شب‌ها فکرت آروم‌تره، امتحان کن!', 'یکی حل کن، بعد شب‌بخیر!', 'ماه امشب رو دیدی؟'],
+      win: ['آفرین! حالا با خیال راحت بخواب.', 'عالی بود! شب‌بخیر مامان جان.'] },
+    late: { home: ['هنوز بیداری؟ دیروقته‌ها!', 'جغدها شب‌بیدارن، ولی تو باید بخوابی!', 'فقط یکی، بعد برو بخواب. قول؟', 'خوابت نمی‌بره؟ یه پازل آسون کمک می‌کنه.'],
+      win: ['آفرین! حالا دیگه برو بخواب!', 'تموم شد! حالا چشمات رو ببند.'] }
+  }
+};
+/* Special days (Persian calendar) and Fridays */
+const SPECIAL = {
+  en: {
+    nowruz: { home: ['Happy Nowruz, Maman!', 'My Nowruz gift to you: fresh puzzles!', 'Is your sabzeh growing nicely?'], win: ['Happy Nowruz! What a lovely way to start the year.'] },
+    sizdah: { home: ['Happy Sizdah Bedar! Did you tie the sabzeh?', 'Picnic day! One puzzle before we head out?'], win: ['Bravo! Now off to the picnic!'] },
+    yalda: { home: ['Happy Yalda! Are the pomegranates ready?', 'The longest night: plenty of time for puzzles!', 'Watermelon, pomegranate, and a puzzle. Perfect Yalda!'], win: ['Happy Yalda! Now a bowl of pomegranate.'] },
+    friday: { home: ['It’s Friday! A relaxed puzzle day.', 'Fridays are for resting, and puzzles.'] }
+  },
+  fa: {
+    nowruz: { home: ['نوروز مبارک مامان جان!', 'عیدی من به تو: پازل‌های تازه!', 'سبزه‌ات خوب سبز شده؟'], win: ['نوروز مبارک! چه شروع قشنگی برای سال نو.'] },
+    sizdah: { home: ['سیزده‌بدر مبارک! سبزه رو گره زدی؟', 'روز پیک‌نیکه! یه پازل قبل از رفتن؟'], win: ['آفرین! حالا بریم پیک‌نیک!'] },
+    yalda: { home: ['یلدا مبارک! انار دون کردی؟', 'بلندترین شب ساله، وقت زیاده برای پازل!', 'هندونه، انار و یه پازل. یلدای کامل!'], win: ['یلدا مبارک! حالا یه کاسه انار حقته.'] },
+    friday: { home: ['جمعه‌ست! یه پازل با خیال راحت.', 'جمعه‌ها مال استراحته، و پازل!'] }
+  }
+};
+function slotNow() {
+  const d = new Date(), m = d.getHours() * 60 + d.getMinutes();
+  return m < 300 ? 'late' : m < 480 ? 'dawn' : m < 690 ? 'morning' : m < 870 ? 'lunch' : m < 1050 ? 'afternoon' : m < 1260 ? 'evening' : 'night';
+}
+function specialNow() {
+  const d = new Date();
+  let pm = 0, pd = 0;
+  try { new Intl.DateTimeFormat('en-u-ca-persian-nu-latn', { month: 'numeric', day: 'numeric' }).formatToParts(d).forEach(function (x) { if (x.type === 'month') pm = +x.value; if (x.type === 'day') pd = +x.value; }); } catch (e) {}
+  const h = d.getHours();
+  if ((pm === 9 && pd === 30 && h >= 14) || (pm === 10 && pd === 1 && h < 5)) return 'yalda';
+  if (pm === 1 && pd >= 1 && pd <= 12) return 'nowruz';
+  if (pm === 1 && pd === 13) return 'sizdah';
+  if (d.getDay() === 5) return 'friday';
+  return '';
+}
+function linesFor(kind) {
+  const base = (SAYS[lang][kind] || []).slice();
+  const t = (TIMED[lang][slotNow()] || {})[kind] || [];
+  const sp = specialNow(), s = sp ? (SPECIAL[lang][sp][kind] || []) : [];
+  if (kind === 'home') return sp && sp !== 'friday' ? s : t.concat(s);
+  if (kind === 'hello') { const th = (TIMED[lang][slotNow()] || {}).home || [], sh = sp ? (SPECIAL[lang][sp].home || []) : []; return base.concat(th, sh); }
+  return base.concat(t, t, s, s);
+}
+const bags = {};
+function pickLine(kind) {
+  const list = linesFor(kind);
+  if (!list.length) return '';
+  const key = lang + ':' + kind + ':' + list.length + ':' + list[0];
+  let bag = bags[key];
+  if (!bag || !bag.left.length) {
+    const left = list.filter(function (x, i) { return list.indexOf(x) === i; });
+    for (let i = left.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = left[i]; left[i] = left[j]; left[j] = t; }
+    if (bag && left.length > 1 && left[left.length - 1] === bag.last) left.unshift(left.pop());
+    bag = bags[key] = { left: left, last: bag ? bag.last : '' };
+  }
+  bag.last = bag.left.pop();
+  return bag.last;
+}
 const SAY = new Proxy({}, { get: function (o, k) { return SAYS[lang][k]; } });
 const FACE = { hello: 'happy', good: 'wink', roll: 'excited', oops: 'kind', hint: 'point', notes: 'think', pause: 'sleep', back: 'happy', win: 'cheer' };
 let owlT = null, sayN = 0;
@@ -1007,8 +1106,7 @@ function owlSay(kind) {
   sayN++;
   drawCoach(FACE[kind], kind !== 'hello' && kind !== 'pause');
   if (p) {
-    const list = SAY[kind];
-    p.textContent = list[sayN % list.length];
+    p.textContent = pickLine(kind);
     p.style.animation = 'none'; void p.offsetWidth; p.style.animation = '';
   }
   clearTimeout(owlT);
@@ -1107,6 +1205,12 @@ function setView(name) {
 
 /* ---------- home ---------- */
 function greeting() { const h = new Date().getHours(); return FA() ? (h < 5 ? 'شب بخیر' : h < 12 ? 'صبح بخیر' : h < 17 ? 'ظهر بخیر' : h < 20 ? 'عصر بخیر' : 'شب بخیر') : (h < 5 ? 'Good evening' : h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'); }
+let quipKey = '', quipText = '';
+function homeQuip(fresh) {
+  const k = lang + ':' + slotNow() + ':' + specialNow();
+  if (fresh || k !== quipKey || !quipText) { quipKey = k; quipText = pickLine('home'); }
+  return quipText;
+}
 function homeHTML() {
   const d = new Date();
   const t = todayKey();
@@ -1170,7 +1274,8 @@ function homeHTML() {
     '<section class="welcome">' +
       '<button type="button" class="hero-owl live" id="mascot" aria-label="' + tr('Say hello to the owl', 'سلام به جغد') + '"><span class="halo"></span><span class="oshadow"></span><span class="sw" id="mascotArt">' + owl('wave') + '</span></button>' +
       '<h1 class="greet">' + greeting() + tr(', <em>Maman</em>', '، <em>مامان</em>') + '</h1>' +
-      '<p class="lede">' + (solvedToday === 4 ? tr('You’ve finished today’s four.', 'پازل‌های امروز را تمام کرده‌اید.') : solvedToday ? tr(solvedToday + ' of today’s four done.', solvedToday + ' از چهار پازل امروز را حل کرده‌اید.') : tr('Four new puzzles are waiting for you.', 'چهار پازل تازه منتظر شماست.')) + '</p>' +
+      '<p class="quip" id="quip">' + homeQuip() + '</p>' +
+      '<p class="lede">' + (solvedToday === 4 ? tr('You’ve finished today’s four.', 'پازل‌های امروز رو تموم کردی!') : solvedToday ? tr(solvedToday + ' of today’s four done.', solvedToday + ' از چهار پازل امروز رو حل کردی.') : tr('Four new puzzles are waiting for you.', 'چهار پازل تازه منتظرته.')) + '</p>' +
       '<div class="card daily">' +
         '<div class="daily-head"><div><div class="daily-k">' + tr('Today’s puzzles', 'پازل‌های امروز') + '</div><div class="daily-v">' + longDate(t) + '</div></div>' +
         '<div class="muted">' + solvedToday + tr(' of 4', ' از ۴') + '</div></div>' +
@@ -1204,6 +1309,7 @@ function mountHome() {
     jumpN++;
     const m = $('#mascot');
     $('#mascotArt').innerHTML = owl('excited');
+    const q = $('#quip'); if (q) { q.textContent = homeQuip(true); q.style.animation = 'none'; void q.offsetWidth; q.style.animation = ''; }
     m.className = 'hero-owl ' + (jumpN % 2 ? 'hopA' : 'hopB');
     clearTimeout(winkT);
     winkT = setTimeout(function () { const a = $('#mascotArt'); if (view === 'home' && a) { a.innerHTML = owl('wave'); m.className = 'hero-owl live'; } }, 1500);
@@ -1407,6 +1513,9 @@ function updatePlay() {
   $('.tool[data-act="undo"]').disabled = !G.history.length;
 }
 function pieceFor(id) { for (let k = pieces.length - 1; k >= 0; k--) if (pieces[k].pid === id) return pieces[k]; return null; }
+function hashStr(x) { let h = 0; for (let i = 0; i < x.length; i++) h = (h * 31 + x.charCodeAt(i)) >>> 0; return h; }
+const winQuips = {};
+function winQuip(id) { const k = lang + ':' + id; if (!winQuips[k]) winQuips[k] = pickLine('win'); return winQuips[k]; }
 function showDone(fresh) {
   const box = $('#done');
   const p = pieceFor(G.id);
@@ -1419,7 +1528,7 @@ function showDone(fresh) {
     unlock += '</div></div>';
   }
   box.innerHTML = '<div class="d-owl live">' + owl('cheer') + '</div>' +
-    '<h2>' + (fresh ? tr('Beautifully done', 'آفرین، چه زیبا!') : tr('Already solved', 'قبلاً حل شده')) + '</h2><p class="d-sub">' + labelOf(G) + (p ? tr(' is in your gallery', ' در گالری شماست') : '') + '</p>' +
+    '<h2>' + (fresh ? SAY.title[hashStr(G.id) % SAY.title.length] : tr('Already solved', 'قبلاً حل شده')) + '</h2>' + (fresh ? '<p class="quip d-quip">' + winQuip(G.id) + '</p>' : '') + '<p class="d-sub">' + labelOf(G) + (p ? tr(' is in your gallery', ' در گالری شماست') : '') + '</p>' +
     '<div class="stats3"><div><div class="stat-n">' + fmtTime(G.seconds) + '</div><div class="stat-l">' + tr('Time', 'زمان') + '</div></div>' +
     '<div><div class="stat-n">' + G.errors + '</div><div class="stat-l">' + tr(G.errors === 1 ? 'Mistake' : 'Mistakes', 'اشتباه') + '</div></div>' +
     '<div><div class="stat-n">' + G.hints + '</div><div class="stat-l">' + tr(G.hints === 1 ? 'Hint' : 'Hints', 'راهنما') + '</div></div></div>' +

@@ -1013,12 +1013,12 @@ function artHTML(sol, lookIdx, animate) {
    Sky: the background follows the real sun over the chosen city
    ===================================================================== */
 const CITIES = [
-  ['tehran', 'Tehran', 'تهران', 35.6892, 51.3890], ['isfahan', 'Isfahan', 'اصفهان', 32.6546, 51.6680], ['shiraz', 'Shiraz', 'شیراز', 29.5918, 52.5837],
-  ['mashhad', 'Mashhad', 'مشهد', 36.2605, 59.6168], ['tabriz', 'Tabriz', 'تبریز', 38.0962, 46.2738], ['rasht', 'Rasht', 'رشت', 37.2808, 49.5832],
-  ['kerman', 'Kerman', 'کرمان', 30.2839, 57.0834], ['la', 'Los Angeles', 'لس‌آنجلس', 34.0522, -118.2437], ['toronto', 'Toronto', 'تورنتو', 43.6532, -79.3832],
-  ['london', 'London', 'لندن', 51.5072, -0.1276]
+  ['qazvin', 'Qazvin', 'قزوین', 36.2688, 50.0041], ['tehran', 'Tehran', 'تهران', 35.6892, 51.3890], ['isfahan', 'Isfahan', 'اصفهان', 32.6546, 51.6680],
+  ['shiraz', 'Shiraz', 'شیراز', 29.5918, 52.5837], ['tabriz', 'Tabriz', 'تبریز', 38.0962, 46.2738], ['rasht', 'Rasht', 'رشت', 37.2808, 49.5832],
+  ['la', 'Los Angeles', 'لس‌آنجلس', 34.0522, -118.2437], ['toronto', 'Toronto', 'تورنتو', 43.6532, -79.3832], ['london', 'London', 'لندن', 51.5072, -0.1276]
 ];
-let cityKey = Store.get('city', 'tehran');
+let cityKey = Store.get('city', 'qazvin');
+if (!CITIES.some(function (c) { return c[0] === cityKey; })) cityKey = 'qazvin';
 const cityOf = () => CITIES.filter(function (c) { return c[0] === cityKey; })[0] || CITIES[0];
 function sunState(date, lat, lon) {
   const rad = Math.PI / 180, d = (date.getTime() - Date.UTC(2000, 0, 1, 12)) / 86400000;

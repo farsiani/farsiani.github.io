@@ -311,7 +311,7 @@ svg{display:block}
 .key .kr{font-size:10.5px;font-weight:700;line-height:1;color:var(--ink3)}
 .key.on{background:var(--champT)}
 .key.used{opacity:.32;box-shadow:none;background:transparent}
-.pad.notes .kd{color:var(--claret)}
+.pad.notemode .kd{color:var(--claret)}
 .finish{grid-area:finish;position:relative;text-align:center;padding:0 22px 22px;margin-top:84px}
 .finish .d-owl{width:184px;margin:-96px auto -6px}
 .finish h2{font-family:var(--serif);font-size:40px;line-height:1;margin-top:4px}
@@ -1382,7 +1382,7 @@ function updatePlay() {
     b.classList.toggle('used', rem === 0);
     b.querySelector('.kr').textContent = rem === 0 ? '' : rem;
   });
-  $('#pad').classList.toggle('notes', !!G.notesMode);
+  $('#pad').classList.toggle('notemode', !!G.notesMode);
   $('.tool[data-act="notes"]').setAttribute('aria-pressed', String(!!G.notesMode));
   $('.tool[data-act="undo"]').disabled = !G.history.length;
 }

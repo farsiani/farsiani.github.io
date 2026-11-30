@@ -1,5 +1,5 @@
 /* Offline support: keeps the app and its pictures on the device. */
-const CACHE = 'sudoku-maman-v11';
+const CACHE = 'sudoku-maman-v12';
 const ASSETS = [
   "./",
   "index.html",
@@ -45,6 +45,7 @@ self.addEventListener('fetch', function (e) {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+  if (url.pathname.indexOf('/persia/') !== -1) return; /* the history game manages itself */
   const isPage = req.mode === 'navigate' || url.pathname.endsWith('/index.html');
   if (isPage) {
     /* page: newest version when online, saved copy when offline */

@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Letter Sudoku for Maman">
-<meta property="og:description" content="Four new puzzles every day, a bank of sixty more, and a little owl to keep you company.">
+<meta property="og:description" content="Four new puzzles every day, a bank of sixty more, and a little fox to keep you company.">
 <meta property="og:image" content="https://farsiani.github.io/img/og.png">
 <meta property="og:url" content="https://farsiani.github.io/letters/">
 <meta name="twitter:card" content="summary_large_image">
@@ -497,6 +497,9 @@ p,h1,h2{text-wrap:pretty}
   .finish .cta > span:first-child{display:flex;flex-direction:column;align-items:flex-start;white-space:normal;line-height:1.2}
   .finish .cta .cta-sub{margin-inline-start:0;margin-top:2px;font-size:13px}
 }
+@media (max-width:430px){
+  .wordmark{font-size:23px}
+}
 @media (max-width:380px){
   .wordmark{font-size:22px}
   [lang=fa] .wordmark{font-size:19px}
@@ -964,7 +967,7 @@ const TIMED = {
       win: ['Bravo! So, what’s for dinner?', 'Lovely! Now enjoy your dinner.'], back: ['Welcome back! Was dinner good?'] },
     night: { home: ['One calm puzzle before bed?', 'A cup of herbal tea and one puzzle.', 'Night time is quiet thinking time.', 'Just one, then sweet dreams!', 'Have you seen the moon tonight?'],
       win: ['Bravo! Now sleep sweetly.', 'So proud of you. Good night, Maman.'] },
-    late: { home: ['Still awake? It’s late!', 'Owls stay up all night, but you should sleep!', 'Just one, then off to bed. Promise?', 'Can’t sleep? An easy puzzle might help.'],
+    late: { home: ['Still awake? It’s late!', 'Foxes roam all night, but you should sleep!', 'Just one, then off to bed. Promise?', 'Can’t sleep? An easy puzzle might help.'],
       win: ['Done! Now off to bed!', 'Finished! Time to close your eyes.'] }
   },
   fa: {
@@ -980,7 +983,7 @@ const TIMED = {
       win: ['آفرین! حالا شام چی داریم؟', 'عالی بود! حالا با خیال راحت شام بخور.'], back: ['خوش برگشتی! شام چسبید؟'] },
     night: { home: ['یه پازل آروم قبل از خواب؟', 'یه دمنوش بخور و یه پازل حل کن.', 'شب‌ها فکرت آروم‌تره، امتحان کن!', 'یکی حل کن، بعد شب‌بخیر!', 'ماه امشب رو دیدی؟'],
       win: ['آفرین! حالا با خیال راحت بخواب.', 'عالی بود! شب‌بخیر مامان جان.'] },
-    late: { home: ['هنوز بیداری؟ دیروقته‌ها!', 'جغدها شب‌بیدارن، ولی تو باید بخوابی!', 'فقط یکی، بعد برو بخواب. قول؟', 'خوابت نمی‌بره؟ یه پازل آسون کمک می‌کنه.'],
+    late: { home: ['هنوز بیداری؟ دیروقته‌ها!', 'روباه‌ها شب‌گردن، ولی تو باید بخوابی!', 'فقط یکی، بعد برو بخواب. قول؟', 'خوابت نمی‌بره؟ یه پازل آسون کمک می‌کنه.'],
       win: ['آفرین! حالا دیگه برو بخواب!', 'تموم شد! حالا چشمات رو ببند.'] }
   }
 };
@@ -1769,7 +1772,7 @@ function homeHTML() {
   navTabs() +
   '<div class="home-grid">' +
     '<section class="welcome">' +
-      '<button type="button" class="hero-owl live" id="mascot" aria-label="' + tr('Say hello to the owl', 'سلام به جغد') + '"><span class="halo"></span><span class="oshadow"></span><span class="sw" id="mascotArt">' + owl('wave') + '</span></button>' +
+      '<button type="button" class="hero-owl live" id="mascot" aria-label="' + tr('Say hello to the fox', 'سلام به روباه') + '"><span class="halo"></span><span class="oshadow"></span><span class="sw" id="mascotArt">' + owl('wave') + '</span></button>' +
       '<h1 class="greet">' + (specialNow() === 'birthday' ? tr('Happy birthday', 'تولدت مبارک') : greeting()) + tr(', <em>Maman</em>', '، <em>مامان</em>') + '</h1>' +
       '<p class="quip" id="quip">' + homeQuip() + '</p>' +
       '<p class="lede">' + (solvedToday === 4 ? tr('You’ve finished today’s four.', 'پازل‌های امروز رو تموم کردی!') : solvedToday ? tr(solvedToday + ' of today’s four done.', solvedToday + ' از چهار پازل امروز رو حل کردی.') : tr('Four new puzzles are waiting for you.', 'چهار پازل تازه منتظرته.')) + '</p>' +

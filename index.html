@@ -164,6 +164,14 @@ svg{display:block}
 .apptabs a:active{transform:scale(.97)}
 .apptabs .at-ic{display:flex;color:var(--claret)}.apptabs .at-ic svg{width:20px;height:20px}
 .apptabs a:not(.on) .at-ic{color:var(--ink3)}
+/* each game has its own accent; the tab bar shows all three, so the family stays recognisable */
+.apptabs a:nth-child(1) .at-ic{--tab:#8E2F3B}.apptabs a:nth-child(2) .at-ic{--tab:#27508A}
+.apptabs a:nth-child(1){--tab:#8E2F3B}.apptabs a:nth-child(2){--tab:#27508A}.apptabs a:nth-child(3){--tab:#B8893A}
+.apptabs a .at-ic{color:var(--tab)}
+.apptabs a:not(.on) .at-ic{color:var(--ink3)}
+.apptabs a.on{box-shadow:var(--sh1),inset 0 -3px 0 var(--tab)}
+html[data-sky=night] .apptabs a:nth-child(1){--tab:#D26A7A}html[data-sky=night] .apptabs a:nth-child(2){--tab:#6FA0DC}html[data-sky=night] .apptabs a:nth-child(3){--tab:#E0B766}
+
 .apptabs .at-med{width:22px;height:22px;border-radius:50%;box-shadow:0 1px 3px rgba(70,45,25,.35)}
 
 .wordmark{font-family:var(--serif);font-size:26px;line-height:1;letter-spacing:-.01em}

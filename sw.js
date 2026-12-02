@@ -1,8 +1,9 @@
 /* Offline support: keeps the app and its pictures on the device. */
-const CACHE = 'sudoku-maman-v12';
+const CACHE = 'sudoku-maman-v13';
 const ASSETS = [
   "./",
   "index.html",
+  "letters/index.html",
   "hafez.json",
   "manifest.webmanifest",
   "img/apple-touch-icon.png",
@@ -49,9 +50,11 @@ self.addEventListener('fetch', function (e) {
   const isPage = req.mode === 'navigate' || url.pathname.endsWith('/index.html');
   if (isPage) {
     /* page: newest version when online, saved copy when offline */
+    /* each page keeps its own saved copy: the Sudoku and the Letters page */
+    const key = url.pathname.indexOf('/letters/') !== -1 ? 'letters/index.html' : 'index.html';
     e.respondWith(fetch(req).then(function (res) {
-      const copy = res.clone(); caches.open(CACHE).then(function (c) { c.put('index.html', copy); }); return res;
-    }).catch(function () { return caches.match('index.html'); }));
+      const copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(key, copy); }); return res;
+    }).catch(function () { return caches.match(key); }));
     return;
   }
   /* pictures, fonts and the rest: saved copy first */

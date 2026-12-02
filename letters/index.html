@@ -1620,13 +1620,25 @@ function wireFal(card) {
 /* =====================================================================
    Sky: the background follows the real sun over the chosen city
    ===================================================================== */
+/* "Here": follows this device's own clock and time zone (longitude from the standard UTC offset, latitude from a few known zones, else ~35 N) */
+const HERE = (function () {
+  let off = 0, lat = 35, tz = '';
+  try {
+    off = Math.max(new Date(2026, 0, 1).getTimezoneOffset(), new Date(2026, 6, 1).getTimezoneOffset());
+    tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+  } catch (e) {}
+  const L = { 'America/Los_Angeles': 34, 'America/Vancouver': 49.3, 'America/Denver': 39.7, 'America/Chicago': 41.9, 'America/New_York': 40.7, 'America/Toronto': 43.7, 'Europe/London': 51.5, 'Europe/Paris': 48.9, 'Europe/Berlin': 52.5, 'Europe/Stockholm': 59.3, 'Asia/Tehran': 35.7, 'Asia/Dubai': 25.2, 'Australia/Sydney': -33.9, 'Asia/Tokyo': 35.7 };
+  if (L[tz] != null) lat = L[tz];
+  return ['here', 'Here (my device clock)', 'همین‌جا (ساعت دستگاه)', lat, -off / 4];
+})();
 const CITIES = [
+  HERE,
   ['qazvin', 'Qazvin', 'قزوین', 36.2688, 50.0041], ['tehran', 'Tehran', 'تهران', 35.6892, 51.3890], ['isfahan', 'Isfahan', 'اصفهان', 32.6546, 51.6680],
   ['shiraz', 'Shiraz', 'شیراز', 29.5918, 52.5837], ['tabriz', 'Tabriz', 'تبریز', 38.0962, 46.2738], ['rasht', 'Rasht', 'رشت', 37.2808, 49.5832],
   ['la', 'Los Angeles', 'لس‌آنجلس', 34.0522, -118.2437], ['toronto', 'Toronto', 'تورنتو', 43.6532, -79.3832], ['london', 'London', 'لندن', 51.5072, -0.1276]
 ];
-let cityKey = Store.get('city', 'qazvin');
-if (!CITIES.some(function (c) { return c[0] === cityKey; })) cityKey = 'qazvin';
+let cityKey = Store.get('city', 'here');
+if (!CITIES.some(function (c) { return c[0] === cityKey; })) cityKey = 'here';
 const cityOf = () => CITIES.filter(function (c) { return c[0] === cityKey; })[0] || CITIES[0];
 function sunState(date, lat, lon) {
   const rad = Math.PI / 180, d = (date.getTime() - Date.UTC(2000, 0, 1, 12)) / 86400000;
@@ -1680,7 +1692,7 @@ function skyPickHTML() {
     : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>';
   let opts = '';
   CITIES.forEach(function (c) { opts += '<option value="' + c[0] + '"' + (c[0] === cityKey ? ' selected' : '') + '>' + tr(c[1], c[2]) + '</option>'; });
-  return '<label class="skypick" title="' + tr('Sky follows this city', 'آسمان این شهر') + '">' + icon + '<span>' + tr(cityOf()[1], cityOf()[2]) + '</span><select id="citySel" aria-label="' + tr('City for the sky', 'شهر برای آسمان') + '">' + opts + '</select></label>';
+  return '<label class="skypick" title="' + tr('Sky follows this place', 'آسمان این مکان') + '">' + icon + '<span>' + tr(cityOf()[0] === 'here' ? 'Here' : cityOf()[1], cityOf()[0] === 'here' ? 'همین‌جا' : cityOf()[2]) + '</span><select id="citySel" aria-label="' + tr('City for the sky', 'شهر برای آسمان') + '">' + opts + '</select></label>';
 }
 
 /* =====================================================================
@@ -2196,6 +2208,7 @@ document.addEventListener('keydown', function (e) {
 applyLang();
 if ('serviceWorker' in navigator && location.protocol === 'https:' && location.hostname.indexOf('github.io') > 0) { window.addEventListener('load', function () { navigator.serviceWorker.register('../sw.js', { scope: '../' }).catch(function () {}); }); }
 applySky();
+document.addEventListener('visibilitychange', function () { if (!document.hidden) { applySky(); if (view === 'home') mountHome(); } });
 setInterval(function () { const before = document.documentElement.getAttribute('data-sky'); applySky(); if (view === 'home' && before !== document.documentElement.getAttribute('data-sky')) mountHome(); }, 60000);
 digitObserver.observe(root, { childList: true, subtree: true, characterData: true });
 if (/[?&]qa=1/.test(location.search)) window.QA = { get G() { return G; }, enter: enter, updatePlay: updatePlay, todayKey: todayKey, NN: NN, LET: LET, sky: function (k) { forcedSky = k; applySky(); route(); } };

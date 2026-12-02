@@ -1,10 +1,11 @@
 /* Offline support: keeps the app and its pictures on the device. */
-const CACHE = 'sudoku-maman-v13';
+const CACHE = 'sudoku-maman-v14';
 const ASSETS = [
   "./",
   "index.html",
   "letters/index.html",
   "hafez.json",
+  "khayyam.json",
   "manifest.webmanifest",
   "img/apple-touch-icon.png",
   "img/face-cheer.webp",

@@ -6,7 +6,7 @@ A calm, beautiful Sudoku made for Maman, with love.
 - A bank of 60 hand-checked puzzles, plus fresh puzzles on demand
 - Missed days stay playable
 - English and Farsi (right-to-left, Persian numerals, Imperial calendar)
-- Every finished puzzle weaves a row of a Persian carpet and adds a ghazal of Hafez to her collection; collect all 495 to win the golden Divan
+- Sudoku: every finished puzzle weaves a row of a Persian carpet and adds a ghazal of Hafez (collect all 495). Letters: it adds a quatrain of Khayyam (collect all 106)
 - Works offline and can be added to a phone's home screen
 
 Everything runs in the browser; progress is saved on the device. No server, no tracking.
@@ -15,3 +15,5 @@ Credits
 - Poems of Hafez: Qazvini–Ghani edition, from Ganjoor via the Open Philology Project (PerseusDL canonical-farsiLit).
 
 Made by Farshad.
+
+- Quatrains of Khayyam (Letters): collection compiled by Mohsen Majid Tajrishi, digitised by Mehdi Sadeghi, CC BY 4.0 (github.com/mehdisadeghi/khayyam).

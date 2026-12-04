@@ -1,11 +1,12 @@
 /* Offline support: keeps the app and its pictures on the device. */
-const CACHE = 'sudoku-maman-v21';
+const CACHE = 'sudoku-maman-v22';
 const ASSETS = [
   "./",
   "index.html",
   "letters/index.html",
   "colors/index.html",
   "ten/index.html",
+  "2048/index.html",
   "hafez.json",
   "khayyam.json",
   "manifest.webmanifest",
@@ -54,7 +55,7 @@ self.addEventListener('fetch', function (e) {
   if (isPage) {
     /* page: newest version when online, saved copy when offline */
     /* each page keeps its own saved copy: the Sudoku, Letters and Colors pages */
-    const key = url.pathname.indexOf('/letters/') !== -1 ? 'letters/index.html' : url.pathname.indexOf('/colors/') !== -1 ? 'colors/index.html' : url.pathname.indexOf('/ten/') !== -1 ? 'ten/index.html' : 'index.html';
+    const key = url.pathname.indexOf('/letters/') !== -1 ? 'letters/index.html' : url.pathname.indexOf('/colors/') !== -1 ? 'colors/index.html' : url.pathname.indexOf('/ten/') !== -1 ? 'ten/index.html' : url.pathname.indexOf('/2048/') !== -1 ? '2048/index.html' : 'index.html';
     e.respondWith(fetch(req).then(function (res) {
       const copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(key, copy); }); return res;
     }).catch(function () { return caches.match(key); }));

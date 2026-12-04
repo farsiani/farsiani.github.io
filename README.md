@@ -25,3 +25,7 @@ Made by Farshad.
 ## Ten tab
 
 `/ten/` is "Make Ten", a calm merge game (the fifth tab): tap a group of matching numbers, tap again where the bigger number should appear, climb to ten and beyond. The numbers use the Colors palette, progress is stored on the device (`ten.v1.*`), and the fox comments in English and Farsi. Built by `build_ten.py` from the Colors page shell.
+
+## 2048 tab
+
+`/2048/` is a calm 2048 (the sixth tab): swipe or use the arrow keys to slide the tiles, matching numbers merge, reach 2048 and keep going. Same palette and fox as the other games, copper accent, progress stored on the device (`g2048.v1.*`). Built by `build_2048.py`.

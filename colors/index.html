@@ -617,9 +617,9 @@ p,h1,h2{text-wrap:pretty}
    and a new lettering). */
 const N = 12, NN = 144, LET = 'ABCDEFGHIJKL';
 /* twelve watercolour pastels: [name, Farsi name, wash, ink, pattern svg] */
-const INKS = ['#D2788E', '#E0966B', '#CDAB3E', '#9DB852', '#5FB085', '#4FA9B0', '#6397CB', '#7780C6', '#9777BE', '#BE72AD', '#AC9068', '#7A8CA1'];
-const WASH = ['#F4B8C5', '#F9CBAA', '#F7E4A0', '#D9E8A6', '#B7E4CB', '#A8DFE0', '#B6D6F2', '#BDC3EE', '#D6C2EC', '#EDBBE0', '#E6D5BB', '#C2CCD8'];
-const TNAME = [['Rose dots', 'صورتی خالدار'], ['Peach stripes', 'هلویی راه‌راه'], ['Butter chevrons', 'کرم شورون'], ['Lime slants', 'لیمویی مورب'], ['Mint checks', 'نعنایی چهارخانه'], ['Aqua waves', 'فیروزه‌ای موج'], ['Sky diamonds', 'آسمانی لوزی'], ['Periwinkle crosses', 'آبی‌بنفش ضربدر'], ['Lavender blossoms', 'یاسی گل‌دار'], ['Orchid scallops', 'ارکیده فلس'], ['Sand zigzag', 'شنی زیگزاگ'], ['Slate stars', 'خاکستری ستاره']];
+const INKS = ['#F6E6CF', '#E3B867', '#4A3426', '#F2EBD0', '#DDF0E4', '#CBEDEA', '#2C56A3', '#D6E2F6', '#F0DDF0', '#8B2F46', '#8A6A44', '#F4DDB8'];
+const WASH = ['#B66E55', '#4A3426', '#E0A93C', '#7B8250', '#2E7D5B', '#1F8A8A', '#8EC3E6', '#2C56A3', '#7A4A7E', '#E3A0AE', '#E8D7BA', '#8E2F3B'];
+const TNAME = [['Terracotta dots', 'سفالی خالدار'], ['Espresso stripes', 'قهوه‌ای راه‌راه'], ['Saffron chevrons', 'زعفرانی شورون'], ['Olive slants', 'زیتونی مورب'], ['Emerald checks', 'زمردی چهارخانه'], ['Teal waves', 'سبزآبی موج'], ['Sky diamonds', 'آسمانی لوزی'], ['Lapis crosses', 'لاجوردی ضربدر'], ['Plum blossoms', 'آلویی گل‌دار'], ['Rose scallops', 'گل‌سرخی فلس'], ['Sand zigzag', 'شنی زیگزاگ'], ['Burgundy stars', 'شرابی ستاره']];
 const PATS = [
   function (i) { return '<circle cx="6" cy="6" r="3.1" fill="' + i + '"/><circle cx="18" cy="18" r="3.1" fill="' + i + '"/>'; },
   function (i) { return '<rect x="0" y="3" width="24" height="6" fill="' + i + '"/><rect x="0" y="15" width="24" height="3" fill="' + i + '" opacity=".6"/>'; },
@@ -637,9 +637,9 @@ const PATS = [
 (function () {
   let css = '';
   for (let k = 0; k < 12; k++) {
-    const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g opacity=".68">' + PATS[k](INKS[k]) + '</g></svg>';
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g opacity=".92">' + PATS[k](INKS[k]) + '</g></svg>';
     const url = 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
-    css += '.tile.t' + k + '{background-color:' + WASH[k] + ';background-image:radial-gradient(circle at 28% 22%,rgba(255,255,255,.7),rgba(255,255,255,0) 52%),radial-gradient(circle at 82% 88%,' + INKS[k] + '55,rgba(255,255,255,0) 64%),' + url + ';background-size:100% 100%,100% 100%,38% 38%}';
+    css += '.tile.t' + k + '{background-color:' + WASH[k] + ';background-image:radial-gradient(circle at 28% 22%,rgba(255,255,255,.26),rgba(255,255,255,0) 55%),radial-gradient(circle at 82% 90%,rgba(40,20,10,.22),rgba(0,0,0,0) 62%),' + url + ';background-size:100% 100%,100% 100%,38% 38%}';
   }
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 })();

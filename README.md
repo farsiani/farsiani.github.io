@@ -17,3 +17,7 @@ Credits
 Made by Farshad.
 
 - Quatrains of Khayyam (Letters): collection compiled by Mohsen Majid Tajrishi, digitised by Mehdi Sadeghi, CC BY 4.0 (github.com/mehdisadeghi/khayyam).
+
+
+## Colors tab
+`/colors/` is a 12×12 Color Sudoku: twelve soft watercolour pastels, each with its own pattern (dots, stripes, chevrons, slants, checks, waves, diamonds, crosses, blossoms, scallops, zigzag, stars) so it also works for colour-blind players. Its own progress is saved separately and it collects the ghazals of Hafez.

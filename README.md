@@ -21,3 +21,7 @@ Made by Farshad.
 
 ## Colors tab
 `/colors/` is a 12×12 Color Sudoku: twelve soft watercolour pastels, each with its own pattern (dots, stripes, chevrons, slants, checks, waves, diamonds, crosses, blossoms, scallops, zigzag, stars) so it also works for colour-blind players. Its own progress is saved separately and it collects the ghazals of Hafez.
+
+## Ten tab
+
+`/ten/` is "Make Ten", a calm merge game (the fifth tab): tap a group of matching numbers, tap again where the bigger number should appear, climb to ten and beyond. The numbers use the Colors palette, progress is stored on the device (`ten.v1.*`), and the fox comments in English and Farsi. Built by `build_ten.py` from the Colors page shell.

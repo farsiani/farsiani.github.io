@@ -654,14 +654,17 @@ p,h1,h2{text-wrap:pretty}
 
 /* ---------- 2048 ---------- */
 .tb.g4{background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),var(--line) calc(25% - 1px) 25%),repeating-linear-gradient(0deg,transparent 0 calc(25% - 1px),var(--line) calc(25% - 1px) 25%);touch-action:none;user-select:none;-webkit-user-select:none}
-.tb.g4 .tt{width:25%;height:25%;padding:4px;transition:transform .14s cubic-bezier(.3,.8,.4,1),opacity .2s ease;cursor:default}
+.tb.g4 .tt{width:25%;height:25%;padding:4px;transition:transform .11s ease-in-out;cursor:default;backface-visibility:hidden}
 .tb.g4 .tt.f1 b{font-size:13.5cqw}
 .tb.g4 .tt.f2 b{font-size:12cqw}
 .tb.g4 .tt.f3 b{font-size:10cqw}
 .tb.g4 .tt.f4 b{font-size:8cqw}
 .tb.g4 .tt.f5 b{font-size:6.4cqw}
-.tb.g4 .tt b{border-radius:14%}
-.tb.g4 .tt.born b{animation:ttpop .3s var(--ease) .1s both}
+.tb.g4 .tt b{border-radius:14%;transition:none}
+.tb.g4 .tt.born b{animation:ttborn .2s ease-out .1s both}
+.tb.g4 .tt.pop b{animation:ttpop2 .18s ease-out both}
+@keyframes ttborn{0%{opacity:0;transform:scale(.3)}100%{opacity:1;transform:scale(1)}}
+@keyframes ttpop2{0%{transform:scale(1)}50%{transform:scale(1.14)}100%{transform:scale(1)}}
 .tb.g4.nudge{animation:nudge .26s ease}
 @keyframes nudge{0%,100%{transform:translateX(0)}30%{transform:translateX(-4px)}65%{transform:translateX(4px)}}
 .g2048 .tools{grid-template-columns:repeat(2,minmax(0,1fr));width:100%;max-width:340px;margin:0 auto}
@@ -975,7 +978,7 @@ function hud() {
 
 /* ---------- moves ---------- */
 function move(dir) {
-  if (busy || T.over) return false;
+  if (T.over) return false;
   const g = gridOf(T.tiles);
   let moved = false, gained = 0, joins = [], big = false;
   for (let i = 0; i < N; i++) {
@@ -994,37 +997,37 @@ function move(dir) {
   if (!moved) {
     T.tiles.forEach(function (t) { t.m = false; });
     const tb = $('#tb'); tb.classList.remove('nudge'); void tb.offsetWidth; tb.classList.add('nudge');
-    sayNow('stuck'); return false;
+    if (Date.now() - lastSay > 1400) { lastSay = Date.now(); sayNow('stuck'); } return false;
   }
-  busy = true;
   T.hist.push(snap(T)); if (T.hist.length > 30) T.hist.shift();
   T.score += gained; T.moves++;
+  /* logic is applied at once; the animation is only visual, so quick swipes never wait */
   T.tiles.forEach(function (t) { t.r = t.nr; t.c = t.nc; t.m = false; const e = els.get(t.id); if (e) e.style.transform = posOf(t.r, t.c); });
+  joins.forEach(function (j) {
+    const a = j[0], b = j[1];
+    T.tiles.splice(T.tiles.indexOf(a), 1);
+    const ea = els.get(a.id); els.delete(a.id);
+    if (ea) { ea.style.zIndex = 1; setTimeout(function () { ea.remove(); }, 120); }
+    b.v *= 2;
+    const eb = els.get(b.id);
+    if (eb) setTimeout(function () { paint(eb, b); eb.classList.remove('pop'); void eb.offsetWidth; eb.classList.add('pop'); }, 100);
+  });
+  const born = spawnTile(T.tiles);
+  if (born) { const e = tileEl(born); e.style.transform = posOf(born.r, born.c); e.classList.add('born'); $('#tb').appendChild(e); els.set(born.id, e); }
+  const h = hiOf(T.tiles);
+  T.hi = h;
+  if (T.score > rec.score || h > rec.hi) { rec.score = Math.max(rec.score, T.score); rec.hi = Math.max(rec.hi, h); saveRec(); }
+  const first = !T.won && h >= 2048;
+  if (first) T.won = true;
+  const now = Date.now();
+  if (first) { sayNow('win'); toast(tr('You made 2048!', '۲۰۴۸ شد!')); confetti(); }
+  else if (joins.length && now - lastSay > 1400) { lastSay = now; sayNow(big || joins.length >= 3 ? 'big' : 'good'); }
+  if (!canMove(T.tiles)) { T.over = true; setTimeout(function () { if (T && T.over) { showDone(); sayNow('over'); } }, 260); }
   hud();
-  setTimeout(function () {
-    joins.forEach(function (j) {
-      const a = j[0], b = j[1];
-      T.tiles.splice(T.tiles.indexOf(a), 1);
-      const ea = els.get(a.id); if (ea) ea.remove(); els.delete(a.id);
-      b.v *= 2;
-      const eb = els.get(b.id); paint(eb, b); eb.classList.remove('pop'); void eb.offsetWidth; eb.classList.add('pop');
-    });
-    const born = spawnTile(T.tiles);
-    if (born) { const e = tileEl(born); e.style.transform = posOf(born.r, born.c); e.classList.add('born'); $('#tb').appendChild(e); els.set(born.id, e); }
-    const h = hiOf(T.tiles);
-    T.hi = h;
-    if (T.score > rec.score || h > rec.hi) { rec.score = Math.max(rec.score, T.score); rec.hi = Math.max(rec.hi, h); saveRec(); }
-    const first = !T.won && h >= 2048;
-    if (first) T.won = true;
-    sayNow(first ? 'win' : big || joins.length >= 3 ? 'big' : joins.length ? 'good' : 'hello');
-    if (!joins.length) { /* plain slide: keep the fox quiet */ const p = $('#say'); if (p && !first) p.textContent = p.textContent; }
-    if (first) { toast(tr('You made 2048!', '۲۰۴۸ شد!')); confetti(); }
-    busy = false;
-    if (!canMove(T.tiles)) { T.over = true; showDone(); sayNow('over'); }
-    hud(); saveGame();
-  }, 150);
+  clearTimeout(saveT); saveT = setTimeout(saveGame, 250);
   return true;
 }
+let lastSay = 0, saveT = null;
 function toast(text) {
   const tb = $('#tboard'); if (!tb) return;
   $$('.ttoast', tb).forEach(function (x) { x.remove(); });
@@ -1100,10 +1103,12 @@ function mountPlay() {
   let sx = 0, sy = 0, down = false;
   tb.addEventListener('pointerdown', function (e) { down = true; sx = e.clientX; sy = e.clientY; try { tb.setPointerCapture(e.pointerId); } catch (x) {} });
   tb.addEventListener('pointercancel', function () { down = false; });
-  tb.addEventListener('pointerup', function (e) {
-    if (!down) return; down = false;
+  tb.addEventListener('pointerup', function () { down = false; });
+  tb.addEventListener('pointermove', function (e) {
+    if (!down) return;
     const dx = e.clientX - sx, dy = e.clientY - sy, ax = Math.abs(dx), ay = Math.abs(dy);
-    if (Math.max(ax, ay) < 22) return;
+    if (Math.max(ax, ay) < 16) return;
+    down = false;
     move(ax > ay ? (dx > 0 ? 'R' : 'L') : (dy > 0 ? 'D' : 'U'));
   });
   $('#tools').addEventListener('click', function (e) {

@@ -156,20 +156,20 @@ svg{display:block}
    Home
    ===================================================================== */
 .top{display:flex;align-items:center;justify-content:space-between;height:44px}
-.apptabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;margin:14px 0 4px;padding:4px;border-radius:20px;background:var(--sunk);box-shadow:inset 0 0 0 1px var(--line)}
-.apptabs a{min-width:0;height:64px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:2px 4px 0;font-size:12px;font-weight:700;line-height:1.5;color:var(--ink2);text-decoration:none;text-align:center;transition:background-color .2s,color .2s,transform .15s var(--ease)}
+.apptabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;margin:14px 0 4px;padding:4px;border-radius:20px;background:var(--sunk);box-shadow:inset 0 0 0 1px var(--line)}
+.apptabs a{min-width:0;height:64px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:2px 4px 0;font-size:11.5px;font-weight:700;line-height:1.5;color:var(--ink2);text-decoration:none;text-align:center;transition:background-color .2s,color .2s,transform .15s var(--ease)}
 .apptabs a span:last-child{max-width:100%;white-space:nowrap;line-height:1.55;padding-bottom:1px}
-[lang=fa] .apptabs a{font-size:12.5px}
+[lang=fa] .apptabs a{font-size:12px}
 .apptabs a.on{background:var(--surface);color:var(--ink);box-shadow:var(--sh1)}
 .apptabs a:active{transform:scale(.97)}
 .apptabs .at-ic{display:flex;color:var(--claret)}.apptabs .at-ic svg{width:20px;height:20px}
 .apptabs a:not(.on) .at-ic{color:var(--ink3)}
-/* each game has its own accent; the tab bar shows all five, so the family stays recognisable */
-.apptabs a:nth-child(1){--tab:#8E2F3B}.apptabs a:nth-child(2){--tab:#27508A}.apptabs a:nth-child(3){--tab:#8A5A9C}.apptabs a:nth-child(4){--tab:#1F7F7F}.apptabs a:nth-child(5){--tab:#B8893A}
+/* each game has its own accent; the tab bar shows all six, so the family stays recognisable */
+.apptabs a:nth-child(1){--tab:#8E2F3B}.apptabs a:nth-child(2){--tab:#27508A}.apptabs a:nth-child(3){--tab:#8A5A9C}.apptabs a:nth-child(4){--tab:#1F7F7F}.apptabs a:nth-child(5){--tab:#A9553A}.apptabs a:nth-child(6){--tab:#B8893A}
 .apptabs a .at-ic{color:var(--tab)}
 .apptabs a:not(.on) .at-ic{color:var(--ink3)}
 .apptabs a.on{box-shadow:var(--sh1),inset 0 -3px 0 var(--tab)}
-html[data-sky=night] .apptabs a:nth-child(1){--tab:#D26A7A}html[data-sky=night] .apptabs a:nth-child(2){--tab:#6FA0DC}html[data-sky=night] .apptabs a:nth-child(3){--tab:#C9A5DC}html[data-sky=night] .apptabs a:nth-child(4){--tab:#6CC5BF}html[data-sky=night] .apptabs a:nth-child(5){--tab:#E0B766}
+html[data-sky=night] .apptabs a:nth-child(1){--tab:#D26A7A}html[data-sky=night] .apptabs a:nth-child(2){--tab:#6FA0DC}html[data-sky=night] .apptabs a:nth-child(3){--tab:#C9A5DC}html[data-sky=night] .apptabs a:nth-child(4){--tab:#6CC5BF}html[data-sky=night] .apptabs a:nth-child(5){--tab:#E59A72}html[data-sky=night] .apptabs a:nth-child(6){--tab:#E0B766}
 .apptabs .at-med{width:22px;height:22px;border-radius:50%;box-shadow:0 1px 3px rgba(70,45,25,.35)}
 
 .wordmark{font-family:var(--serif);font-size:26px;line-height:1;letter-spacing:-.01em}
@@ -1726,11 +1726,13 @@ function navTabs() {
   const tab = (key, href, icon, en, fa) => '<a' + (key === ACTIVE_TAB ? ' class="on" aria-current="page"' : '') + ' href="' + href + '">' + icon + '<span>' + tr(en, fa) + '</span></a>';
   const pal = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="4.6" fill="#B66E55" stroke="currentColor" stroke-width="1.6"/><circle cx="16.2" cy="8" r="4.6" fill="#E0A93C" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="16.2" r="4.6" fill="#2E7D5B" stroke="currentColor" stroke-width="1.6"/><circle cx="16.2" cy="16.2" r="4.6" fill="#2C56A3" stroke="currentColor" stroke-width="1.6"/></svg>';
   const tenI = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><text x="12" y="16.2" text-anchor="middle" font-family="Manrope, system-ui, sans-serif" font-weight="800" font-size="11" fill="currentColor">10</text></svg>';
+  const g48I = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><text x="12" y="15.2" text-anchor="middle" font-family="Manrope, system-ui, sans-serif" font-weight="800" font-size="7.4" fill="currentColor">2048</text></svg>';
   return '<nav class="apptabs" aria-label="' + tr('Games', 'بازی‌ها') + '">' +
     tab('sudoku', BASE + (ACTIVE_TAB === 'sudoku' ? '#home' : ''), '<span class="at-ic">' + grid + '</span>', 'Sudoku', 'سودوکو') +
     tab('letters', BASE + 'letters/' + (ACTIVE_TAB === 'letters' ? '#home' : ''), '<span class="at-ic">' + abc + '</span>', 'Letters', 'حروف') +
     tab('colors', BASE + 'colors/' + (ACTIVE_TAB === 'colors' ? '#home' : ''), '<span class="at-ic">' + pal + '</span>', 'Colors', 'رنگ') +
     tab('ten', BASE + 'ten/' + (ACTIVE_TAB === 'ten' ? '#home' : ''), '<span class="at-ic">' + tenI + '</span>', 'Ten', 'ده') +
+    tab('g2048', BASE + '2048/' + (ACTIVE_TAB === 'g2048' ? '#home' : ''), '<span class="at-ic">' + g48I + '</span>', '2048', '2048') +
     tab('persia', BASE + 'persia/?lang=' + lang, '<img class="at-med" src="' + BASE + 'persia/art/med_A.webp" alt="" width="24" height="24">', 'Persia', 'پارسی') +
   '</nav>';
 }

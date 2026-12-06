@@ -29,3 +29,6 @@ Made by Farshad.
 ## 2048 tab
 
 `/2048/` is a calm 2048 (the sixth tab): swipe or use the arrow keys to slide the tiles, matching numbers merge, reach 2048 and keep going. Same palette and fox as the other games, copper accent, progress stored on the device (`g2048.v1.*`). Built by `build_2048.py`.
+
+## Pasur tab
+`pasur/` is Pasur (پاسور), the Persian card game, played against the fox using the Iranian rules. A number card takes table cards that add up to 11 with it. A Jack takes all number cards and Jacks. A King takes a King and a Queen takes a Queen. A Sur scores 5; it doesn't count with a Jack, in the last deal, or at 50+ points, and a Sur cancels the opponent's Sur. Haft Khaj (7+ clubs) scores 7, 10♦ 3, 2♣ 2, and each Ace and Jack 1. First to 62 wins. There are two levels, Gentle fox and Clever fox. Built by `build_pasur.py`.

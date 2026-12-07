@@ -1,5 +1,5 @@
 /* Offline support: keeps the app and its pictures on the device. */
-const CACHE = 'sudoku-maman-v25';
+const CACHE = 'sudoku-maman-v26';
 const ASSETS = [
   "./",
   "index.html",

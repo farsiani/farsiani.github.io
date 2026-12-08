@@ -1,5 +1,5 @@
 /* Offline support: keeps the app and its pictures on the device. */
-const CACHE = 'sudoku-maman-v26';
+const CACHE = 'sudoku-maman-v27';
 const ASSETS = [
   "./",
   "index.html",
@@ -8,6 +8,7 @@ const ASSETS = [
   "ten/index.html",
   "2048/index.html",
   "pasur/index.html",
+  "akari/index.html",
   "hafez.json",
   "khayyam.json",
   "manifest.webmanifest",

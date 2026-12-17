@@ -80,6 +80,10 @@ html[data-sky=dusk] .sky .stars{opacity:.35}
 .sky .stars i.tw{animation:twinkle var(--t) ease-in-out infinite}
 @keyframes twinkle{0%,100%{opacity:1}50%{opacity:.25}}
 body:not([data-view=home]) .sky .moon,body:not([data-view=home]) .sky .orb{opacity:0 !important}
+.homebtn{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--sunk);color:var(--ink);transition:background-color .2s,transform .15s var(--ease)}
+.homebtn:hover{background:var(--line)}.homebtn:active{transform:scale(.94)}
+@media (max-width:440px){.homebtn~.skypick{display:none}}
+@media (max-width:350px){.top .wordmark{font-size:19px}[lang=fa] .top .wordmark{font-size:18px}.top .langbtn{padding:0 10px}.top .tops{gap:6px}}
 .skypick{position:relative;display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 12px;border-radius:999px;background:var(--sunk);font-size:14px;font-weight:700;color:var(--ink)}
 .skypick svg{flex:none}
 .skypick select{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer;font-size:16px}
@@ -601,6 +605,19 @@ p,h1,h2{text-wrap:pretty}
   [lang=fa] .p-title{font-size:48px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
+html[data-theme=sudoku][data-sky=theme]{--sky1:#EAD0D4;--sky2:#F3E3E1;--sky3:#FAF4EF;--halo1:#F6E1DE;--halo2:#EBC9C9;--orb:190,70,90}
+html[data-theme=letters][data-sky=theme]{--sky1:#D3E0F1;--sky2:#E6ECF5;--sky3:#F8F6F1;--halo1:#E2EAF6;--halo2:#CBDAEE;--orb:70,120,200}
+html[data-theme=colors][data-sky=theme]{--sky1:#E2D6EE;--sky2:#EEE7F3;--sky3:#F9F5F5;--halo1:#EDE2F3;--halo2:#DCCBE9;--orb:150,100,190}
+html[data-theme=ten][data-sky=theme]{--sky1:#CBE5E2;--sky2:#E2EFEB;--sky3:#F6F7F1;--halo1:#DDEEEA;--halo2:#C3E1DC;--orb:50,160,150}
+html[data-theme=g2048][data-sky=theme]{--sky1:#F0D2C2;--sky2:#F6E4D9;--sky3:#FBF4EC;--halo1:#F8E3D6;--halo2:#EFCBB8;--orb:210,110,70}
+html[data-theme=pasur][data-sky=theme]{--sky1:#CFE4D3;--sky2:#E3EDE1;--sky3:#F6F6EE;--halo1:#DDEBDD;--halo2:#C6DDCB;--orb:60,140,90}
+html[data-theme=akari][data-sky=theme]{--sky1:#EFDBAE;--sky2:#F6E9C8;--sky3:#FBF5E4;--halo1:#F8EBC9;--halo2:#EFD99F;--orb:220,160,40}
+html[data-sky=theme] .sky .orb{opacity:1;top:120px;background:radial-gradient(closest-side,rgba(var(--orb),.34),rgba(var(--orb),.12) 55%,rgba(var(--orb),0))}
+.ymark{display:block;width:46px;height:39px;margin:14px auto 0;background:var(--claret);-webkit-mask:var(--ym) center/contain no-repeat;mask:var(--ym) center/contain no-repeat}
+/* Farsi text: Vazirmatn throughout (poetry stays in Amiri) */
+:root[lang=fa],[lang=fa] body{--serif:'Vazirmatn',system-ui,sans-serif}
+[lang=fa] h1,[lang=fa] h2,[lang=fa] h3{font-weight:600}
+[lang=fa] em{font-style:normal}
 </style>
 </head>
 <body>
@@ -1736,12 +1753,10 @@ function buildStars() {
 let forcedSky = null;
 try { const m = location.search.match(/[?&]sky=(dawn|day|golden|dusk|night)/); if (m) forcedSky = m[1]; } catch (e) {}
 function applySky() {
-  const now = new Date(), mood = forcedSky || skyMood(now);
-  document.documentElement.setAttribute('data-sky', mood);
+  document.documentElement.setAttribute('data-theme', ACTIVE_TAB);
+  document.documentElement.setAttribute('data-sky', 'theme');
   const tc = document.querySelector('meta[name=theme-color]');
   if (tc) tc.setAttribute('content', getComputedStyle(document.documentElement).getPropertyValue('--sky1').trim() || '#FAF6EF');
-  if (mood === 'night' || mood === 'dusk') buildStars();
-  const mn = $('#moon'); if (mn) mn.innerHTML = moonSVG(now);
 }
 function skyPickHTML() {
   const icon = (document.documentElement.getAttribute('data-sky') === 'night')
@@ -1763,6 +1778,7 @@ function setView(name) {
 }
 
 /* ---------- home ---------- */
+function homeBtn() { return '<a class="homebtn" href="' + BASE + '" aria-label="' + tr('All games', 'همهٔ بازی‌ها') + '" title="' + tr('All games', 'همهٔ بازی‌ها') + '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.2L12 4l8.5 7.2"/><path d="M5.6 9.8V20h12.8V9.8"/><path d="M10 20v-5.4h4V20"/></svg></a>'; }
 function greeting() { const h = new Date().getHours(); return FA() ? (h < 5 ? 'شب بخیر' : h < 12 ? 'صبح بخیر' : h < 17 ? 'ظهر بخیر' : h < 20 ? 'عصر بخیر' : 'شب بخیر') : (h < 5 ? 'Good evening' : h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'); }
 let quipKey = '', quipText = '';
 function homeQuip(fresh) {
@@ -1781,7 +1797,7 @@ function navTabs() {
   const pasI = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="10.6" height="15" rx="2.2" transform="rotate(-13 8.3 12.5)" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="9.6" y="3.4" width="11.2" height="16.2" rx="2.3" fill="var(--surface,#fff)" stroke="currentColor" stroke-width="2"/><g transform="translate(10.7 7.1) scale(.37)" fill="currentColor"><circle cx="12" cy="7" r="4.5"/><circle cx="6.8" cy="14" r="4.5"/><circle cx="17.2" cy="14" r="4.5"/><circle cx="12" cy="12.4" r="2.6"/><path d="M11 12.6h2c0 4 .8 7 2.8 9.8H8.2c2-2.8 2.8-5.8 2.8-9.8Z"/></g></svg>';
   const akI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.3v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M7.7 5.3h8.6l3 3.9v5.5l-3 3.7H7.7l-3-3.7V9.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4.9 9.2h14.2M8.2 18.4v2.3h7.6v-2.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12.3" r="2.5" fill="currentColor"/></svg>';
   return '<nav class="apptabs" aria-label="' + tr('Games', 'بازی‌ها') + '">' +
-    tab('sudoku', BASE + (ACTIVE_TAB === 'sudoku' ? '#home' : ''), '<span class="at-ic">' + grid + '</span>', 'Sudoku', 'سودوکو') +
+    tab('sudoku', BASE + 'sudoku/' + (ACTIVE_TAB === 'sudoku' ? '#home' : ''), '<span class="at-ic">' + grid + '</span>', 'Sudoku', 'سودوکو') +
     tab('letters', BASE + 'letters/' + (ACTIVE_TAB === 'letters' ? '#home' : ''), '<span class="at-ic">' + abc + '</span>', 'Letters', 'حروف') +
     tab('colors', BASE + 'colors/' + (ACTIVE_TAB === 'colors' ? '#home' : ''), '<span class="at-ic">' + pal + '</span>', 'Colors', 'رنگ') +
     tab('ten', BASE + 'ten/' + (ACTIVE_TAB === 'ten' ? '#home' : ''), '<span class="at-ic">' + tenI + '</span>', 'Ten', 'ده') +
@@ -1847,7 +1863,7 @@ function homeHTML() {
   }
 
   return '<header class="top"><a class="wordmark" href="#home">' + tr('Colors <em>for Maman</em>', 'سودوکوی <em>رنگ</em>') + '</a>' +
-    '<div class="tops">' + skyPickHTML() + '<button type="button" class="langbtn" id="langBtn" lang="' + tr('fa', 'en') + '">' + tr('<span class="fa">فارسی</span>', 'English') + '</button></div></header>' +
+    '<div class="tops">' + homeBtn() + '<button type="button" class="langbtn" id="langBtn" lang="' + tr('fa', 'en') + '">' + tr('<span class="fa">فارسی</span>', 'English') + '</button></div></header>' +
   navTabs() +
   '<div class="home-grid">' +
     '<section class="welcome">' +
@@ -1877,7 +1893,7 @@ function homeHTML() {
       '<section class="card"><div class="sec-head"><h2>' + tr('Carpets & ghazals', 'قالی‌ها و غزل‌ها') + '</h2>' + (pieces.length ? '<a class="seeall" href="#gallery">' + tr('See all ', 'همه ') + IC.next.replace('width="22" height="22"', 'width="16" height="16"') + '</a>' : '') + '</div>' + thumbs + '</section>' +
     '</aside>' +
   '</div>' +
-  '<footer class="foot"><div class="foot-l">' + IC.heart + tr('Made for Maman, with love', 'ساخته‌شده با عشق، برای مامان') + '</div><div class="sig">' + tr('Farshad', 'فرشاد') + '</div></footer>';
+  '<footer class="foot"><div class="foot-l">' + IC.heart + tr('Made for Maman, with love', 'ساخته‌شده با عشق، برای مامان') + '</div><span class="ymark" aria-hidden="true" style="--ym:url(' + BASE + 'img/ysatis-mark.png)"></span><div class="sig">' + tr('Farshad', 'فرشاد') + '</div></footer>';
 }
 function mountHome() {
   setView('home');
@@ -1886,7 +1902,7 @@ function mountHome() {
   if (lf) loadHafez(function () { if (!lf.isConnected) return; const pc = pieces[+lf.getAttribute('data-fal')]; if (pc) lf.textContent = HAFEZ[falOf(pc)][0][0][0]; });
   bindSym(root);
   $('#langBtn').addEventListener('click', function () { setLang(FA() ? 'en' : 'fa'); });
-  $('#citySel').addEventListener('change', function (e) { cityKey = e.target.value; Store.set('city', cityKey); applySky(); mountHome(); });
+  if ($('#citySel')) $('#citySel').addEventListener('change', function (e) { cityKey = e.target.value; Store.set('city', cityKey); applySky(); mountHome(); });
   let winkT = null;
   $('#mascot').addEventListener('click', function () {
     jumpN++;

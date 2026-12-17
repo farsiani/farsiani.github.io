@@ -1,14 +1,24 @@
 {
-  "name": "Sudoku for Maman",
-  "short_name": "Sudoku",
-  "description": "Four new puzzles every day, made for Maman with love.",
+  "name": "Games for Maman",
+  "short_name": "Maman Games",
+  "description": "Sudoku, Letters, Colors, Ten, 2048, Pasur, Akari and more, made for Maman with love.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#FAF6EF",
   "theme_color": "#FAF6EF",
   "icons": [
-    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+    {
+      "src": "img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
   ]
 }

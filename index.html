@@ -415,6 +415,13 @@ html[data-sky=night] .hub-resume{box-shadow:inset 0 0 0 1px var(--line)}
 [lang=fa] h1,[lang=fa] h2,[lang=fa] h3{font-weight:600}
 [lang=fa] em{font-style:normal}
 
+/* Home palette follows the Ysatis mark: amber to coral */
+:root{--claret:#C94F3F;--claretD:#A53C2E;--claretT:#FBE4DA}
+html[data-sky=night]{--claret:#F4B860;--claretD:#E5A23F;--claretT:#4A3A3C}
+.top .wordmark em,.hub-title em{background:linear-gradient(95deg,#E8A033 0%,#D9633F 55%,#CC4A47 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding-inline-end:.06em}
+html[data-sky=night] .top .wordmark em,html[data-sky=night] .hub-title em{background:linear-gradient(95deg,#F7CB6B 0%,#F0955A 60%,#E8736B 100%);-webkit-background-clip:text;background-clip:text}
+@media (max-width:959px){.sky .moon{top:112px;inset-inline-end:24px;width:40px;height:40px}.sky .orb{top:70px;inset-inline-end:14px}[dir=rtl] .sky .moon{inset-inline-end:auto;left:24px}[dir=rtl] .sky .orb{inset-inline-end:auto;left:14px}}
+
 </style>
 </head>
 <body>

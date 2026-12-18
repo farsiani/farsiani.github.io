@@ -808,6 +808,7 @@ html[data-sky=theme] .sky .orb{opacity:1;top:120px;background:radial-gradient(cl
 .apptabs a:nth-child(9){--tab:#6D4A41}.apptabs a:nth-child(10){--tab:#3F4F86}html[data-sky=night] .apptabs a:nth-child(9){--tab:#D9A99B}html[data-sky=night] .apptabs a:nth-child(10){--tab:#8E9FE0}.apptabs a:nth-child(8){--tab:#5C6A2C}html[data-sky=night] .apptabs a:nth-child(8){--tab:#B7C77A}@media (max-width:430px){.apptabs a{font-size:10px;letter-spacing:-.02em}[lang=fa] .apptabs a{font-size:10.5px}.apptabs .at-ic svg{width:19px;height:19px}.apptabs .at-med{width:21px;height:21px}}@media (max-width:350px){.apptabs a{font-size:8.6px}[lang=fa] .apptabs a{font-size:9px}}
 .apptabs a:nth-child(7){--tab:#C8841B}html[data-sky=night] .apptabs a:nth-child(7){--tab:#EBB35C}
 html[data-theme=words][data-sky=theme]{--sky1:#E2E5CC;--sky2:#EDEFDF;--sky3:#F8F8F0;--halo1:#EEF0DC;--halo2:#D9DEB8;--orb:120,140,60}
+.apptabs a:nth-child(10){--tab:#B5451B}.apptabs a:nth-child(11){--tab:#3F4F86}html[data-sky=night] .apptabs a:nth-child(10){--tab:#F2A76A}html[data-sky=night] .apptabs a:nth-child(11){--tab:#8E9FE0}
 </style>
 </head>
 <body>
@@ -970,6 +971,7 @@ function navTabs() {
   const akI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.3v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M7.7 5.3h8.6l3 3.9v5.5l-3 3.7H7.7l-3-3.7V9.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4.9 9.2h14.2M8.2 18.4v2.3h7.6v-2.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12.3" r="2.5" fill="currentColor"/></svg>';
   const wsI = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.2" cy="10.2" r="6.9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.3 15.3l5.1 5.1" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><text x="10.2" y="13.3" text-anchor="middle" font-family="Manrope, system-ui, sans-serif" font-weight="800" font-size="8.4" fill="currentColor">A</text></svg>';
   const gridI = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><rect x="6.2" y="6.2" width="5" height="5" rx="1" fill="currentColor"/><rect x="12.8" y="12.8" width="5" height="5" rx="1" fill="currentColor"/><rect x="12.8" y="6.2" width="5" height="5" rx="1" fill="currentColor" opacity=".32"/><rect x="6.2" y="12.8" width="5" height="5" rx="1" fill="currentColor" opacity=".32"/></svg>';
+  const ladI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2.8v18.4M17 2.8v18.4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><path d="M7 7.4h10M7 12h10M7 16.6h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
   return '<nav class="apptabs" aria-label="' + tr('Games', 'بازی‌ها') + '">' +
     tab('sudoku', BASE + 'sudoku/' + (ACTIVE_TAB === 'sudoku' ? '#home' : ''), '<span class="at-ic">' + grid + '</span>', 'Sudoku', 'سودوکو') +
     tab('letters', BASE + 'letters/' + (ACTIVE_TAB === 'letters' ? '#home' : ''), '<span class="at-ic">' + abc + '</span>', 'Letters', 'حروف') +
@@ -980,6 +982,7 @@ function navTabs() {
     tab('akari', BASE + 'akari/' + (ACTIVE_TAB === 'akari' ? '#home' : ''), '<span class="at-ic">' + akI + '</span>', 'Akari', 'آکاری') +
     tab('words', BASE + 'words/' + (ACTIVE_TAB === 'words' ? '#home' : ''), '<span class="at-ic">' + wsI + '</span>', 'Words', 'واژه') +
     tab('grid', BASE + 'grid/' + (ACTIVE_TAB === 'grid' ? '#home' : ''), '<span class="at-ic">' + gridI + '</span>', 'Grid', 'حافظه') +
+    tab('ladder', BASE + 'ladder/' + (ACTIVE_TAB === 'ladder' ? '#home' : ''), '<span class="at-ic">' + ladI + '</span>', 'Ladder', 'نردبان') +
     tab('persia', BASE + 'persia/?lang=' + lang, '<img class="at-med" src="' + BASE + 'persia/art/med_A.webp" alt="" width="24" height="24">', 'Persia', 'پارسی') +
   '</nav>';
 }

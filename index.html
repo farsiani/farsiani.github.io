@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#FAF6EF">
 <title>Games for Maman</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@600&text=%D9%81%D8%B1%D8%B4%D8%A7%D8%AF&display=swap" rel="stylesheet">
-<meta name="description" content="Sudoku, Letters, Colors, Ten, 2048, Pasur, Akari, Word Search and Persia Rewind: a little arcade of calm games made for Maman, with love.">
+<meta name="description" content="Sudoku, Letters, Colors, Ten, 2048, Pasur, Akari, Word Search, Memory Grid and Persia Rewind: a little arcade of calm games made for Maman, with love.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Games">
@@ -422,10 +422,22 @@ html[data-sky=night]{--claret:#F4B860;--claretD:#E5A23F;--claretT:#4A3A3C}
 html[data-sky=night] .top .wordmark em,html[data-sky=night] .hub-title em{background:linear-gradient(95deg,#F7CB6B 0%,#F0955A 60%,#E8736B 100%);-webkit-background-clip:text;background-clip:text}
 @media (max-width:959px){.sky .moon{top:112px;inset-inline-end:24px;width:40px;height:40px}.sky .orb{top:70px;inset-inline-end:14px}[dir=rtl] .sky .moon{inset-inline-end:auto;left:24px}[dir=rtl] .sky .orb{inset-inline-end:auto;left:14px}}
 
-.apptabs{grid-template-columns:repeat(9,minmax(0,1fr))}.apptabs a:nth-child(8){--tab:#5C6A2C}.apptabs a:nth-child(9){--tab:#3F4F86}html[data-sky=night] .apptabs a:nth-child(8){--tab:#B7C77A}html[data-sky=night] .apptabs a:nth-child(9){--tab:#8E9FE0}@media (max-width:430px){.apptabs a{font-size:10px;letter-spacing:-.02em}[lang=fa] .apptabs a{font-size:10.5px}.apptabs .at-ic svg{width:19px;height:19px}.apptabs .at-med{width:21px;height:21px}}@media (max-width:350px){.apptabs a{font-size:8.6px}[lang=fa] .apptabs a{font-size:9px}}
+.apptabs{display:flex;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+.apptabs::-webkit-scrollbar{display:none}
+.apptabs a{flex:1 0 auto;min-width:56px;scroll-snap-align:center;padding-inline:7px}
+@media (max-width:959px){.apptabs{-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 22px),transparent)}[dir=rtl] .apptabs{-webkit-mask-image:linear-gradient(270deg,#000 0,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(270deg,#000 0,#000 calc(100% - 22px),transparent)}}
+.how{display:grid;gap:16px;margin:0;padding:0}
+.how li{list-style:none;display:flex;align-items:center;gap:14px}
+.how .hv{flex:none;width:112px;display:flex;justify-content:center;gap:4px;direction:ltr}
+.how p{font-size:15px;font-weight:600;line-height:1.35;color:var(--ink)}
+.gmini{grid-template-columns:repeat(3,15px)}.gmini i{width:15px;height:15px}
+.apptabs a:nth-child(9){--tab:#6D4A41}.apptabs a:nth-child(10){--tab:#3F4F86}html[data-sky=night] .apptabs a:nth-child(9){--tab:#D9A99B}html[data-sky=night] .apptabs a:nth-child(10){--tab:#8E9FE0}.apptabs a:nth-child(8){--tab:#5C6A2C}html[data-sky=night] .apptabs a:nth-child(8){--tab:#B7C77A}@media (max-width:430px){.apptabs a{font-size:10px;letter-spacing:-.02em}[lang=fa] .apptabs a{font-size:10.5px}.apptabs .at-ic svg{width:19px;height:19px}.apptabs .at-med{width:21px;height:21px}}@media (max-width:350px){.apptabs a{font-size:8.6px}[lang=fa] .apptabs a{font-size:9px}}
 .tile .bd{white-space:nowrap}
 .tile.w2.t-words .art{padding:36px 22px 8px 6px}[dir=rtl] .tile.w2.t-words .art{padding:36px 6px 8px 22px}
 @media (min-width:960px){.hub-grid .tile.t-words,.hub-grid .tile.t-persia{grid-column:auto}.hub-grid .tile.w2.t-words .art,.hub-grid .tile.w2.t-persia .art,[dir=rtl] .hub-grid .tile.w2.t-words .art,[dir=rtl] .hub-grid .tile.w2.t-persia .art{left:0;right:0;width:auto;height:60%;padding:14px 10px 0}.hub-grid .tile.w2.t-persia .art,[dir=rtl] .hub-grid .tile.w2.t-persia .art{padding-top:30px}.hub-grid .tile.w2.t-words .art,[dir=rtl] .hub-grid .tile.w2.t-words .art{padding:20px 44px 0}.hub-grid .tile.w2.t-words .meta,.hub-grid .tile.w2.t-persia .meta{max-width:none}}
+.tile.w2.t-grid .art{padding:10px 18px 10px 6px}[dir=rtl] .tile.w2.t-grid .art{padding:10px 6px 10px 18px}
+@media (min-width:960px){.hub-grid .tile.t-grid{grid-column:auto}.hub-grid .tile.w2.t-grid .art,[dir=rtl] .hub-grid .tile.w2.t-grid .art{left:0;right:0;width:auto;height:60%;padding:20px 60px 0}.hub-grid .tile.w2.t-grid .meta{max-width:none}}
+@media (min-width:960px){.hub-grid .tile.t-persia{grid-column:1/-1;min-height:190px}.hub-grid .tile.w2.t-persia .art{left:auto;right:0;width:34%;height:100%;padding:12px 40px 12px 6px}[dir=rtl] .hub-grid .tile.w2.t-persia .art{left:0;right:auto;padding:12px 6px 12px 40px}.hub-grid .tile.w2.t-persia .meta{max-width:58%}}
 </style>
 </head>
 <body>
@@ -586,6 +598,7 @@ function navTabs() {
   const pasI = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="10.6" height="15" rx="2.2" transform="rotate(-13 8.3 12.5)" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="9.6" y="3.4" width="11.2" height="16.2" rx="2.3" fill="var(--surface,#fff)" stroke="currentColor" stroke-width="2"/><g transform="translate(10.7 7.1) scale(.37)" fill="currentColor"><circle cx="12" cy="7" r="4.5"/><circle cx="6.8" cy="14" r="4.5"/><circle cx="17.2" cy="14" r="4.5"/><circle cx="12" cy="12.4" r="2.6"/><path d="M11 12.6h2c0 4 .8 7 2.8 9.8H8.2c2-2.8 2.8-5.8 2.8-9.8Z"/></g></svg>';
   const akI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.3v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M7.7 5.3h8.6l3 3.9v5.5l-3 3.7H7.7l-3-3.7V9.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4.9 9.2h14.2M8.2 18.4v2.3h7.6v-2.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12.3" r="2.5" fill="currentColor"/></svg>';
   const wsI = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.2" cy="10.2" r="6.9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.3 15.3l5.1 5.1" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><text x="10.2" y="13.3" text-anchor="middle" font-family="Manrope, system-ui, sans-serif" font-weight="800" font-size="8.4" fill="currentColor">A</text></svg>';
+  const gridI = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><rect x="6.2" y="6.2" width="5" height="5" rx="1" fill="currentColor"/><rect x="12.8" y="12.8" width="5" height="5" rx="1" fill="currentColor"/><rect x="12.8" y="6.2" width="5" height="5" rx="1" fill="currentColor" opacity=".32"/><rect x="6.2" y="12.8" width="5" height="5" rx="1" fill="currentColor" opacity=".32"/></svg>';
   return '<nav class="apptabs" aria-label="' + tr('Games', 'بازی‌ها') + '">' +
     tab('sudoku', BASE + (ACTIVE_TAB === 'sudoku' ? '#home' : ''), '<span class="at-ic">' + grid + '</span>', 'Sudoku', 'سودوکو') +
     tab('letters', BASE + 'letters/' + (ACTIVE_TAB === 'letters' ? '#home' : ''), '<span class="at-ic">' + abc + '</span>', 'Letters', 'حروف') +
@@ -595,6 +608,7 @@ function navTabs() {
     tab('pasur', BASE + 'pasur/' + (ACTIVE_TAB === 'pasur' ? '#home' : ''), '<span class="at-ic">' + pasI + '</span>', 'Pasur', 'پاسور') +
     tab('akari', BASE + 'akari/' + (ACTIVE_TAB === 'akari' ? '#home' : ''), '<span class="at-ic">' + akI + '</span>', 'Akari', 'آکاری') +
     tab('words', BASE + 'words/' + (ACTIVE_TAB === 'words' ? '#home' : ''), '<span class="at-ic">' + wsI + '</span>', 'Words', 'واژه') +
+    tab('grid', BASE + 'grid/' + (ACTIVE_TAB === 'grid' ? '#home' : ''), '<span class="at-ic">' + gridI + '</span>', 'Grid', 'حافظه') +
     tab('persia', BASE + 'persia/?lang=' + lang, '<img class="at-med" src="' + BASE + 'persia/art/med_A.webp" alt="" width="24" height="24">', 'Persia', 'پارسی') +
   '</nav>';
 }
@@ -702,6 +716,19 @@ function artWords() {
   }
   return s + '<circle class="twk" cx="10" cy="84" r="1.8" fill="' + gold + '"/><circle class="twk t2" cx="151" cy="16" r="2.1" fill="' + gold + '"/><circle class="twk t3" cx="150" cy="88" r="1.4" fill="#fff"/></svg>';
 }
+function artGrid() {
+  /* a dark panel of brown tiles: four lit in teal and one wrong tap in orange */
+  const cs = 22, x0 = 36, y0 = 6, T = 18;
+  const lit = { '0,1': 1, '1,3': 1, '2,0': 1, '3,2': 1 };
+  let s = '<svg viewBox="0 0 160 100" aria-hidden="true"><rect x="' + (x0 - 5) + '" y="' + (y0 - 5) + '" width="' + (4 * cs + 8) + '" height="' + (4 * cs + 8) + '" rx="9" fill="#2C0E16"/>';
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) {
+    const k = r + ',' + c, x = x0 + c * cs - 1, y = y0 + r * cs - 1;
+    const wrong = k === '1,1';
+    const cls = lit[k] ? ' class="' + (k === '0,1' ? 'bob' : k === '2,0' ? 'bob b2' : 'twk') + '"' : '';
+    s += '<g' + cls + '><rect x="' + x + '" y="' + y + '" width="' + T + '" height="' + T + '" rx="3" fill="' + (wrong ? '#F5A623' : lit[k] ? '#F3E8D6' : '#6E2F3F') + '"/>' + (wrong ? '<path d="M' + (x + 6.2) + ' ' + (y + 6.2) + 'l5.6 5.6M' + (x + 11.8) + ' ' + (y + 6.2) + 'l-5.6 5.6" stroke="#3A1520" stroke-width="2" stroke-linecap="round"/>' : '') + '</g>';
+  }
+  return s + '<circle class="twk" cx="14" cy="84" r="1.8" fill="' + gold + '"/><circle class="twk t2" cx="148" cy="16" r="2.1" fill="' + gold + '"/></svg>';
+}
 function artPersia() {
   return '<svg viewBox="0 0 160 100" aria-hidden="true"><defs><clipPath id="hp-c"><circle cx="80" cy="50" r="37"/></clipPath></defs>' +
     '<circle class="spin" cx="80" cy="50" r="46" fill="none" stroke="#E6C98A" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="2 5.2" stroke-linecap="round"/>' +
@@ -720,6 +747,7 @@ const GAMES = [
   { k: 'pasur', href: 'pasur/', c1: '#235C3A', c2: '#4F9A6B', n: ['Pasur', '\u067E\u0627\u0633\u0648\u0631'], t: ['Persian cards against the fox', '\u067E\u0627\u0633\u0648\u0631 \u0627\u06CC\u0631\u0627\u0646\u06CC\u060C \u062F\u0631 \u0628\u0631\u0627\u0628\u0631 \u0631\u0648\u0628\u0627\u0647'], art: artPasur },
   { k: 'akari', href: 'akari/', c1: '#9C5F08', c2: '#DDA02E', n: ['Akari', '\u0622\u06A9\u0627\u0631\u06CC'], t: ['Light every space. Five levels', '\u0647\u0645\u0647\u0654 \u062E\u0627\u0646\u0647\u200C\u0647\u0627 \u0631\u0627 \u0631\u0648\u0634\u0646 \u06A9\u0646'], art: artAkari },
   { k: 'words', href: 'words/', cls: 'w2', c1: '#4D5A22', c2: '#8D9B4C', n: ['Word Search', 'واژه‌یاب'], t: ['Hidden words in 179 themes', 'واژه‌های پنهان در ۱۷۹ موضوع'], art: artWords },
+  { k: 'grid', href: 'grid/', cls: 'w2 t-grid', c1: '#4A1C28', c2: '#8A3A4E', n: ['Memory Grid', 'شبکهٔ حافظه'], t: ['Watch, remember, tap it back', 'نگاه کن، یادت بمونه، بزن'], art: artGrid },
   { k: 'persia', href: 'persia/', cls: 'w2', c1: '#2F3B72', c2: '#5E72B8', b: ['History', '\u062A\u0627\u0631\u06CC\u062E'], n: ['Persia Rewind', '\u062C\u0647\u0627\u0646 \u067E\u0627\u0631\u0633\u06CC'], t: ['Quiz your way through Persian history', '\u062A\u0627\u0631\u06CC\u062E \u0627\u06CC\u0631\u0627\u0646 \u0631\u0627 \u0628\u0627 \u067E\u0631\u0633\u0634 \u0645\u0631\u0648\u0631 \u06A9\u0646'], art: artPersia }
 ];
 const GO = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
@@ -762,6 +790,10 @@ if ('serviceWorker' in navigator && location.protocol === 'https:' && location.h
 applySky();
 route();
 })();
+</script>
+<script>
+(function(){var v=document.getElementById('view');if(!v)return;var t;function fit(){var a=document.querySelector('.apptabs a.on');if(a&&a.scrollIntoView)try{a.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}}
+new MutationObserver(function(){clearTimeout(t);t=setTimeout(fit)}).observe(v,{childList:true});setTimeout(fit);})();
 </script>
 </body>
 </html>

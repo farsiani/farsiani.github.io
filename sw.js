@@ -1,5 +1,5 @@
 /* Offline support: keeps the app and its pictures on the device. */
-const CACHE = 'sudoku-maman-v30';
+const CACHE = 'sudoku-maman-v31';
 const ASSETS = [
   "./",
   "index.html",
@@ -11,6 +11,7 @@ const ASSETS = [
   "pasur/index.html",
   "akari/index.html",
   "words/index.html",
+  "grid/index.html",
   "hafez.json",
   "khayyam.json",
   "manifest.webmanifest",
@@ -59,7 +60,7 @@ self.addEventListener('fetch', function (e) {
   if (isPage) {
     /* page: newest version when online, saved copy when offline */
     /* each page keeps its own saved copy: the Sudoku, Letters and Colors pages */
-    const key = url.pathname.indexOf('/letters/') !== -1 ? 'letters/index.html' : url.pathname.indexOf('/colors/') !== -1 ? 'colors/index.html' : url.pathname.indexOf('/ten/') !== -1 ? 'ten/index.html' : url.pathname.indexOf('/2048/') !== -1 ? '2048/index.html' : url.pathname.indexOf('/pasur/') !== -1 ? 'pasur/index.html' : url.pathname.indexOf('/akari/') !== -1 ? 'akari/index.html' : url.pathname.indexOf('/words/') !== -1 ? 'words/index.html' : 'index.html';
+    const key = url.pathname.indexOf('/letters/') !== -1 ? 'letters/index.html' : url.pathname.indexOf('/colors/') !== -1 ? 'colors/index.html' : url.pathname.indexOf('/ten/') !== -1 ? 'ten/index.html' : url.pathname.indexOf('/2048/') !== -1 ? '2048/index.html' : url.pathname.indexOf('/pasur/') !== -1 ? 'pasur/index.html' : url.pathname.indexOf('/akari/') !== -1 ? 'akari/index.html' : url.pathname.indexOf('/words/') !== -1 ? 'words/index.html' : url.pathname.indexOf('/grid/') !== -1 ? 'grid/index.html' : 'index.html';
     e.respondWith(fetch(req).then(function (res) {
       const copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(key, copy); }); return res;
     }).catch(function () { return caches.match(key); }));

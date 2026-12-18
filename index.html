@@ -438,6 +438,10 @@ html[data-sky=night] .top .wordmark em,html[data-sky=night] .hub-title em{backgr
 .tile.w2.t-grid .art{padding:10px 18px 10px 6px}[dir=rtl] .tile.w2.t-grid .art{padding:10px 6px 10px 18px}
 @media (min-width:960px){.hub-grid .tile.t-grid{grid-column:auto}.hub-grid .tile.w2.t-grid .art,[dir=rtl] .hub-grid .tile.w2.t-grid .art{left:0;right:0;width:auto;height:60%;padding:20px 60px 0}.hub-grid .tile.w2.t-grid .meta{max-width:none}}
 @media (min-width:960px){.hub-grid .tile.t-persia{grid-column:1/-1;min-height:190px}.hub-grid .tile.w2.t-persia .art{left:auto;right:0;width:34%;height:100%;padding:12px 40px 12px 6px}[dir=rtl] .hub-grid .tile.w2.t-persia .art{left:0;right:auto;padding:12px 6px 12px 40px}.hub-grid .tile.w2.t-persia .meta{max-width:58%}}
+.apptabs a:nth-child(10){--tab:#B5451B}.apptabs a:nth-child(11){--tab:#3F4F86}html[data-sky=night] .apptabs a:nth-child(10){--tab:#F2A76A}html[data-sky=night] .apptabs a:nth-child(11){--tab:#8E9FE0}
+.tile.w2.t-ladder .art{padding:6px 16px 6px 4px}[dir=rtl] .tile.w2.t-ladder .art{padding:6px 4px 6px 16px}
+@media (min-width:960px){.hub-grid .tile.t-ladder{grid-column:span 2}.hub-grid .tile.t-persia{grid-column:span 2;min-height:214px}.hub-grid .tile.w2.t-persia .art,[dir=rtl] .hub-grid .tile.w2.t-persia .art{top:0;height:100%;width:42%;padding:12px 30px 12px 6px}[dir=rtl] .hub-grid .tile.w2.t-persia .art{left:0;right:auto;padding:12px 6px 12px 30px}.hub-grid .tile.w2.t-persia .meta,.hub-grid .tile.w2.t-ladder .meta{max-width:56%}.hub-grid .tile.w2.t-ladder .art,[dir=rtl] .hub-grid .tile.w2.t-ladder .art{width:46%;padding:16px 26px 16px 6px}[dir=rtl] .hub-grid .tile.w2.t-ladder .art{padding:16px 6px 16px 26px}}
+.tile.t-ladder{color:#4A2810}.tile.t-ladder .tg{color:rgba(74,40,16,.82)}.tile.t-ladder .go svg,.tile.t-ladder .go svg *{color:#4A2810;stroke:#4A2810}.tile.t-ladder .go{color:#4A2810;background:rgba(255,255,255,.45);box-shadow:inset 0 0 0 1px rgba(74,40,16,.2)}.tile.t-ladder::after{background-image:radial-gradient(rgba(74,40,16,.1) 1px,transparent 1.5px)}.tile.t-ladder::before{background:radial-gradient(120% 85% at 88% -5%,rgba(255,255,255,.34),transparent 58%),radial-gradient(90% 70% at 0% 105%,rgba(214,128,34,.16),transparent 62%)}
 </style>
 </head>
 <body>
@@ -599,6 +603,7 @@ function navTabs() {
   const akI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.3v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M7.7 5.3h8.6l3 3.9v5.5l-3 3.7H7.7l-3-3.7V9.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4.9 9.2h14.2M8.2 18.4v2.3h7.6v-2.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12.3" r="2.5" fill="currentColor"/></svg>';
   const wsI = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.2" cy="10.2" r="6.9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.3 15.3l5.1 5.1" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><text x="10.2" y="13.3" text-anchor="middle" font-family="Manrope, system-ui, sans-serif" font-weight="800" font-size="8.4" fill="currentColor">A</text></svg>';
   const gridI = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><rect x="6.2" y="6.2" width="5" height="5" rx="1" fill="currentColor"/><rect x="12.8" y="12.8" width="5" height="5" rx="1" fill="currentColor"/><rect x="12.8" y="6.2" width="5" height="5" rx="1" fill="currentColor" opacity=".32"/><rect x="6.2" y="12.8" width="5" height="5" rx="1" fill="currentColor" opacity=".32"/></svg>';
+  const ladI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2.8v18.4M17 2.8v18.4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><path d="M7 7.4h10M7 12h10M7 16.6h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
   return '<nav class="apptabs" aria-label="' + tr('Games', 'بازی‌ها') + '">' +
     tab('sudoku', BASE + (ACTIVE_TAB === 'sudoku' ? '#home' : ''), '<span class="at-ic">' + grid + '</span>', 'Sudoku', 'سودوکو') +
     tab('letters', BASE + 'letters/' + (ACTIVE_TAB === 'letters' ? '#home' : ''), '<span class="at-ic">' + abc + '</span>', 'Letters', 'حروف') +
@@ -609,6 +614,7 @@ function navTabs() {
     tab('akari', BASE + 'akari/' + (ACTIVE_TAB === 'akari' ? '#home' : ''), '<span class="at-ic">' + akI + '</span>', 'Akari', 'آکاری') +
     tab('words', BASE + 'words/' + (ACTIVE_TAB === 'words' ? '#home' : ''), '<span class="at-ic">' + wsI + '</span>', 'Words', 'واژه') +
     tab('grid', BASE + 'grid/' + (ACTIVE_TAB === 'grid' ? '#home' : ''), '<span class="at-ic">' + gridI + '</span>', 'Grid', 'حافظه') +
+    tab('ladder', BASE + 'ladder/' + (ACTIVE_TAB === 'ladder' ? '#home' : ''), '<span class="at-ic">' + ladI + '</span>', 'Ladder', 'نردبان') +
     tab('persia', BASE + 'persia/?lang=' + lang, '<img class="at-med" src="' + BASE + 'persia/art/med_A.webp" alt="" width="24" height="24">', 'Persia', 'پارسی') +
   '</nav>';
 }
@@ -729,6 +735,27 @@ function artGrid() {
   }
   return s + '<circle class="twk" cx="14" cy="84" r="1.8" fill="' + gold + '"/><circle class="twk t2" cx="148" cy="16" r="2.1" fill="' + gold + '"/></svg>';
 }
+function artLadder() {
+  /* a little honeycomb ladder: CAT in red-orange at the top, DOG in orange at the bottom, matching letters turning honey on the way down */
+  const T = 17, G = 4, x0 = 80 - (3 * T + 2 * G) / 2, y0 = 9, RG = 5.2;
+  const rows = ['CAT', 'COT', 'COG', 'DOG'], goal = 'DOG';
+  let s = '<svg viewBox="0 0 160 100" aria-hidden="true">';
+  const lx = x0 - 9.5, rx = x0 + 3 * T + 2 * G + 9.5, yb = y0 + 4 * T + 3 * RG;
+  s += '<path d="M' + lx + ' ' + (y0 + 3) + 'V' + (yb - 3) + 'M' + rx + ' ' + (y0 + 3) + 'V' + (yb - 3) + '" stroke="#D9893A" stroke-width="1.4" stroke-linecap="round"/>';
+  rows.forEach(function (w, r) {
+    const y = y0 + r * (T + RG);
+    s += '<path d="M' + lx + ' ' + (y + T / 2) + 'H' + rx + '" stroke="#D9893A" stroke-width="1" stroke-linecap="round"/>';
+    let g = '<g>';
+    for (let c = 0; c < 3; c++) {
+      const x = x0 + c * (T + G), ch = w[c];
+      let f;
+      if (r === 0) f = ['#C8481C', '#FFF4E2', '']; else if (r === 3) f = ['#F28A1E', '#4A2205', '']; else if (ch === goal[c]) f = ['#FFC65C', '#5A2E05', '']; else f = ['#FFF9EE', '#4A2810', ''];
+      g += '<polygon points="' + [[x + 4.6, y + .6], [x + T - 4.6, y + .6], [x + T + .4, y + T / 2], [x + T - 4.6, y + T - .6], [x + 4.6, y + T - .6], [x - .4, y + T / 2]].map(function (p) { return p.join(','); }).join(' ') + '" fill="' + f[0] + '"/>' + sx(x + T / 2, y + T / 2 + 4.2, 11.5, ch, f[1], SANS, 800);
+    }
+    s += g + '</g>';
+  });
+  return s + '<circle class="twk" cx="16" cy="82" r="1.8" fill="#7A3A10"/><circle class="twk t2" cx="146" cy="18" r="2.1" fill="#7A3A10"/></svg>';
+}
 function artPersia() {
   return '<svg viewBox="0 0 160 100" aria-hidden="true"><defs><clipPath id="hp-c"><circle cx="80" cy="50" r="37"/></clipPath></defs>' +
     '<circle class="spin" cx="80" cy="50" r="46" fill="none" stroke="#E6C98A" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="2 5.2" stroke-linecap="round"/>' +
@@ -748,6 +775,7 @@ const GAMES = [
   { k: 'akari', href: 'akari/', c1: '#9C5F08', c2: '#DDA02E', n: ['Akari', '\u0622\u06A9\u0627\u0631\u06CC'], t: ['Light every space. Five levels', '\u0647\u0645\u0647\u0654 \u062E\u0627\u0646\u0647\u200C\u0647\u0627 \u0631\u0627 \u0631\u0648\u0634\u0646 \u06A9\u0646'], art: artAkari },
   { k: 'words', href: 'words/', cls: 'w2', c1: '#4D5A22', c2: '#8D9B4C', n: ['Word Search', 'واژه‌یاب'], t: ['Hidden words in 179 themes', 'واژه‌های پنهان در ۱۷۹ موضوع'], art: artWords },
   { k: 'grid', href: 'grid/', cls: 'w2 t-grid', c1: '#4A1C28', c2: '#8A3A4E', n: ['Memory Grid', 'شبکهٔ حافظه'], t: ['Watch, remember, tap it back', 'نگاه کن، یادت بمونه، بزن'], art: artGrid },
+  { k: 'ladder', href: 'ladder/', cls: 'w2 t-ladder', c1: '#F0BE5E', c2: '#FFF2D6', n: ['Word Ladder', 'نردبان واژه'], t: ['Change one letter at a time', 'هر بار فقط یک حرف'], art: artLadder },
   { k: 'persia', href: 'persia/', cls: 'w2', c1: '#2F3B72', c2: '#5E72B8', b: ['History', '\u062A\u0627\u0631\u06CC\u062E'], n: ['Persia Rewind', '\u062C\u0647\u0627\u0646 \u067E\u0627\u0631\u0633\u06CC'], t: ['Quiz your way through Persian history', '\u062A\u0627\u0631\u06CC\u062E \u0627\u06CC\u0631\u0627\u0646 \u0631\u0627 \u0628\u0627 \u067E\u0631\u0633\u0634 \u0645\u0631\u0648\u0631 \u06A9\u0646'], art: artPersia }
 ];
 const GO = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';

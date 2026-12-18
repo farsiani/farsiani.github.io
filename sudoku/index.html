@@ -607,7 +607,16 @@ html[data-sky=theme] .sky .orb{opacity:1;top:120px;background:radial-gradient(cl
 :root[lang=fa],[lang=fa] body{--serif:'Vazirmatn',system-ui,sans-serif}
 [lang=fa] h1,[lang=fa] h2,[lang=fa] h3{font-weight:600}
 [lang=fa] em{font-style:normal}
-.apptabs{grid-template-columns:repeat(9,minmax(0,1fr))}.apptabs a:nth-child(8){--tab:#5C6A2C}.apptabs a:nth-child(9){--tab:#3F4F86}html[data-sky=night] .apptabs a:nth-child(8){--tab:#B7C77A}html[data-sky=night] .apptabs a:nth-child(9){--tab:#8E9FE0}@media (max-width:430px){.apptabs a{font-size:10px;letter-spacing:-.02em}[lang=fa] .apptabs a{font-size:10.5px}.apptabs .at-ic svg{width:19px;height:19px}.apptabs .at-med{width:21px;height:21px}}@media (max-width:350px){.apptabs a{font-size:8.6px}[lang=fa] .apptabs a{font-size:9px}}
+.apptabs{display:flex;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+.apptabs::-webkit-scrollbar{display:none}
+.apptabs a{flex:1 0 auto;min-width:56px;scroll-snap-align:center;padding-inline:7px}
+@media (max-width:959px){.apptabs{-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 22px),transparent)}[dir=rtl] .apptabs{-webkit-mask-image:linear-gradient(270deg,#000 0,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(270deg,#000 0,#000 calc(100% - 22px),transparent)}}
+.how{display:grid;gap:16px;margin:0;padding:0}
+.how li{list-style:none;display:flex;align-items:center;gap:14px}
+.how .hv{flex:none;width:112px;display:flex;justify-content:center;gap:4px;direction:ltr}
+.how p{font-size:15px;font-weight:600;line-height:1.35;color:var(--ink)}
+.gmini{grid-template-columns:repeat(3,15px)}.gmini i{width:15px;height:15px}
+.apptabs a:nth-child(9){--tab:#6D4A41}.apptabs a:nth-child(10){--tab:#3F4F86}html[data-sky=night] .apptabs a:nth-child(9){--tab:#D9A99B}html[data-sky=night] .apptabs a:nth-child(10){--tab:#8E9FE0}.apptabs a:nth-child(8){--tab:#5C6A2C}html[data-sky=night] .apptabs a:nth-child(8){--tab:#B7C77A}@media (max-width:430px){.apptabs a{font-size:10px;letter-spacing:-.02em}[lang=fa] .apptabs a{font-size:10.5px}.apptabs .at-ic svg{width:19px;height:19px}.apptabs .at-med{width:21px;height:21px}}@media (max-width:350px){.apptabs a{font-size:8.6px}[lang=fa] .apptabs a{font-size:9px}}
 .apptabs a:nth-child(7){--tab:#C8841B}html[data-sky=night] .apptabs a:nth-child(7){--tab:#EBB35C}
 html[data-theme=words][data-sky=theme]{--sky1:#E2E5CC;--sky2:#EDEFDF;--sky3:#F8F8F0;--halo1:#EEF0DC;--halo2:#D9DEB8;--orb:120,140,60}
 </style>
@@ -1906,6 +1915,7 @@ function navTabs() {
   const pasI = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="10.6" height="15" rx="2.2" transform="rotate(-13 8.3 12.5)" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="9.6" y="3.4" width="11.2" height="16.2" rx="2.3" fill="var(--surface,#fff)" stroke="currentColor" stroke-width="2"/><g transform="translate(10.7 7.1) scale(.37)" fill="currentColor"><circle cx="12" cy="7" r="4.5"/><circle cx="6.8" cy="14" r="4.5"/><circle cx="17.2" cy="14" r="4.5"/><circle cx="12" cy="12.4" r="2.6"/><path d="M11 12.6h2c0 4 .8 7 2.8 9.8H8.2c2-2.8 2.8-5.8 2.8-9.8Z"/></g></svg>';
   const akI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.3v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M7.7 5.3h8.6l3 3.9v5.5l-3 3.7H7.7l-3-3.7V9.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4.9 9.2h14.2M8.2 18.4v2.3h7.6v-2.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12.3" r="2.5" fill="currentColor"/></svg>';
   const wsI = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.2" cy="10.2" r="6.9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.3 15.3l5.1 5.1" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><text x="10.2" y="13.3" text-anchor="middle" font-family="Manrope, system-ui, sans-serif" font-weight="800" font-size="8.4" fill="currentColor">A</text></svg>';
+  const gridI = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><rect x="6.2" y="6.2" width="5" height="5" rx="1" fill="currentColor"/><rect x="12.8" y="12.8" width="5" height="5" rx="1" fill="currentColor"/><rect x="12.8" y="6.2" width="5" height="5" rx="1" fill="currentColor" opacity=".32"/><rect x="6.2" y="12.8" width="5" height="5" rx="1" fill="currentColor" opacity=".32"/></svg>';
   return '<nav class="apptabs" aria-label="' + tr('Games', 'بازی‌ها') + '">' +
     tab('sudoku', BASE + 'sudoku/' + (ACTIVE_TAB === 'sudoku' ? '#home' : ''), '<span class="at-ic">' + grid + '</span>', 'Sudoku', 'سودوکو') +
     tab('letters', BASE + 'letters/' + (ACTIVE_TAB === 'letters' ? '#home' : ''), '<span class="at-ic">' + abc + '</span>', 'Letters', 'حروف') +
@@ -1915,6 +1925,7 @@ function navTabs() {
     tab('pasur', BASE + 'pasur/' + (ACTIVE_TAB === 'pasur' ? '#home' : ''), '<span class="at-ic">' + pasI + '</span>', 'Pasur', 'پاسور') +
     tab('akari', BASE + 'akari/' + (ACTIVE_TAB === 'akari' ? '#home' : ''), '<span class="at-ic">' + akI + '</span>', 'Akari', 'آکاری') +
     tab('words', BASE + 'words/' + (ACTIVE_TAB === 'words' ? '#home' : ''), '<span class="at-ic">' + wsI + '</span>', 'Words', 'واژه') +
+    tab('grid', BASE + 'grid/' + (ACTIVE_TAB === 'grid' ? '#home' : ''), '<span class="at-ic">' + gridI + '</span>', 'Grid', 'حافظه') +
     tab('persia', BASE + 'persia/?lang=' + lang, '<img class="at-med" src="' + BASE + 'persia/art/med_A.webp" alt="" width="24" height="24">', 'Persia', 'پارسی') +
   '</nav>';
 }
@@ -2409,6 +2420,10 @@ digitObserver.observe(root, { childList: true, subtree: true, characterData: tru
 if (/[?&]qa=1/.test(location.search)) window.QA = { sky: function (k) { forcedSky = k; applySky(); route(); } };
 route();
 })();
+</script>
+<script>
+(function(){var v=document.getElementById('view');if(!v)return;var t;function fit(){var a=document.querySelector('.apptabs a.on');if(a&&a.scrollIntoView)try{a.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}}
+new MutationObserver(function(){clearTimeout(t);t=setTimeout(fit)}).observe(v,{childList:true});setTimeout(fit);})();
 </script>
 </body>
 </html>

@@ -812,6 +812,10 @@ html[data-sky=night] .apptabs a:nth-child(9){--tab:#E0A3B0}html[data-sky=night] 
 /* tab colours, 13 tabs: Dum & Tak is 12, Persia 13 */
 .apptabs a:nth-child(12){--tab:#6B3F24}.apptabs a:nth-child(13){--tab:#3F4F86}
 html[data-sky=night] .apptabs a:nth-child(12){--tab:#D9A97E}html[data-sky=night] .apptabs a:nth-child(13){--tab:#8E9FE0}
+
+/* tab colours, 14 tabs (Mahjong joins before Persia) */
+.apptabs a:nth-child(13){--tab:#C2582A}.apptabs a:nth-child(14){--tab:#3F4F86}
+html[data-sky=night] .apptabs a:nth-child(13){--tab:#F0A070}html[data-sky=night] .apptabs a:nth-child(14){--tab:#8E9FE0}
 </style>
 </head>
 <body>
@@ -977,6 +981,7 @@ function navTabs() {
   const ladI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2.8v18.4M17 2.8v18.4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><path d="M7 7.4h10M7 12h10M7 16.6h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
   const fuseI = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5.2" width="10" height="13.6" rx="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.2 2.6h5.6M9.2 21.4h5.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M10.2 12h3.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
   const drumI = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.2" fill="currentColor" opacity=".35"/><g fill="currentColor"><circle cx="12" cy="3" r="1.4"/><circle cx="21" cy="12" r="1.4"/><circle cx="12" cy="21" r="1.4"/><circle cx="3" cy="12" r="1.4"/></g></svg>';
+  const mjI = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.6" y="6.4" width="11" height="14.2" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".55"/><rect x="4.4" y="3.4" width="11" height="14.2" rx="2.6" fill="var(--surface,#fff)" stroke="currentColor" stroke-width="2"/><circle cx="9.9" cy="10.5" r="2.6" fill="currentColor"/></svg>';
   return '<nav class="apptabs" aria-label="' + tr('Games', 'بازی‌ها') + '">' +
     tab('sudoku', BASE + 'sudoku/' + (ACTIVE_TAB === 'sudoku' ? '#home' : ''), '<span class="at-ic">' + grid + '</span>', 'Sudoku', 'سودوکو') +
     tab('letters', BASE + 'letters/' + (ACTIVE_TAB === 'letters' ? '#home' : ''), '<span class="at-ic">' + abc + '</span>', 'Letters', 'حروف') +
@@ -990,6 +995,7 @@ function navTabs() {
     tab('ladder', BASE + 'ladder/' + (ACTIVE_TAB === 'ladder' ? '#home' : ''), '<span class="at-ic">' + ladI + '</span>', 'Ladder', 'نردبان') +
     tab('fuse', BASE + 'fuse/' + (ACTIVE_TAB === 'fuse' ? '#home' : ''), '<span class="at-ic">' + fuseI + '</span>', 'Fuse', 'فیوز') +
     tab('drum', BASE + 'drum/' + (ACTIVE_TAB === 'drum' ? '#home' : ''), '<span class="at-ic">' + drumI + '</span>', 'Drum', 'دف') +
+    tab('mahjong', BASE + 'mahjong/' + (ACTIVE_TAB === 'mahjong' ? '#home' : ''), '<span class="at-ic">' + mjI + '</span>', 'Mahjong', 'ماهجونگ') +
     tab('persia', BASE + 'persia/?lang=' + lang, '<img class="at-med" src="' + BASE + 'persia/art/med_A.webp" alt="" width="24" height="24">', 'Persia', 'پارسی') +
   '</nav>';
 }

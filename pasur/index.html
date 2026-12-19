@@ -813,6 +813,13 @@ html[data-theme=words][data-sky=theme]{--sky1:#E2E5CC;--sky2:#EDEFDF;--sky3:#F8F
 /* tab colours, 12 tabs */
 .apptabs a:nth-child(9){--tab:#6E2F3F}.apptabs a:nth-child(10){--tab:#B5451B}.apptabs a:nth-child(11){--tab:#3E6B7C}.apptabs a:nth-child(12){--tab:#3F4F86}
 html[data-sky=night] .apptabs a:nth-child(9){--tab:#E0A3B0}html[data-sky=night] .apptabs a:nth-child(10){--tab:#F2A76A}html[data-sky=night] .apptabs a:nth-child(11){--tab:#8CC7D2}html[data-sky=night] .apptabs a:nth-child(12){--tab:#8E9FE0}
+
+@font-face{font-family:'FaNast';src:url(../fonts/nastaliq-600.woff2) format('woff2');font-weight:600;font-style:normal;font-display:swap}
+[lang=fa] .sig{font-family:'FaNast','Noto Nastaliq Urdu','Noto Naskh Arabic',serif;font-weight:600;font-style:normal}
+
+@font-face{font-family:'FaAmiri';src:url(../fonts/amiri-400.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'FaAmiri';src:url(../fonts/amiri-700.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap}
+[lang=fa] .foot-l{font-family:'FaAmiri','Amiri','Noto Naskh Arabic',serif;font-weight:400;font-style:normal;font-size:18px;line-height:1.8;align-items:center}
 </style>
 </head>
 <body>
@@ -986,7 +993,7 @@ function navTabs() {
     tab('pasur', BASE + 'pasur/' + (ACTIVE_TAB === 'pasur' ? '#home' : ''), '<span class="at-ic">' + pasI + '</span>', 'Pasur', 'پاسور') +
     tab('akari', BASE + 'akari/' + (ACTIVE_TAB === 'akari' ? '#home' : ''), '<span class="at-ic">' + akI + '</span>', 'Akari', 'آکاری') +
     tab('words', BASE + 'words/' + (ACTIVE_TAB === 'words' ? '#home' : ''), '<span class="at-ic">' + wsI + '</span>', 'Words', 'واژه') +
-    tab('grid', BASE + 'grid/' + (ACTIVE_TAB === 'grid' ? '#home' : ''), '<span class="at-ic">' + gridI + '</span>', 'Grid', 'حافظه') +
+    tab('grid', BASE + 'grid/' + (ACTIVE_TAB === 'grid' ? '#home' : ''), '<span class="at-ic">' + gridI + '</span>', 'Grid', 'یادت موند؟') +
     tab('ladder', BASE + 'ladder/' + (ACTIVE_TAB === 'ladder' ? '#home' : ''), '<span class="at-ic">' + ladI + '</span>', 'Ladder', 'نردبان') +
     tab('fuse', BASE + 'fuse/' + (ACTIVE_TAB === 'fuse' ? '#home' : ''), '<span class="at-ic">' + fuseI + '</span>', 'Fuse', 'فیوز') +
     tab('persia', BASE + 'persia/?lang=' + lang, '<img class="at-med" src="' + BASE + 'persia/art/med_A.webp" alt="" width="24" height="24">', 'Persia', 'پارسی') +

@@ -702,6 +702,13 @@ html[data-theme=words][data-sky=theme]{--sky1:#E2E5CC;--sky2:#EDEFDF;--sky3:#F8F
 /* tab colours, 12 tabs */
 .apptabs a:nth-child(9){--tab:#6E2F3F}.apptabs a:nth-child(10){--tab:#B5451B}.apptabs a:nth-child(11){--tab:#3E6B7C}.apptabs a:nth-child(12){--tab:#3F4F86}
 html[data-sky=night] .apptabs a:nth-child(9){--tab:#E0A3B0}html[data-sky=night] .apptabs a:nth-child(10){--tab:#F2A76A}html[data-sky=night] .apptabs a:nth-child(11){--tab:#8CC7D2}html[data-sky=night] .apptabs a:nth-child(12){--tab:#8E9FE0}
+
+@font-face{font-family:'FaNast';src:url(../fonts/nastaliq-600.woff2) format('woff2');font-weight:600;font-style:normal;font-display:swap}
+[lang=fa] .sig{font-family:'FaNast','Noto Nastaliq Urdu','Noto Naskh Arabic',serif;font-weight:600;font-style:normal}
+
+@font-face{font-family:'FaAmiri';src:url(../fonts/amiri-400.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'FaAmiri';src:url(../fonts/amiri-700.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap}
+[lang=fa] .foot-l{font-family:'FaAmiri','Amiri','Noto Naskh Arabic',serif;font-weight:400;font-style:normal;font-size:18px;line-height:1.8;align-items:center}
 </style>
 </head>
 <body>
@@ -736,7 +743,7 @@ const fmtFa = (date, opts) => {
 function applyLang() {
   document.documentElement.lang = lang;
   document.documentElement.dir = FA() ? 'rtl' : 'ltr';
-  document.title = tr('Memory Grid for Maman', 'شبکهٔ حافظه برای مامان');
+  document.title = tr('Memory Grid for Maman', 'یادت موند؟ برای مامان');
 }
 function setLang(l) { lang = l; Store.set('lang', l); applyLang(); route(); }
 const digitObserver = new MutationObserver(function (list) {
@@ -875,7 +882,7 @@ function navTabs() {
     tab('pasur', BASE + 'pasur/' + (ACTIVE_TAB === 'pasur' ? '#home' : ''), '<span class="at-ic">' + pasI + '</span>', 'Pasur', 'پاسور') +
     tab('akari', BASE + 'akari/' + (ACTIVE_TAB === 'akari' ? '#home' : ''), '<span class="at-ic">' + akI + '</span>', 'Akari', 'آکاری') +
     tab('words', BASE + 'words/' + (ACTIVE_TAB === 'words' ? '#home' : ''), '<span class="at-ic">' + wsI + '</span>', 'Words', 'واژه') +
-    tab('grid', BASE + 'grid/' + (ACTIVE_TAB === 'grid' ? '#home' : ''), '<span class="at-ic">' + gridI + '</span>', 'Grid', 'حافظه') +
+    tab('grid', BASE + 'grid/' + (ACTIVE_TAB === 'grid' ? '#home' : ''), '<span class="at-ic">' + gridI + '</span>', 'Grid', 'یادت موند؟') +
     tab('ladder', BASE + 'ladder/' + (ACTIVE_TAB === 'ladder' ? '#home' : ''), '<span class="at-ic">' + ladI + '</span>', 'Ladder', 'نردبان') +
     tab('fuse', BASE + 'fuse/' + (ACTIVE_TAB === 'fuse' ? '#home' : ''), '<span class="at-ic">' + fuseI + '</span>', 'Fuse', 'فیوز') +
     tab('persia', BASE + 'persia/?lang=' + lang, '<img class="at-med" src="' + BASE + 'persia/art/med_A.webp" alt="" width="24" height="24">', 'Persia', 'پارسی') +
@@ -1047,7 +1054,7 @@ let newArm = null;
 function playHTML() {
   return '<section class="gm">' +
     '<div class="pbar"><a class="iconbtn" href="#home" aria-label="' + tr('Back to home', 'بازگشت به خانه') + '">' + IC.back + '</a>' +
-      '<div class="pinfo"><div class="plevel">' + tr('Memory Grid', 'شبکهٔ حافظه') + '</div><div class="pmeta"><span>' + tr('Watch, remember, tap it back', 'نگاه کن، یادت بمونه، بزن') + '</span></div></div>' +
+      '<div class="pinfo"><div class="plevel">' + tr('Memory Grid', 'یادت موند؟') + '</div><div class="pmeta"><span>' + tr('Watch, remember, tap it back', 'نگاه کن، یادت بمونه، بزن') + '</span></div></div>' +
       '<span style="width:44px"></span></div>' +
     '<div class="coach" id="coach"><div class="cowl" id="cowl"></div><p class="say" id="say" aria-live="polite"></p></div>' +
     '<div class="tstats"><div class="tstat"><div class="k">' + tr('Tiles', 'خانه') + '</div><div class="v" id="hT">3</div></div>' +
@@ -1084,7 +1091,7 @@ function homeHTML() {
   const arrow = '<span class="arr">' + IC.next + '</span>';
   const lv = []; for (let k = 3; k <= 14; k++) lv.push('<i class="' + (k <= rec.hi ? 'on' : '') + '"></i>');
   const cta = '<a class="cta" href="#play"><span><span class="cta-label">' + tr('Play', 'شروع بازی') + '</span></span><span class="cta-ic">' + IC.arrow + '</span></a>';
-  return '<header class="top"><a class="wordmark" href="#home">' + tr('Memory <em>Grid</em>', 'شبکهٔ <em>حافظه</em>') + '</a>' +
+  return '<header class="top"><a class="wordmark" href="#home">' + tr('Memory <em>Grid</em>', 'یادت <em>موند؟</em>') + '</a>' +
     '<div class="tops">' + homeBtn() + '<button type="button" class="langbtn" id="langBtn" lang="' + tr('fa', 'en') + '">' + tr('<span class="fa">فارسی</span>', 'English') + '</button></div></header>' +
   navTabs() +
   '<div class="home-grid gmhome">' +

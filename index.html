@@ -448,6 +448,24 @@ html[data-sky=night] .top .wordmark em,html[data-sky=night] .hub-title em{backgr
 html[data-sky=night] .apptabs a:nth-child(9){--tab:#E0A3B0}html[data-sky=night] .apptabs a:nth-child(10){--tab:#F2A76A}html[data-sky=night] .apptabs a:nth-child(11){--tab:#8CC7D2}html[data-sky=night] .apptabs a:nth-child(12){--tab:#8E9FE0}
 .tile.w2.t-fuse .art{padding:10px 18px 10px 6px}[dir=rtl] .tile.w2.t-fuse .art{padding:10px 6px 10px 18px}
 @media (min-width:960px){.hub-grid .tile.t-fuse{grid-column:span 2}.hub-grid .tile.t-persia{grid-column:1/-1;min-height:190px}.hub-grid .tile.w2.t-persia .art,[dir=rtl] .hub-grid .tile.w2.t-persia .art{width:34%}}
+.hub-resume i{width:58px;height:42px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:3px 2px;border-radius:12px}
+.hub-resume i svg{width:100%;height:100%;transform:none!important;color:inherit;overflow:visible}
+.hub-resume i .twk,.hub-resume i .bob{animation:none}
+
+/* Farsi tile lettering: Lalezar titles, Amiri subtitles */
+@font-face{font-family:'FaLalezar';src:url(fonts/lalezar-400.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'FaAmiri';src:url(fonts/amiri-700.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap}
+[lang=fa] .tile .nm{font-family:'FaLalezar','Vazirmatn',sans-serif;font-weight:400;font-size:24px;line-height:1.45;margin:0 0 2px;letter-spacing:0}
+[lang=fa] .tile.t-sudoku .nm{font-size:32px}
+[lang=fa] .tile .tg{font-family:'FaAmiri','Amiri','Noto Naskh Arabic',serif;font-weight:700;font-size:14.5px;line-height:1.6;text-wrap:balance}
+[lang=fa] .hub-resume b{font-family:'FaLalezar','Vazirmatn',sans-serif;font-weight:400;font-size:19px;line-height:1.5}
+@media (min-width:640px){[lang=fa] .tile .nm{font-size:26px}}
+@media (min-width:960px){[lang=fa] .tile .nm{font-size:28px}[lang=fa] .tile.t-sudoku .nm{font-size:38px}[lang=fa] .tile .tg{font-size:15.5px}}
+@media (max-width:359px){[lang=fa] .tile .nm{font-size:20px}[lang=fa] .tile .tg{font-size:13.5px}}
+[lang=fa] .sig{font-family:'FaNast','Noto Nastaliq Urdu','Noto Naskh Arabic',serif;font-weight:600;font-style:normal}
+
+@font-face{font-family:'FaAmiri';src:url(fonts/amiri-400.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+[lang=fa] .foot-l{font-family:'FaAmiri','Amiri','Noto Naskh Arabic',serif;font-weight:400;font-style:normal;font-size:18px;line-height:1.8;align-items:center}
 </style>
 </head>
 <body>
@@ -620,7 +638,7 @@ function navTabs() {
     tab('pasur', BASE + 'pasur/' + (ACTIVE_TAB === 'pasur' ? '#home' : ''), '<span class="at-ic">' + pasI + '</span>', 'Pasur', 'پاسور') +
     tab('akari', BASE + 'akari/' + (ACTIVE_TAB === 'akari' ? '#home' : ''), '<span class="at-ic">' + akI + '</span>', 'Akari', 'آکاری') +
     tab('words', BASE + 'words/' + (ACTIVE_TAB === 'words' ? '#home' : ''), '<span class="at-ic">' + wsI + '</span>', 'Words', 'واژه') +
-    tab('grid', BASE + 'grid/' + (ACTIVE_TAB === 'grid' ? '#home' : ''), '<span class="at-ic">' + gridI + '</span>', 'Grid', 'حافظه') +
+    tab('grid', BASE + 'grid/' + (ACTIVE_TAB === 'grid' ? '#home' : ''), '<span class="at-ic">' + gridI + '</span>', 'Grid', 'یادت موند؟') +
     tab('ladder', BASE + 'ladder/' + (ACTIVE_TAB === 'ladder' ? '#home' : ''), '<span class="at-ic">' + ladI + '</span>', 'Ladder', 'نردبان') +
     tab('fuse', BASE + 'fuse/' + (ACTIVE_TAB === 'fuse' ? '#home' : ''), '<span class="at-ic">' + fuseI + '</span>', 'Fuse', 'فیوز') +
     tab('persia', BASE + 'persia/?lang=' + lang, '<img class="at-med" src="' + BASE + 'persia/art/med_A.webp" alt="" width="24" height="24">', 'Persia', 'پارسی') +
@@ -785,14 +803,14 @@ function artPersia() {
 
 const GAMES = [
   { k: 'sudoku', href: 'sudoku/', cls: 'w2 t-sudoku', c1: '#7A2231', c2: '#B24B5B', b: ['Daily', '\u0631\u0648\u0632\u0627\u0646\u0647'], n: ['Sudoku', '\u0633\u0648\u062F\u0648\u06A9\u0648'], t: ['Four fresh puzzles every day', '\u0647\u0631 \u0631\u0648\u0632 \u0686\u0647\u0627\u0631 \u067E\u0627\u0632\u0644 \u062A\u0627\u0632\u0647'], art: artSudoku },
-  { k: 'letters', href: 'letters/', c1: '#1E4378', c2: '#4379BE', n: ['Letters', '\u062D\u0631\u0648\u0641'], t: ['Letter sudoku and Khayyam\u2019s quatrains', '\u0633\u0648\u062F\u0648\u06A9\u0648\u06CC \u062D\u0631\u0648\u0641 \u0648 \u0631\u0628\u0627\u0639\u06CC\u0627\u062A \u062E\u06CC\u0627\u0645'], art: artLetters },
-  { k: 'colors', href: 'colors/', c1: '#774A8A', c2: '#B283C6', n: ['Colors', '\u0631\u0646\u06AF'], t: ['Sudoku in twelve watercolour hues', '\u0633\u0648\u062F\u0648\u06A9\u0648 \u0628\u0627 \u062F\u0648\u0627\u0632\u062F\u0647 \u0631\u0646\u06AF \u0622\u0628\u0631\u0646\u06AF\u06CC'], art: artColors },
-  { k: 'ten', href: 'ten/', c1: '#146868', c2: '#3DA9A2', n: ['Ten', '\u062F\u0647'], t: ['Merge numbers and climb to ten', '\u0639\u062F\u062F\u0647\u0627 \u0631\u0627 \u0628\u0633\u0627\u0632 \u0648 \u0628\u0647 \u062F\u0647 \u0628\u0631\u0633'], art: artTen },
-  { k: 'g2048', href: '2048/', c1: '#9A4528', c2: '#D6805A', n: ['2048', '2048'], t: ['Slide, merge, reach 2048', '\u0628\u0644\u063A\u0632\u0627\u0646 \u0648 \u0627\u062F\u063A\u0627\u0645 \u06A9\u0646 \u062A\u0627 2048'], art: art2048 },
-  { k: 'pasur', href: 'pasur/', c1: '#235C3A', c2: '#4F9A6B', n: ['Pasur', '\u067E\u0627\u0633\u0648\u0631'], t: ['Persian cards against the fox', '\u067E\u0627\u0633\u0648\u0631 \u0627\u06CC\u0631\u0627\u0646\u06CC\u060C \u062F\u0631 \u0628\u0631\u0627\u0628\u0631 \u0631\u0648\u0628\u0627\u0647'], art: artPasur },
-  { k: 'akari', href: 'akari/', c1: '#9C5F08', c2: '#DDA02E', n: ['Akari', '\u0622\u06A9\u0627\u0631\u06CC'], t: ['Light every space. Five levels', '\u0647\u0645\u0647\u0654 \u062E\u0627\u0646\u0647\u200C\u0647\u0627 \u0631\u0627 \u0631\u0648\u0634\u0646 \u06A9\u0646'], art: artAkari },
-  { k: 'words', href: 'words/', cls: 'w2', c1: '#4D5A22', c2: '#8D9B4C', n: ['Word Search', 'واژه‌یاب'], t: ['Hidden words in 179 themes', 'واژه‌های پنهان در ۱۷۹ موضوع'], art: artWords },
-  { k: 'grid', href: 'grid/', cls: 'w2 t-grid', c1: '#4A1C28', c2: '#8A3A4E', n: ['Memory Grid', 'شبکهٔ حافظه'], t: ['Watch, remember, tap it back', 'نگاه کن، یادت بمونه، بزن'], art: artGrid },
+  { k: 'letters', href: 'letters/', c1: '#1E4378', c2: '#4379BE', n: ['Letters', 'سودوکوی حروف'], t: ['Letter sudoku and Khayyam\u2019s quatrains', '\u0633\u0648\u062F\u0648\u06A9\u0648\u06CC \u062D\u0631\u0648\u0641 \u0648 \u0631\u0628\u0627\u0639\u06CC\u0627\u062A \u062E\u06CC\u0627\u0645'], art: artLetters },
+  { k: 'colors', href: 'colors/', c1: '#774A8A', c2: '#B283C6', n: ['Colors', 'سودوکوی رنگی'], t: ['Sudoku in twelve watercolour hues', '\u0633\u0648\u062F\u0648\u06A9\u0648 \u0628\u0627 \u062F\u0648\u0627\u0632\u062F\u0647 \u0631\u0646\u06AF \u0622\u0628\u0631\u0646\u06AF\u06CC'], art: artColors },
+  { k: 'ten', href: 'ten/', c1: '#146868', c2: '#3DA9A2', n: ['Ten', 'بازی ده'], t: ['Merge numbers and climb to ten', '\u0639\u062F\u062F\u0647\u0627 \u0631\u0627 \u0628\u0633\u0627\u0632 \u0648 \u0628\u0647 \u062F\u0647 \u0628\u0631\u0633'], art: artTen },
+  { k: 'g2048', href: '2048/', c1: '#9A4528', c2: '#D6805A', n: ['2048', 'بازی ۲۰۴۸'], t: ['Slide, merge, reach 2048', '\u0628\u0644\u063A\u0632\u0627\u0646 \u0648 \u0627\u062F\u063A\u0627\u0645 \u06A9\u0646 \u062A\u0627 2048'], art: art2048 },
+  { k: 'pasur', href: 'pasur/', c1: '#235C3A', c2: '#4F9A6B', n: ['Pasur', 'بازی پاسور'], t: ['Persian cards against the fox', '\u067E\u0627\u0633\u0648\u0631 \u0627\u06CC\u0631\u0627\u0646\u06CC\u060C \u062F\u0631 \u0628\u0631\u0627\u0628\u0631 \u0631\u0648\u0628\u0627\u0647'], art: artPasur },
+  { k: 'akari', href: 'akari/', c1: '#9C5F08', c2: '#DDA02E', n: ['Akari', 'بازی آکاری'], t: ['Light every space. Five levels', '\u0647\u0645\u0647\u0654 \u062E\u0627\u0646\u0647\u200C\u0647\u0627 \u0631\u0627 \u0631\u0648\u0634\u0646 \u06A9\u0646'], art: artAkari },
+  { k: 'words', href: 'words/', cls: 'w2', c1: '#4D5A22', c2: '#8D9B4C', n: ['Word Search', 'جدول واژه‌یاب'], t: ['Hidden words in 179 themes', 'واژه‌های پنهان در ۱۷۹ موضوع'], art: artWords },
+  { k: 'grid', href: 'grid/', cls: 'w2 t-grid', c1: '#4A1C28', c2: '#8A3A4E', n: ['Memory Grid', 'یادت موند؟'], t: ['Watch, remember, tap it back', 'نگاه کن، یادت بمونه، بزن'], art: artGrid },
   { k: 'ladder', href: 'ladder/', cls: 'w2 t-ladder', c1: '#F0BE5E', c2: '#FFF2D6', n: ['Word Ladder', 'نردبان واژه'], t: ['Change one letter at a time', 'هر بار فقط یک حرف'], art: artLadder },
   { k: 'fuse', href: 'fuse/', cls: 'w2 t-fuse', c1: '#3A6676', c2: '#6E9DA8', n: ['Fuse Boxed', 'جعبهٔ فیوز'], t: ['Find the rule, light the lamp', 'قانون رو پیدا کن، چراغ رو روشن کن'], art: artFuse },
   { k: 'persia', href: 'persia/', cls: 'w2', c1: '#2F3B72', c2: '#5E72B8', b: ['History', '\u062A\u0627\u0631\u06CC\u062E'], n: ['Persia Rewind', '\u062C\u0647\u0627\u0646 \u067E\u0627\u0631\u0633\u06CC'], t: ['Quiz your way through Persian history', '\u062A\u0627\u0631\u06CC\u062E \u0627\u06CC\u0631\u0627\u0646 \u0631\u0627 \u0628\u0627 \u067E\u0631\u0633\u0634 \u0645\u0631\u0648\u0631 \u06A9\u0646'], art: artPersia }
@@ -814,7 +832,7 @@ function hubHTML() {
     '<section class="hub-hero"><button type="button" class="hub-fox" id="fox" aria-label="' + tr('Say hello to the fox', '\u0633\u0644\u0627\u0645 \u0628\u0647 \u0631\u0648\u0628\u0627\u0647') + '"><img src="img/owl-wave.webp" alt="" width="640" height="640" draggable="false"></button>' +
       '<div><p class="hub-hi">' + greeting() + tr(', Maman', '\u060C \u0645\u0627\u0645\u0627\u0646 \u062C\u0627\u0646') + '</p>' +
       '<h1 class="hub-title">' + tr('Which game <em>today?</em>', '\u0627\u0645\u0631\u0648\u0632 \u06A9\u062F\u0627\u0645 \u0628\u0627\u0632\u06CC\u061F') + '</h1></div></section>' +
-    (lg ? '<a class="hub-resume" href="' + lg.href + (lg.k === 'persia' ? '?lang=' + lang : '') + '" style="--c1:' + lg.c1 + ';--c2:' + lg.c2 + '"><i></i><span>' + tr('Pick up where you left off', '\u0627\u062F\u0627\u0645\u0647\u0654 \u0622\u062E\u0631\u06CC\u0646 \u0628\u0627\u0632\u06CC') + '<b>' + tr(lg.n[0], lg.n[1]) + '</b></span>' + chev + '</a>' : '') +
+    (lg ? '<a class="hub-resume" href="' + lg.href + (lg.k === 'persia' ? '?lang=' + lang : '') + '" style="--c1:' + lg.c1 + ';--c2:' + lg.c2 + '"><i aria-hidden="true">' + lg.art() + '</i><span>' + tr('Pick up where you left off', '\u0627\u062F\u0627\u0645\u0647\u0654 \u0622\u062E\u0631\u06CC\u0646 \u0628\u0627\u0632\u06CC') + '<b>' + tr(lg.n[0], lg.n[1]) + '</b></span>' + chev + '</a>' : '') +
     '<nav class="hub-grid" aria-label="' + tr('Games', '\u0628\u0627\u0632\u06CC\u200C\u0647\u0627') + '">' + tiles + '</nav>' +
     '<footer class="foot"><div class="foot-l">' + IC.heart + tr('Made for Maman, with love', '\u0633\u0627\u062E\u062A\u0647\u200C\u0634\u062F\u0647 \u0628\u0627 \u0639\u0634\u0642\u060C \u0628\u0631\u0627\u06CC \u0645\u0627\u0645\u0627\u0646') + '</div><img class="ymark" src="img/ysatis-mark.png" alt="" width="54" height="45"><div class="sig">' + tr('Farshad', '\u0641\u0631\u0634\u0627\u062F') + '</div></footer>' +
   '</div>';

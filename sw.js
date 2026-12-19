@@ -1,9 +1,9 @@
 /* Offline support: keeps the app and its pictures on the device. */
-const CACHE = 'sudoku-maman-v33';
+const CACHE = 'sudoku-maman-v34';
 const ASSETS = [
   "./",
   "index.html",
-  "sudoku/index.html", "fonts/nastaliq-600.woff2", "img/ysatis-mark.png",
+  "sudoku/index.html", "fonts/nastaliq-600.woff2", "fonts/lalezar-400.woff2", "fonts/amiri-700.woff2", "fonts/amiri-400.woff2", "img/ysatis-mark.png",
   "letters/index.html",
   "colors/index.html",
   "ten/index.html",

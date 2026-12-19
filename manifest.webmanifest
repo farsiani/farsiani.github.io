@@ -1,7 +1,7 @@
 {
   "name": "Games for Maman",
   "short_name": "Maman Games",
-  "description": "Sudoku, Letters, Colors, Ten, 2048, Pasur, Akari, Word Search, Memory Grid, Word Ladder, Fuse Boxed and more, made for Maman with love.",
+  "description": "Sudoku, Letters, Colors, Ten, 2048, Pasur, Akari, Word Search, Memory Grid, Word Ladder, Fuse Boxed, Dum & Tak and more, made for Maman with love.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

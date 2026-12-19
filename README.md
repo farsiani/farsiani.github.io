@@ -32,3 +32,6 @@ Made by Farshad.
 
 ## Pasur tab
 `pasur/` is Pasur (پاسور), the Persian card game, played against the fox using the Iranian rules. A number card takes table cards that add up to 11 with it. A Jack takes all number cards and Jacks. A King takes a King and a Queen takes a Queen. A Sur scores 5; it doesn't count with a Jack, in the last deal, or at 50+ points, and a Sur cancels the opponent's Sur. Haft Khaj (7+ clubs) scores 7, 10♦ 3, 2♣ 2, and each Ace and Jack 1. First to 62 wins. There are two levels, Gentle fox and Clever fox. Built by `build_pasur.py`.
+
+## Dum & Tak tab
+`/drum/` is Dum & Tak (تُم و تَک), a call-and-response rhythm game on a daf (the twelfth tab). The fox plays a short drum phrase; Maman plays it back, tapping the middle of the daf for Dum and the edge for Tak. Ten lessons named after Iranian cities (Shiraz to Qazvin) add Tak, quick pairs, longer and six-eight phrases, and finally play by ear. Timing is judged on the gaps between her own taps, so phone sound delay does not matter. All sounds are synthesized in the browser (no audio files). Progress is stored on the device (`drum.v1.*`). Cocoa and brass theme.

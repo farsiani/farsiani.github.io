@@ -488,6 +488,16 @@ html[data-sky=night] .apptabs a:nth-child(14){--tab:#E8A36E}html[data-sky=night]
 .tile.t-marble .art svg{max-width:150px}
 @media (max-width:600px){.tile.w2.t-marble .art{padding:52px 18px 12px 8px}[dir=rtl] .tile.w2.t-marble .art{padding:52px 8px 12px 18px}.tile.t-marble .art svg{max-width:98px}}
 @media (min-width:960px){.hub-grid .tile.t-marble{grid-column:span 2}.hub-grid .tile.w2.t-marble .meta{max-width:56%}.hub-grid .tile.t-persia{grid-column:span 2}.hub-grid .tile.w2.t-persia .art,[dir=rtl] .hub-grid .tile.w2.t-persia .art{width:42%}.hub-grid .tile.w2.t-persia .meta{max-width:56%}}
+
+/* Notera tile: an ebony tile beside Marble Way; Persia Rewind takes the full row below */
+.tile.w2.t-notera .art{padding:10px 14px 10px 6px}[dir=rtl] .tile.w2.t-notera .art{padding:10px 6px 10px 14px}
+.tile.t-notera .art svg{max-width:200px}
+@media (max-width:600px){.tile.w2.t-notera .art{padding:50px 14px 10px 8px}[dir=rtl] .tile.w2.t-notera .art{padding:50px 8px 10px 14px}.tile.t-notera .art svg{max-width:118px}}
+@media (min-width:960px){.hub-grid .tile.t-notera{grid-column:span 2}.hub-grid .tile.w2.t-notera .meta{max-width:56%}.hub-grid .tile.t-notera .art svg{max-width:220px}.hub-grid .tile.w2.t-notera .art{padding-top:30px}[dir=rtl] .hub-grid .tile.w2.t-notera .art{padding-top:30px}.hub-grid .tile.t-persia{grid-column:1/-1;min-height:190px}.hub-grid .tile.w2.t-persia .art,[dir=rtl] .hub-grid .tile.w2.t-persia .art{width:34%}.hub-grid .tile.w2.t-persia .meta{max-width:58%}}
+
+/* tab colours, 16 tabs (Notera joins before Persia) */
+.apptabs a:nth-child(14){--tab:#B4622E}.apptabs a:nth-child(15){--tab:#353B48}.apptabs a:nth-child(16){--tab:#3F4F86}
+html[data-sky=night] .apptabs a:nth-child(14){--tab:#E8A36E}html[data-sky=night] .apptabs a:nth-child(15){--tab:#D4A24C}html[data-sky=night] .apptabs a:nth-child(16){--tab:#8E9FE0}
 </style>
 </head>
 <body>
@@ -654,6 +664,7 @@ function navTabs() {
   const drumI = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.2" fill="currentColor" opacity=".35"/><g fill="currentColor"><circle cx="12" cy="3" r="1.4"/><circle cx="21" cy="12" r="1.4"/><circle cx="12" cy="21" r="1.4"/><circle cx="3" cy="12" r="1.4"/></g></svg>';
   const mjI = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.6" y="6.4" width="11" height="14.2" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".55"/><rect x="4.4" y="3.4" width="11" height="14.2" rx="2.6" fill="var(--surface,#fff)" stroke="currentColor" stroke-width="2"/><circle cx="9.9" cy="10.5" r="2.6" fill="currentColor"/></svg>';
   const mwI = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12a9 9 0 0 1 9 9" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="8.4" cy="14.6" r="2.7" fill="currentColor"/><circle cx="14.2" cy="8.2" r="1.55" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17.6" cy="8.2" r="1.55" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
+  const ntI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5.6l11-2v12.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 9.3l11-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="6.2" cy="18.2" rx="3.1" ry="2.5" transform="rotate(-18 6.2 18.2)" fill="currentColor"/><ellipse cx="17.2" cy="16.2" rx="3.1" ry="2.5" transform="rotate(-18 17.2 16.2)" fill="currentColor"/></svg>';
   return '<nav class="apptabs" aria-label="' + tr('Games', 'بازی‌ها') + '">' +
     tab('sudoku', BASE + (ACTIVE_TAB === 'sudoku' ? '#home' : ''), '<span class="at-ic">' + grid + '</span>', 'Sudoku', 'سودوکو') +
     tab('letters', BASE + 'letters/' + (ACTIVE_TAB === 'letters' ? '#home' : ''), '<span class="at-ic">' + abc + '</span>', 'Letters', 'حروف') +
@@ -669,6 +680,7 @@ function navTabs() {
     tab('drum', BASE + 'drum/' + (ACTIVE_TAB === 'drum' ? '#home' : ''), '<span class="at-ic">' + drumI + '</span>', 'Drum', 'دف') +
     tab('mahjong', BASE + 'mahjong/' + (ACTIVE_TAB === 'mahjong' ? '#home' : ''), '<span class="at-ic">' + mjI + '</span>', 'Mahjong', 'ماهجونگ') +
     tab('marble', BASE + 'marble/' + (ACTIVE_TAB === 'marble' ? '#home' : ''), '<span class="at-ic">' + mwI + '</span>', 'Marble', 'تیله') +
+    tab('notera', BASE + 'notera/' + (ACTIVE_TAB === 'notera' ? '#home' : ''), '<span class="at-ic">' + ntI + '</span>', 'Notera', 'نُترا') +
     tab('persia', BASE + 'persia/?lang=' + lang, '<img class="at-med" src="' + BASE + 'persia/art/med_A.webp" alt="" width="24" height="24">', 'Persia', 'پارسی') +
   '</nav>';
 }
@@ -841,6 +853,15 @@ function artDrum() {
     '<circle cx="15" cy="50" r="5.4" fill="#F4E2BC"/><circle cx="27" cy="50" r="1.6" fill="rgba(244,226,188,.5)"/><circle cx="36.5" cy="50" r="3.6" fill="#E2A945"/><circle cx="46" cy="50" r="3.6" fill="#E2A945"/>' +
     '<circle class="twk" cx="40" cy="16" r="1.8" fill="#FFE3A0"/><circle class="twk t2" cx="58" cy="86" r="1.5" fill="#FFE3A0"/><circle class="twk" cx="150" cy="92" r="1.4" fill="#FFE3A0"/></svg>';
 }
+function artNotera() {
+  /* an octave of keys with G lit in brass, under a staff where two beamed notes sing */
+  return '<svg viewBox="12 -4 140 104" aria-hidden="true"><defs><linearGradient id="nt-f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E3B25C"/><stop offset="1" stop-color="#9C6E24"/></linearGradient></defs>' +
+    '<path d="M30 10.0H134" stroke="#D4A24C" stroke-opacity=".42" stroke-width=".9"/><path d="M30 15.2H134" stroke="#D4A24C" stroke-opacity=".42" stroke-width=".9"/><path d="M30 20.4H134" stroke="#D4A24C" stroke-opacity=".42" stroke-width=".9"/><path d="M30 25.6H134" stroke="#D4A24C" stroke-opacity=".42" stroke-width=".9"/><path d="M30 30.8H134" stroke="#D4A24C" stroke-opacity=".42" stroke-width=".9"/>' +
+    '<g fill="#F1C774"><ellipse cx="84" cy="25.6" rx="4.6" ry="3.4" transform="rotate(-20 84 25.6)"/><ellipse cx="104" cy="20.4" rx="4.6" ry="3.4" transform="rotate(-20 104 20.4)"/></g><path d="M88.2 24.4V6.2M108.2 19.2V1" stroke="#F1C774" stroke-width="1.6"/><path d="M87.4 5.6L109 .4V5L87.4 10.2Z" fill="#F1C774"/>' +
+    '<rect x="23" y="40" width="118.0" height="57" rx="7" fill="#14171D" stroke="url(#nt-f)" stroke-width="1.6"/><rect x="27" y="42.8" width="110.0" height="1.6" rx=".8" fill="#C9953B" opacity=".8"/>' +
+    '<rect x="28.6" y="46" width="12.3" height="46" rx="2.2" fill="#FBF5EA"/><rect x="42.1" y="46" width="12.3" height="46" rx="2.2" fill="#FBF5EA"/><rect x="55.6" y="46" width="12.3" height="46" rx="2.2" fill="#FBF5EA"/><rect x="69.1" y="46" width="12.3" height="46" rx="2.2" fill="#FBF5EA"/><rect x="82.6" y="46" width="12.3" height="46" rx="2.2" fill="#E9B85A"/><rect x="96.1" y="46" width="12.3" height="46" rx="2.2" fill="#FBF5EA"/><rect x="109.6" y="46" width="12.3" height="46" rx="2.2" fill="#FBF5EA"/><rect x="123.1" y="46" width="12.3" height="46" rx="2.2" fill="#FBF5EA"/><rect x="28.6" y="87" width="12.3" height="5" rx="2" fill="#D9CBB3"/><rect x="42.1" y="87" width="12.3" height="5" rx="2" fill="#D9CBB3"/><rect x="55.6" y="87" width="12.3" height="5" rx="2" fill="#D9CBB3"/><rect x="69.1" y="87" width="12.3" height="5" rx="2" fill="#D9CBB3"/><rect x="82.6" y="87" width="12.3" height="5" rx="2" fill="#B98A35"/><rect x="96.1" y="87" width="12.3" height="5" rx="2" fill="#D9CBB3"/><rect x="109.6" y="87" width="12.3" height="5" rx="2" fill="#D9CBB3"/><rect x="123.1" y="87" width="12.3" height="5" rx="2" fill="#D9CBB3"/><rect x="37.2" y="46" width="8.6" height="27" rx="1.8" fill="#1B1F27"/><rect x="38.6" y="47.5" width="2.2" height="22" rx="1" fill="#4A5160"/><rect x="50.7" y="46" width="8.6" height="27" rx="1.8" fill="#1B1F27"/><rect x="52.1" y="47.5" width="2.2" height="22" rx="1" fill="#4A5160"/><rect x="77.7" y="46" width="8.6" height="27" rx="1.8" fill="#1B1F27"/><rect x="79.1" y="47.5" width="2.2" height="22" rx="1" fill="#4A5160"/><rect x="91.2" y="46" width="8.6" height="27" rx="1.8" fill="#1B1F27"/><rect x="92.6" y="47.5" width="2.2" height="22" rx="1" fill="#4A5160"/><rect x="104.7" y="46" width="8.6" height="27" rx="1.8" fill="#1B1F27"/><rect x="106.1" y="47.5" width="2.2" height="22" rx="1" fill="#4A5160"/>' +
+    '<path class="twk" d="M146 14l1.4 3.3 3.3 1.4-3.3 1.4-1.4 3.3-1.4-3.3-3.3-1.4 3.3-1.4z" fill="#F1C774"/><circle class="twk t2" cx="16" cy="30" r="1.5" fill="#F1C774"/></svg>';
+}
 function artPersia() {
   return '<svg viewBox="0 0 160 100" aria-hidden="true"><defs><clipPath id="hp-c"><circle cx="80" cy="50" r="37"/></clipPath></defs>' +
     '<circle class="spin" cx="80" cy="50" r="46" fill="none" stroke="#E6C98A" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="2 5.2" stroke-linecap="round"/>' +
@@ -865,6 +886,7 @@ const GAMES = [
   { k: 'drum', href: 'drum/', cls: 'w2 t-drum', c1: '#1A100A', c2: '#4A2F1E', n: ['Dum & Tak', 'تُم و تَک'], t: ['Listen, then drum it back', 'گوش کن، بعد روی دف بزن'], art: artDrum },
   { k: 'mahjong', href: 'mahjong/', cls: 'w2 t-mahjong', c1: '#3A0D0C', c2: '#8E2A1C', n: ['Mahjong', 'ماهجونگ'], t: ['Match\u00a0the\u00a0tiles, clear\u00a0the\u00a0table', 'کاشی‌ها را جفت\u00a0کن، میز را خالی\u00a0کن'], art: artMahjong },
   { k: 'marble', href: 'marble/', cls: 'w2 t-marble', c1: '#6E4526', c2: '#C29561', n: ['Marble Way', 'راه تیله'], t: ['Build a path, roll the marble', 'راه بساز، تیله رو غلت بده'], art: artMarble },
+  { k: 'notera', href: 'notera/', cls: 'w2 t-notera', c1: '#232730', c2: '#4A5262', n: ['Notera', 'نُترا'], t: ['Learn notes, scales\u00a0and\u00a0dastgahs', 'نت، گام و\u00a0دستگاه‌ها را یاد\u00a0بگیر'], art: artNotera },
   { k: 'persia', href: 'persia/', cls: 'w2', c1: '#2F3B72', c2: '#5E72B8', b: ['History', '\u062A\u0627\u0631\u06CC\u062E'], n: ['Persia Rewind', '\u062C\u0647\u0627\u0646 \u067E\u0627\u0631\u0633\u06CC'], t: ['Quiz your way through Persian\u00a0history', '\u062A\u0627\u0631\u06CC\u062E \u0627\u06CC\u0631\u0627\u0646 \u0631\u0627 \u0628\u0627 \u067E\u0631\u0633\u0634 \u0645\u0631\u0648\u0631 \u06A9\u0646'], art: artPersia }
 ];
 const GO = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';

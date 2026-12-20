@@ -783,11 +783,12 @@ html[data-theme=bricks][data-sky=theme]{--sky1:#E4ECC6;--sky2:#EFF2DC;--sky3:#F8
 .bf-btn.go{flex:1.15;background:var(--claret);color:#FBFDF2;font-weight:800;font-size:16.5px;box-shadow:0 8px 16px -8px rgba(98,128,42,.85)}
 .bf-btn.alt{color:var(--claretD);box-shadow:inset 0 0 0 2px var(--claret)}
 .bf-btn[disabled]{opacity:.45;pointer-events:none}
-.bfdone{position:fixed;inset:0;z-index:6000;display:grid;place-items:center;padding:20px;background:rgba(40,50,10,.28);overflow:auto}
+.bfdone{position:fixed;inset:0;z-index:6000;display:flex;padding:20px;background:rgba(40,50,10,.28);overflow:auto;-webkit-overflow-scrolling:touch}
 .bfdone .finish{position:relative;z-index:1;width:min(100%,430px);margin:86px auto 0;animation:up .6s var(--ease) both;background:var(--surface);border-radius:var(--r-l);box-shadow:var(--sh2);padding-top:0}
 .bfdone .confetti{position:absolute;z-index:0}
-.bfdone .confetti i{top:3%}
-.bfdone .finish{margin:0 auto;padding-top:16px;overflow:hidden}
+.bfdone .confetti i{top:-16px;opacity:0;animation:bffall var(--t) cubic-bezier(.25,.6,.4,1) var(--d) both}
+@keyframes bffall{0%{transform:translate3d(0,0,0) rotate(0);opacity:0}6%{opacity:1}85%{opacity:1}100%{transform:translate3d(var(--dx),108vh,0) rotate(var(--rot));opacity:0}}
+.bfdone .finish{margin:auto;padding-top:16px;overflow:hidden;flex:0 1 auto}
 .bfdone .d-owl{width:150px;margin:0 auto -2px}
 .bf-stars{display:flex;justify-content:center;gap:10px;margin:14px 0 4px}
 .bf-stars svg{width:40px;height:40px}
@@ -1726,7 +1727,7 @@ function confetti(host) {
   const layer = document.createElement('div'); layer.className = 'confetti'; let h = '';
   for (let k = 0; k < 40; k++) {
     const w = 7 + Math.random() * 6, round = Math.random() < .5;
-    h += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;width:' + w.toFixed(0) + 'px;height:' + (round ? w : w * 1.6).toFixed(0) + 'px;border-radius:' + (round ? '50%' : '3px') + ';background:' + colors[k % colors.length] + ';--dx:' + ((Math.random() - .5) * 160).toFixed(0) + 'px;--rot:' + ((Math.random() - .5) * 720).toFixed(0) + 'deg;animation-delay:' + (Math.random() * .5).toFixed(2) + 's;animation-duration:' + (2.4 + Math.random() * 1.4).toFixed(2) + 's"></i>';
+    h += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;width:' + w.toFixed(0) + 'px;height:' + (round ? w : w * 1.6).toFixed(0) + 'px;border-radius:' + (round ? '50%' : '3px') + ';background:' + colors[k % colors.length] + ';--dx:' + ((Math.random() - .5) * 160).toFixed(0) + 'px;--rot:' + ((Math.random() - .5) * 720).toFixed(0) + 'deg;--d:' + (Math.random() * .5).toFixed(2) + 's;--t:' + (2.4 + Math.random() * 1.4).toFixed(2) + 's"></i>';
   }
   layer.innerHTML = h; (host || document.body).insertBefore(layer, (host || document.body).firstChild); later(function () { layer.remove(); }, 4400);
 }

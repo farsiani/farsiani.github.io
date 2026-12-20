@@ -832,6 +832,10 @@ html[data-sky=night] .apptabs a:nth-child(16){--tab:#B5CB72}html[data-sky=night]
 /* tab colours, 18 tabs (Brick Towers joins before Persia) */
 .apptabs a:nth-child(17){--tab:#7A6250}.apptabs a:nth-child(18){--tab:#3F4F86}
 html[data-sky=night] .apptabs a:nth-child(17){--tab:#C9B6A2}html[data-sky=night] .apptabs a:nth-child(18){--tab:#8E9FE0}
+
+/* tab colours, 19 tabs (Prism Plate joins before Persia) */
+.apptabs a:nth-child(18){--tab:#BF5520}.apptabs a:nth-child(19){--tab:#3F4F86}
+html[data-sky=night] .apptabs a:nth-child(18){--tab:#F0A36E}html[data-sky=night] .apptabs a:nth-child(19){--tab:#8E9FE0}
 </style>
 </head>
 <body>
@@ -1002,6 +1006,7 @@ function navTabs() {
   const ntI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5.6l11-2v12.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 9.3l11-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="6.2" cy="18.2" rx="3.1" ry="2.5" transform="rotate(-18 6.2 18.2)" fill="currentColor"/><ellipse cx="17.2" cy="16.2" rx="3.1" ry="2.5" transform="rotate(-18 17.2 16.2)" fill="currentColor"/></svg>';
   const bfI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5h7v-6h6a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7" cy="15" r="1.9" fill="currentColor"/><circle cx="14" cy="15" r="1.9" fill="currentColor"/><circle cx="14" cy="8.4" r="1.9" fill="currentColor"/></svg>';
   const btI = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 20.5v-8h6v8M12.5 20.5v-13h7v13M3 20.5h18"/><path d="M6.2 12.5v-1.7h2.6v1.7M14.6 7.5V5.8h2.8v1.7"/></svg>';
+  const ppI = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4.5l6.5 13h-13z"/><path d="M2 12.2l5.6-.8"/><path d="M14.6 10.8l6.4-2.3M15.4 13.4l6.1.6"/></svg>';
   return '<nav class="apptabs" aria-label="' + tr('Games', 'بازی‌ها') + '">' +
     tab('sudoku', BASE + 'sudoku/' + (ACTIVE_TAB === 'sudoku' ? '#home' : ''), '<span class="at-ic">' + grid + '</span>', 'Sudoku', 'سودوکو') +
     tab('letters', BASE + 'letters/' + (ACTIVE_TAB === 'letters' ? '#home' : ''), '<span class="at-ic">' + abc + '</span>', 'Letters', 'حروف') +
@@ -1020,6 +1025,7 @@ function navTabs() {
     tab('notera', BASE + 'notera/' + (ACTIVE_TAB === 'notera' ? '#home' : ''), '<span class="at-ic">' + ntI + '</span>', 'Notera', 'نُترا') +
     tab('bricks', BASE + 'bricks/' + (ACTIVE_TAB === 'bricks' ? '#home' : ''), '<span class="at-ic">' + bfI + '</span>', 'Bricks', 'آجرک') +
     tab('towers', BASE + 'towers/' + (ACTIVE_TAB === 'towers' ? '#home' : ''), '<span class="at-ic">' + btI + '</span>', 'Towers', 'برج') +
+    tab('prism', BASE + 'prism/' + (ACTIVE_TAB === 'prism' ? '#home' : ''), '<span class="at-ic">' + ppI + '</span>', 'Prism', 'نور') +
     tab('persia', BASE + 'persia/?lang=' + lang, '<img class="at-med" src="' + BASE + 'persia/art/med_A.webp" alt="" width="24" height="24">', 'Persia', 'پارسی') +
   '</nav>';
 }

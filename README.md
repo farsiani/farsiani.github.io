@@ -47,3 +47,6 @@ Made by Farshad.
 
 ## Stamp tab
 `/stamp/` (Stampwork) is a layered-print puzzle: choose an ink, a woodblock and a quarter turn, then press, until the print matches the target. 144 prints in 12 chapters, three fresh prints a day, stars and medals. Every print is checked: it can be solved within par and never in fewer presses.
+
+## Shear tab
+`/shear/` is a fair-share puzzle: cut a glazed tile with straight lines so every piece holds the same motifs. 144 tiles in 12 chapters (one to three cuts, twelve tile shapes, medallions, nails and stones), three fresh tiles a day, stars and medals. Every tile is checked by the solver.

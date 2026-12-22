@@ -1,5 +1,5 @@
 /* Offline support: keeps the app and its pictures on the device. */
-const CACHE = 'sudoku-maman-v53';
+const CACHE = 'sudoku-maman-v54';
 const ASSETS = [
   "./",
   "index.html",
@@ -26,6 +26,7 @@ const ASSETS = [
   "slide/index.html",
   "stamp/index.html",
   "quill/index.html",
+  "shear/index.html",
   "hafez.json",
   "khayyam.json",
   "manifest.webmanifest",
@@ -149,6 +150,7 @@ const ASSETS = [
   "img/fox/traveller.webp",
   "img/fox/writer.webp",
   "img/fox/printer.webp",
+  "img/fox/judge.webp",
   "slide/art/t/orange-county-en.webp",
   "slide/art/t/orange-county-fa.webp",
   "slide/art/t/los-angeles-en.webp",
@@ -191,7 +193,7 @@ self.addEventListener('fetch', function (e) {
   if (isPage) {
     /* page: newest version when online, saved copy when offline */
     /* each page keeps its own saved copy: the Sudoku, Letters and Colors pages */
-    const key = url.pathname.indexOf('/sudoku/') !== -1 ? 'sudoku/index.html' : url.pathname.indexOf('/letters/') !== -1 ? 'letters/index.html' : url.pathname.indexOf('/colors/') !== -1 ? 'colors/index.html' : url.pathname.indexOf('/ten/') !== -1 ? 'ten/index.html' : url.pathname.indexOf('/2048/') !== -1 ? '2048/index.html' : url.pathname.indexOf('/pasur/') !== -1 ? 'pasur/index.html' : url.pathname.indexOf('/akari/') !== -1 ? 'akari/index.html' : url.pathname.indexOf('/words/') !== -1 ? 'words/index.html' : url.pathname.indexOf('/grid/') !== -1 ? 'grid/index.html' : url.pathname.indexOf('/ladder/') !== -1 ? 'ladder/index.html' : url.pathname.indexOf('/fuse/') !== -1 ? 'fuse/index.html' : url.pathname.indexOf('/drum/') !== -1 ? 'drum/index.html' : url.pathname.indexOf('/mahjong/') !== -1 ? 'mahjong/index.html' : url.pathname.indexOf('/marble/') !== -1 ? 'marble/index.html' : url.pathname.indexOf('/notera/') !== -1 ? 'notera/index.html' : url.pathname.indexOf('/bricks/') !== -1 ? 'bricks/index.html' : url.pathname.indexOf('/towers/') !== -1 ? 'towers/index.html' : url.pathname.indexOf('/prism/') !== -1 ? 'prism/index.html' : url.pathname.indexOf('/clockwork/') !== -1 ? 'clockwork/index.html' : url.pathname.indexOf('/triads/') !== -1 ? 'triads/index.html' : url.pathname.indexOf('/slide/') !== -1 ? 'slide/index.html' : url.pathname.indexOf('/quill/') !== -1 ? 'quill/index.html' : url.pathname.indexOf('/stamp/') !== -1 ? 'stamp/index.html' : 'index.html';
+    const key = url.pathname.indexOf('/sudoku/') !== -1 ? 'sudoku/index.html' : url.pathname.indexOf('/letters/') !== -1 ? 'letters/index.html' : url.pathname.indexOf('/colors/') !== -1 ? 'colors/index.html' : url.pathname.indexOf('/ten/') !== -1 ? 'ten/index.html' : url.pathname.indexOf('/2048/') !== -1 ? '2048/index.html' : url.pathname.indexOf('/pasur/') !== -1 ? 'pasur/index.html' : url.pathname.indexOf('/akari/') !== -1 ? 'akari/index.html' : url.pathname.indexOf('/words/') !== -1 ? 'words/index.html' : url.pathname.indexOf('/grid/') !== -1 ? 'grid/index.html' : url.pathname.indexOf('/ladder/') !== -1 ? 'ladder/index.html' : url.pathname.indexOf('/fuse/') !== -1 ? 'fuse/index.html' : url.pathname.indexOf('/drum/') !== -1 ? 'drum/index.html' : url.pathname.indexOf('/mahjong/') !== -1 ? 'mahjong/index.html' : url.pathname.indexOf('/marble/') !== -1 ? 'marble/index.html' : url.pathname.indexOf('/notera/') !== -1 ? 'notera/index.html' : url.pathname.indexOf('/bricks/') !== -1 ? 'bricks/index.html' : url.pathname.indexOf('/towers/') !== -1 ? 'towers/index.html' : url.pathname.indexOf('/prism/') !== -1 ? 'prism/index.html' : url.pathname.indexOf('/clockwork/') !== -1 ? 'clockwork/index.html' : url.pathname.indexOf('/triads/') !== -1 ? 'triads/index.html' : url.pathname.indexOf('/slide/') !== -1 ? 'slide/index.html' : url.pathname.indexOf('/quill/') !== -1 ? 'quill/index.html' : url.pathname.indexOf('/stamp/') !== -1 ? 'stamp/index.html' : url.pathname.indexOf('/shear/') !== -1 ? 'shear/index.html' : 'index.html';
     e.respondWith(fetch(req).then(function (res) {
       const copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(key, copy); }); return res;
     }).catch(function () { return caches.match(key); }));

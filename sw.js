@@ -1,5 +1,5 @@
 /* Offline support: keeps the app and its pictures on the device. */
-const CACHE = 'sudoku-maman-v51';
+const CACHE = 'sudoku-maman-v52';
 const ASSETS = [
   "./",
   "index.html",
@@ -195,6 +195,14 @@ self.addEventListener('fetch', function (e) {
     e.respondWith(fetch(req).then(function (res) {
       const copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(key, copy); }); return res;
     }).catch(function () { return caches.match(key); }));
+    return;
+  }
+  /* the shared fox script: newest version when online, so a new game's costume shows on the first visit */
+  if (url.origin === location.origin && url.pathname === '/fox.js') {
+    e.respondWith(fetch(req.url, { cache: 'no-cache' }).then(function (res) {
+      if (!res.ok) throw 0;
+      const copy = res.clone(); caches.open(CACHE).then(function (c) { c.put('fox.js', copy); }); return res;
+    }).catch(function () { return caches.match('fox.js'); }));
     return;
   }
   /* pictures, fonts and the rest: saved copy first */

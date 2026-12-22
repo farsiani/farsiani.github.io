@@ -1,5 +1,5 @@
 /* Offline support: keeps the app and its pictures on the device. */
-const CACHE = 'sudoku-maman-v48';
+const CACHE = 'sudoku-maman-v49';
 const ASSETS = [
   "./",
   "index.html",
@@ -173,7 +173,7 @@ const ASSETS = [
   "slide/art/t/qazvin-fa.webp"
 ];
 self.addEventListener('install', function (e) {
-  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ASSETS); }).then(function () { return self.skipWaiting(); }));
+  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ASSETS.map(function (u) { return new Request(u, { cache: 'reload' }); })); /* always fresh copies, never the browser's older ones */ }).then(function () { return self.skipWaiting(); }));
 });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (keys) {

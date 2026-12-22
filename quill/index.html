@@ -860,7 +860,7 @@ html[data-theme=quill][data-sky=theme]{--sky1:#E4EDDA;--sky2:#EFF3E6;--sky3:#F7F
 .qu .pbar .iconbtn.used{opacity:.45}
 /* the fox line keeps one height so the board does not jump */
 .qu .coach{min-height:56px}
-@media (max-height:700px){.qu .coach{min-height:46px}.qu .cowl{width:44px;height:44px}.qu .say{font-size:18px}}
+@media (max-width:899px) and (max-height:700px){.qu .coach{min-height:46px}.qu .cowl{width:44px;height:44px}.qu .say{font-size:18px}}
 /* finish card */
 .q-word{display:flex;justify-content:center;gap:6px;margin:6px 0 10px;direction:ltr}
 .q-word .q-c{--cs:46px;width:46px;height:46px}
@@ -951,6 +951,7 @@ html[data-sky=night] .apptabs a:nth-child(21){--tab:#E3A383}html[data-sky=night]
 /* tab colours, 23 tabs (Quill joins before Persia) */
 .apptabs a:nth-child(22){--tab:#3F6B45}.apptabs a:nth-child(23){--tab:#3F4F86}
 html[data-sky=night] .apptabs a:nth-child(22){--tab:#9CC490}html[data-sky=night] .apptabs a:nth-child(23){--tab:#8E9FE0}
+@media (min-width:900px) and (max-height:720px){.bf.qu .cowl{width:118px;height:auto}.qu .qside .card:first-child:not(:last-child){display:none}}
 @media (max-height:820px){.bfdone .finish .d-owl{width:92px;margin-bottom:0}.finish .q-dist{display:grid;gap:3px;margin-top:8px}.finish .q-dist .r{margin:0}.finish .q-stats{margin-top:8px}.finish .q-next{margin-top:8px}.finish .q-acts{margin-top:10px}.finish .q-word{margin:4px 0 6px}.finish h2{line-height:1.12}.finish .textlink{margin-top:10px}}
 @media (max-height:680px){.bfdone .finish .d-owl{width:74px}.finish .q-dist{display:none}}
 </style>

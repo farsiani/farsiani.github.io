@@ -41,3 +41,6 @@ Made by Farshad.
 
 ## Slide tab
 `/slide/` is the sliding-tile puzzle: 144 number levels in 12 chapters, three daily puzzles, and Travel posters, 12 original retro posters (`slide/art/<place>-en|fa.webp`, thumbnails in `slide/art/t/`) to put back together at 3x3, 4x3 or 4x4. Poster art made for the site with Gemini; lettering in Josefin Sans and Lalezar. Progress is stored on the device (`slide` keys).
+
+## Quill tab
+`/quill/` is a daily word puzzle: one hidden five-letter English word a day (word No. 1 is 22 December 2026), six tries, with the meaning in English and Farsi at the end. Past 30 days and endless practice words too. Everything is stored on the device.

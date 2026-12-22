@@ -848,6 +848,10 @@ html[data-sky=night] .apptabs a:nth-child(20){--tab:#CFA9CC}html[data-sky=night]
 /* tab colours, 22 tabs (Slide joins before Persia) */
 .apptabs a:nth-child(21){--tab:#B86B43}.apptabs a:nth-child(22){--tab:#3F4F86}
 html[data-sky=night] .apptabs a:nth-child(21){--tab:#E3A383}html[data-sky=night] .apptabs a:nth-child(22){--tab:#8E9FE0}
+
+/* tab colours, 23 tabs (Quill joins before Persia) */
+.apptabs a:nth-child(22){--tab:#3F6B45}.apptabs a:nth-child(23){--tab:#3F4F86}
+html[data-sky=night] .apptabs a:nth-child(22){--tab:#9CC490}html[data-sky=night] .apptabs a:nth-child(23){--tab:#8E9FE0}
 </style>
 <script src="../fox.js"></script>
 </head>
@@ -1023,6 +1027,7 @@ function navTabs() {
   const cwI = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M10.0,5.9L10.9,5.7L11.2,3.4L12.8,3.4L13.1,5.7L14.0,5.9L14.8,6.3L16.4,4.6L17.7,5.5L16.6,7.5L17.2,8.2L17.7,9.0L19.9,8.6L20.4,10.1L18.3,11.1L18.4,12.0L18.3,12.9L20.4,13.9L19.9,15.4L17.7,15.0L17.2,15.8L16.6,16.5L17.7,18.5L16.4,19.4L14.8,17.7L14.0,18.1L13.1,18.3L12.8,20.6L11.2,20.6L10.9,18.3L10.0,18.1L9.2,17.7L7.6,19.4L6.3,18.5L7.4,16.5L6.8,15.8L6.3,15.0L4.1,15.4L3.6,13.9L5.7,12.9L5.6,12.0L5.7,11.1L3.6,10.1L4.1,8.6L6.3,9.0L6.8,8.2L7.4,7.5L6.3,5.5L7.6,4.6L9.2,6.3Z"/><circle cx="12" cy="12" r="2.6"/></svg>';
   const trI = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.6" y="7" width="7" height="10" rx="1.5" transform="rotate(-14 6 12)"/><rect x="8.5" y="5" width="7" height="10" rx="1.5"/><rect x="14.4" y="7" width="7" height="10" rx="1.5" transform="rotate(14 18 12)"/><circle cx="12" cy="10" r="1.6" fill="currentColor" stroke="none"/></svg>';
   const slI = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="4.2" fill="none" stroke="currentColor" stroke-width="1.9"/><g fill="currentColor"><rect x="5.6" y="5.6" width="3.6" height="3.6" rx=".9"/><rect x="10.2" y="5.6" width="3.6" height="3.6" rx=".9"/><rect x="14.8" y="5.6" width="3.6" height="3.6" rx=".9"/><rect x="5.6" y="10.2" width="3.6" height="3.6" rx=".9"/><rect x="10.2" y="10.2" width="3.6" height="3.6" rx=".9"/><rect x="14.8" y="10.2" width="3.6" height="3.6" rx=".9"/><rect x="5.6" y="14.8" width="3.6" height="3.6" rx=".9"/><rect x="10.2" y="14.8" width="3.6" height="3.6" rx=".9" opacity=".55"/></g></svg>';
+  const quI = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 3.6c-6.4.6-10.6 4.6-12.4 11.2l-1.3 4.4"/><path d="M20.2 3.6c.2 5.6-3.4 9.8-9.6 11.4l-2.8.8"/><path d="M10.4 11.2l4.4-1.2M12.6 8.2l3.6-1" stroke-width="1.4"/><path d="M3 21h7" stroke-width="2"/></svg>';
   return '<nav class="apptabs" aria-label="' + tr('Games', 'بازی‌ها') + '">' +
     tab('sudoku', BASE + 'sudoku/' + (ACTIVE_TAB === 'sudoku' ? '#home' : ''), '<span class="at-ic">' + grid + '</span>', 'Sudoku', 'سودوکو') +
     tab('letters', BASE + 'letters/' + (ACTIVE_TAB === 'letters' ? '#home' : ''), '<span class="at-ic">' + abc + '</span>', 'Letters', 'حروف') +
@@ -1045,6 +1050,7 @@ function navTabs() {
     tab('clockwork', BASE + 'clockwork/' + (ACTIVE_TAB === 'clockwork' ? '#home' : ''), '<span class="at-ic">' + cwI + '</span>', 'Gears', 'چرخ‌دنده') +
     tab('triads', BASE + 'triads/' + (ACTIVE_TAB === 'triads' ? '#home' : ''), '<span class="at-ic">' + trI + '</span>', 'Triads', 'سه‌تایی') +
     tab('slide', BASE + 'slide/' + (ACTIVE_TAB === 'slide' ? '#home' : ''), '<span class="at-ic">' + slI + '</span>', 'Slide', 'کشویی') +
+    tab('quill', BASE + 'quill/' + (ACTIVE_TAB === 'quill' ? '#home' : ''), '<span class="at-ic">' + quI + '</span>', 'Quill', 'قلم') +
     tab('persia', BASE + 'persia/?lang=' + lang, '<img class="at-med" src="' + BASE + 'persia/art/med_A.webp" alt="" width="24" height="24">', 'Persia', 'پارسی') +
   '</nav>';
 }

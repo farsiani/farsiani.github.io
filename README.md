@@ -38,3 +38,6 @@ Made by Farshad.
 
 ## The fox (Fox-01)
 `fox.js` is shared by every page and picks the drawings in `img/fox/`: big faces in three kinds of neckwear that change daily (`f/<face>-n|s|b.webp`), full figures and costumes (`<name>.webp`) and looping animations (`a/<name>.webp`). The front page shows a new costume every day, with special ones for Nowruz and Christmas; each game has its own costume.
+
+## Slide tab
+`/slide/` is the sliding-tile puzzle: 144 number levels in 12 chapters, three daily puzzles, and Travel posters, 12 original retro posters (`slide/art/<place>-en|fa.webp`, thumbnails in `slide/art/t/`) to put back together at 3x3, 4x3 or 4x4. Poster art made for the site with Gemini; lettering in Josefin Sans and Lalezar. Progress is stored on the device (`slide` keys).

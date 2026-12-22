@@ -1,5 +1,5 @@
 /* Offline support: keeps the app and its pictures on the device. */
-const CACHE = 'sudoku-maman-v46';
+const CACHE = 'sudoku-maman-v47';
 const ASSETS = [
   "./",
   "index.html",
@@ -23,6 +23,7 @@ const ASSETS = [
   "prism/index.html",
   "clockwork/index.html",
   "triads/index.html",
+  "slide/index.html",
   "hafez.json",
   "khayyam.json",
   "manifest.webmanifest",
@@ -142,7 +143,32 @@ const ASSETS = [
   "img/fox/f/thrilled-s.webp",
   "img/fox/f/winking-b.webp",
   "img/fox/f/winking-n.webp",
-  "img/fox/f/winking-s.webp"
+  "img/fox/f/winking-s.webp",
+  "img/fox/traveller.webp",
+  "slide/art/t/orange-county-en.webp",
+  "slide/art/t/orange-county-fa.webp",
+  "slide/art/t/los-angeles-en.webp",
+  "slide/art/t/los-angeles-fa.webp",
+  "slide/art/t/san-francisco-en.webp",
+  "slide/art/t/san-francisco-fa.webp",
+  "slide/art/t/yosemite-en.webp",
+  "slide/art/t/yosemite-fa.webp",
+  "slide/art/t/new-york-en.webp",
+  "slide/art/t/new-york-fa.webp",
+  "slide/art/t/miami-en.webp",
+  "slide/art/t/miami-fa.webp",
+  "slide/art/t/chicago-en.webp",
+  "slide/art/t/chicago-fa.webp",
+  "slide/art/t/hawaii-en.webp",
+  "slide/art/t/hawaii-fa.webp",
+  "slide/art/t/isfahan-en.webp",
+  "slide/art/t/isfahan-fa.webp",
+  "slide/art/t/persepolis-en.webp",
+  "slide/art/t/persepolis-fa.webp",
+  "slide/art/t/ramsar-en.webp",
+  "slide/art/t/ramsar-fa.webp",
+  "slide/art/t/qazvin-en.webp",
+  "slide/art/t/qazvin-fa.webp"
 ];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ASSETS); }).then(function () { return self.skipWaiting(); }));
@@ -161,7 +187,7 @@ self.addEventListener('fetch', function (e) {
   if (isPage) {
     /* page: newest version when online, saved copy when offline */
     /* each page keeps its own saved copy: the Sudoku, Letters and Colors pages */
-    const key = url.pathname.indexOf('/sudoku/') !== -1 ? 'sudoku/index.html' : url.pathname.indexOf('/letters/') !== -1 ? 'letters/index.html' : url.pathname.indexOf('/colors/') !== -1 ? 'colors/index.html' : url.pathname.indexOf('/ten/') !== -1 ? 'ten/index.html' : url.pathname.indexOf('/2048/') !== -1 ? '2048/index.html' : url.pathname.indexOf('/pasur/') !== -1 ? 'pasur/index.html' : url.pathname.indexOf('/akari/') !== -1 ? 'akari/index.html' : url.pathname.indexOf('/words/') !== -1 ? 'words/index.html' : url.pathname.indexOf('/grid/') !== -1 ? 'grid/index.html' : url.pathname.indexOf('/ladder/') !== -1 ? 'ladder/index.html' : url.pathname.indexOf('/fuse/') !== -1 ? 'fuse/index.html' : url.pathname.indexOf('/drum/') !== -1 ? 'drum/index.html' : url.pathname.indexOf('/mahjong/') !== -1 ? 'mahjong/index.html' : url.pathname.indexOf('/marble/') !== -1 ? 'marble/index.html' : url.pathname.indexOf('/notera/') !== -1 ? 'notera/index.html' : url.pathname.indexOf('/bricks/') !== -1 ? 'bricks/index.html' : url.pathname.indexOf('/towers/') !== -1 ? 'towers/index.html' : url.pathname.indexOf('/prism/') !== -1 ? 'prism/index.html' : url.pathname.indexOf('/clockwork/') !== -1 ? 'clockwork/index.html' : url.pathname.indexOf('/triads/') !== -1 ? 'triads/index.html' : 'index.html';
+    const key = url.pathname.indexOf('/sudoku/') !== -1 ? 'sudoku/index.html' : url.pathname.indexOf('/letters/') !== -1 ? 'letters/index.html' : url.pathname.indexOf('/colors/') !== -1 ? 'colors/index.html' : url.pathname.indexOf('/ten/') !== -1 ? 'ten/index.html' : url.pathname.indexOf('/2048/') !== -1 ? '2048/index.html' : url.pathname.indexOf('/pasur/') !== -1 ? 'pasur/index.html' : url.pathname.indexOf('/akari/') !== -1 ? 'akari/index.html' : url.pathname.indexOf('/words/') !== -1 ? 'words/index.html' : url.pathname.indexOf('/grid/') !== -1 ? 'grid/index.html' : url.pathname.indexOf('/ladder/') !== -1 ? 'ladder/index.html' : url.pathname.indexOf('/fuse/') !== -1 ? 'fuse/index.html' : url.pathname.indexOf('/drum/') !== -1 ? 'drum/index.html' : url.pathname.indexOf('/mahjong/') !== -1 ? 'mahjong/index.html' : url.pathname.indexOf('/marble/') !== -1 ? 'marble/index.html' : url.pathname.indexOf('/notera/') !== -1 ? 'notera/index.html' : url.pathname.indexOf('/bricks/') !== -1 ? 'bricks/index.html' : url.pathname.indexOf('/towers/') !== -1 ? 'towers/index.html' : url.pathname.indexOf('/prism/') !== -1 ? 'prism/index.html' : url.pathname.indexOf('/clockwork/') !== -1 ? 'clockwork/index.html' : url.pathname.indexOf('/triads/') !== -1 ? 'triads/index.html' : url.pathname.indexOf('/slide/') !== -1 ? 'slide/index.html' : 'index.html';
     e.respondWith(fetch(req).then(function (res) {
       const copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(key, copy); }); return res;
     }).catch(function () { return caches.match(key); }));

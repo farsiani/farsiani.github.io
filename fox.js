@@ -27,7 +27,7 @@ window.FOX = (function () {
     sudoku: ['welcome', 1], letters: ['mad_scholar', 0], colors: ['beach', 0], ten: ['gym', 0], '2048': ['superhero', 0], pasur: ['card_shark', 0],
     akari: ['scheming_idea', 0], words: ['detective', 0], grid: ['magician', 0], ladder: ['astronaut', 0], fuse: ['no_connection', 1], drum: ['confetti', 0],
     mahjong: ['sneaking', 0], marble: ['cowboy', 0], notera: ['rock_star', 0], bricks: ['fake_king', 0], towers: ['waiter', 0], prism: ['wizard', 0],
-    clockwork: ['time_running_out', 1], triads: ['pirate', 0]
+    clockwork: ['time_running_out', 1], triads: ['pirate', 0], slide: ['traveller', 0]
   };
   const DAILY = ['chef', 'used_car_salesman', 'cowboy', 'superhero', 'pajamas', 'detective', 'pirate', 'stolen_pie', 'magician', 'astronaut', 'mad_scholar', 'rock_star',
     'cheese_nap', 'waiter', 'gym', 'card_shark', 'fake_king', 'beach', 'sneaking', 'wizard', 'cat_burglar'];

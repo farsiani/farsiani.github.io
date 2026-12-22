@@ -954,6 +954,7 @@ html[data-sky=night] .apptabs a:nth-child(22){--tab:#9CC490}html[data-sky=night]
 @media (min-width:900px) and (max-height:720px){.bf.qu .cowl{width:118px;height:auto}.qu .qside .card:first-child:not(:last-child){display:none}}
 @media (max-height:820px){.bfdone .finish .d-owl{width:92px;margin-bottom:0}.finish .q-dist{display:grid;gap:3px;margin-top:8px}.finish .q-dist .r{margin:0}.finish .q-stats{margin-top:8px}.finish .q-next{margin-top:8px}.finish .q-acts{margin-top:10px}.finish .q-word{margin:4px 0 6px}.finish h2{line-height:1.12}.finish .textlink{margin-top:10px}}
 @media (max-height:680px){.bfdone .finish .d-owl{width:74px}.finish .q-dist{display:none}}
+.sharelink{background:none;border:0;padding:8px 14px;margin:6px auto -8px!important;font-family:inherit;cursor:pointer}
 </style>
 <script src="../fox.js"></script>
 </head>
@@ -1481,18 +1482,18 @@ function finish(again) {
     let mid = '', acts = '';
     if (sp.mode === 'today') {
       mid = statsHTML() + (rec.st.won ? distHTML(G.won ? n : 0) : '') + '<div class="q-next">' + tr('Next word in', 'واژهٔ بعدی تا') + ' <b id="qnext">' + untilMidnight() + '</b></div>';
-      acts = '<button type="button" class="bf-btn go" data-act="share">' + tr('Share', 'اشتراک') + '</button><a class="bf-btn" href="#practice/new">' + tr('Practice word', 'واژهٔ تمرینی') + '</a>';
+      acts = '<a class="bf-btn go" href="#home">' + tr('Back to Quill', 'برگشت به قلم') + '</a><a class="bf-btn" href="#practice/new">' + tr('Practice word', 'واژهٔ تمرینی') + '</a>';
     } else if (sp.mode === 'practice') {
       mid = '<p class="q-sub2" style="margin-top:12px">' + tr('Practice words played: ' + rec.pn, 'واژه‌های تمرینی: ' + rec.pn) + '</p>';
       acts = '<a class="bf-btn go" href="#practice/new">' + tr('New word', 'واژهٔ تازه') + '</a><a class="bf-btn" href="#today">' + tr('Today’s word', 'واژهٔ امروز') + '</a>';
     } else {
-      acts = '<a class="bf-btn go" href="#today">' + tr('Today’s word', 'واژهٔ امروز') + '</a><button type="button" class="bf-btn" data-act="share">' + tr('Share', 'اشتراک') + '</button>';
+      acts = '<a class="bf-btn go" href="#today">' + tr('Today’s word', 'واژهٔ امروز') + '</a><a class="bf-btn" href="#home">' + tr('Back to Quill', 'برگشت به قلم') + '</a>';
     }
     box.innerHTML = '<div class="d-owl">' + owl(G.won ? 'cheer' : 'kind') + '</div><h2>' + line + '</h2>' +
       '<p class="d-sub">' + sub + '</p><p class="q-sub2">' + result + '</p>' +
       '<div class="q-word">' + word + '</div>' +
       '<div class="q-mean"><div class="en">' + G.ans[1] + '</div><div class="fa">' + G.ans[2] + '</div></div>' +
-      mid + '<div class="q-acts">' + acts + '</div><a class="textlink" href="#home">' + tr('Back to Quill', 'برگشت به قلم') + '</a>';
+      mid + '<div class="q-acts">' + acts + '</div>' + (sp.mode === 'practice' ? '<a class="textlink" href="#home">' + tr('Back to Quill', 'برگشت به قلم') + '</a>' : '<button type="button" class="textlink sharelink" data-act="share">' + tr('Share result', 'اشتراک نتیجه') + '</button>');
     const dn = $('#donew'); document.body.appendChild(dn); dn.hidden = false; document.body.classList.add('cw-won');
     dn.onclick = function (e) {
       if (e.target === dn) { dn.hidden = true; document.body.classList.remove('cw-won'); return; }

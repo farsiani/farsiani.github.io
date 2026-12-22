@@ -35,3 +35,6 @@ Made by Farshad.
 
 ## Dum & Tak tab
 `/drum/` is Dum & Tak (تُم و تَک), a call-and-response rhythm game on a daf (the twelfth tab). The fox plays a short drum phrase; Maman plays it back, tapping the middle of the daf for Dum and the edge for Tak. Ten lessons named after Iranian cities (Shiraz to Qazvin) add Tak, quick pairs, longer and six-eight phrases, and finally play by ear. Timing is judged on the gaps between her own taps, so phone sound delay does not matter. All sounds are synthesized in the browser (no audio files). Progress is stored on the device (`drum.v1.*`). Cocoa and brass theme.
+
+## The fox (Fox-01)
+`fox.js` is shared by every page and picks the drawings in `img/fox/`: big faces in three kinds of neckwear that change daily (`f/<face>-n|s|b.webp`), full figures and costumes (`<name>.webp`) and looping animations (`a/<name>.webp`). The front page shows a new costume every day, with special ones for Nowruz and Christmas; each game has its own costume.

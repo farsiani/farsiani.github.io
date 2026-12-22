@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="../img/favicon.png">
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
-<link rel="preload" as="image" href="../img/owl-wave.webp" type="image/webp">
+<link rel="preload" as="image" href="../img/fox/scheming_idea.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@500;600;700;800&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -601,6 +601,7 @@ html[data-sky=night] .apptabs a:nth-child(19){--tab:#E0B07A}html[data-sky=night]
 .apptabs a:nth-child(20){--tab:#6E3C68}.apptabs a:nth-child(21){--tab:#3F4F86}
 html[data-sky=night] .apptabs a:nth-child(20){--tab:#CFA9CC}html[data-sky=night] .apptabs a:nth-child(21){--tab:#8E9FE0}
 </style>
+<script src="../fox.js"></script>
 </head>
 <body>
 <div class="sky" aria-hidden="true"><div class="stars" id="stars"></div><span class="orb"></span><svg class="moon" id="moon" viewBox="-1.1 -1.1 2.2 2.2"></svg></div>
@@ -991,8 +992,8 @@ const SAYS = {
 const FACEOF = { hello: 'happy', place: 'wink', happy: 'excited', lit: 'kind', block: 'kind', marked: 'kind', undo: 'think', xon: 'point', xoff: 'point', stuck: 'surprise', wrong: 'surprise', hintClue: 'point', hintCover: 'point', hintDeep: 'point', hintTap: 'wink', xhelp: 'point' };
 const pickOf = (a) => a[Math.floor(Math.random() * a.length)];
 const SAY = (k) => pickOf(SAYS[lang][k]);
-function face(name) { return '<img src="../img/face-' + name + '.webp" alt="" width="256" height="256" draggable="false">'; }
-function owl(name) { return '<img class="owl owl-' + name + '" src="../img/owl-' + name + '.webp" alt="" width="640" height="640" draggable="false">'; }
+function face(name) { return FOX.face(name); }
+function owl(name) { return FOX.body(name); }
 let sayT = null;
 function sayNow(kind, text) {
   const s = $('#say'), f = $('#cface');
@@ -1343,7 +1344,7 @@ function homeHTML() {
   navTabs() +
   '<div class="home-grid">' +
     '<section class="welcome">' +
-      '<button type="button" class="hero-owl live" id="mascot" aria-label="' + tr('Say hello to the fox', 'سلام به روباه') + '"><span class="halo"></span><span class="oshadow"></span><span class="sw" id="mascotArt">' + owl('wave') + '</span></button>' +
+      '<button type="button" class="hero-owl live" id="mascot" aria-label="' + tr('Say hello to the fox', 'سلام به روباه') + '"><span class="halo"></span><span class="oshadow"></span><span class="sw" id="mascotArt">' + FOX.hero() + '</span></button>' +
       '<h1 class="greet">' + greeting() + tr(', <em>Maman</em>', '، <em>مامان</em>') + '</h1>' +
       '<p class="quip" id="quip">' + pickOf(QUIPS[lang]) + '</p>' +
       '<p class="lede">' + tr('Place lights until every space glows.', 'چراغ بذار تا همهٔ خونه‌ها روشن بشن.') + '</p>' +
@@ -1375,7 +1376,7 @@ function mountHome() {
     const q = $('#quip'); if (q) { q.textContent = pickOf(QUIPS[lang]); q.style.animation = 'none'; void q.offsetWidth; q.style.animation = ''; }
     m.className = 'hero-owl ' + (jn % 2 ? 'hopA' : 'hopB');
     clearTimeout(wT);
-    wT = setTimeout(function () { const a = $('#mascotArt'); if (view === 'home' && a) { a.innerHTML = owl('wave'); m.className = 'hero-owl live'; } }, 1500);
+    wT = setTimeout(function () { const a = $('#mascotArt'); if (view === 'home' && a) { a.innerHTML = FOX.hero(); m.className = 'hero-owl live'; } }, 3000);
   });
 }
 function levelHTML(lv) {
@@ -1421,7 +1422,7 @@ window.addEventListener('hashchange', route);
 window.addEventListener('pagehide', saveGame);
 document.addEventListener('visibilitychange', function () { if (!document.hidden) { applySky(); lastTick = Date.now(); } else saveGame(); });
 setInterval(function () { const before = document.documentElement.getAttribute('data-sky'); applySky(); if (view === 'home' && before !== document.documentElement.getAttribute('data-sky')) mountHome(); }, 60000);
-['happy', 'wink', 'kind', 'point', 'think', 'cheer', 'excited', 'surprise'].forEach(function (n) { const a = new Image(); a.src = '../img/face-' + n + '.webp'; });
+FOX.warm();
 applyLang();
 if ('serviceWorker' in navigator && location.protocol === 'https:' && location.hostname.indexOf('github.io') > 0) { window.addEventListener('load', function () { navigator.serviceWorker.register('../sw.js', { scope: '../' }).catch(function () {}); }); }
 applySky();

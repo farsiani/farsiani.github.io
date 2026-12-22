@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="../img/favicon.png">
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
-<link rel="preload" as="image" href="../img/owl-wave.webp" type="image/webp">
+<link rel="preload" as="image" href="../img/fox/superhero.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@500;600;700;800&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -758,6 +758,7 @@ html[data-sky=night] .apptabs a:nth-child(19){--tab:#E0B07A}html[data-sky=night]
 .apptabs a:nth-child(20){--tab:#6E3C68}.apptabs a:nth-child(21){--tab:#3F4F86}
 html[data-sky=night] .apptabs a:nth-child(20){--tab:#CFA9CC}html[data-sky=night] .apptabs a:nth-child(21){--tab:#8E9FE0}
 </style>
+<script src="../fox.js"></script>
 </head>
 <body>
 <div class="sky" aria-hidden="true"><div class="stars" id="stars"></div><span class="orb"></span><svg class="moon" id="moon" viewBox="-1.1 -1.1 2.2 2.2"></svg></div>
@@ -999,12 +1000,12 @@ const FACE = { hello: 'happy', good: 'wink', big: 'excited', stuck: 'kind', undo
 const pickOf = (a) => a[Math.floor(Math.random() * a.length)];
 const SAY = (k) => pickOf(SAYS[lang][k]);
 let owlT = null, sayN = 0, jumpN = 0;
-function owl(name) { return '<img class="owl owl-' + name + '" src="../img/owl-' + name + '.webp" alt="" width="640" height="640" draggable="false" decoding="async">'; }
-function face(name) { return '<img class="owl" src="../img/face-' + name + '.webp" alt="" width="256" height="256" draggable="false" decoding="async">'; }
+function owl(name) { return FOX.body(name); }
+function face(name) { return FOX.face(name); }
 function drawCoach(name, hop) {
   const el = $('#cowl');
   if (!el) return;
-  el.innerHTML = '<div class="mini sw">' + face(name) + '</div><div class="full sw">' + owl(name) + '</div>';
+  el.innerHTML = '<div class="mini sw">' + face(name) + '</div><div class="full sw">' + face(name) + '</div>';
   el.className = 'cowl ' + (hop ? (sayN % 2 ? 'hopA' : 'hopB') : 'live swap');
 }
 function sayNow(kind) {
@@ -1249,7 +1250,7 @@ function homeHTML() {
   navTabs() +
   '<div class="home-grid tenhome">' +
     '<section class="welcome">' +
-      '<button type="button" class="hero-owl live" id="mascot" aria-label="' + tr('Say hello to the fox', 'سلام به روباه') + '"><span class="halo"></span><span class="oshadow"></span><span class="sw" id="mascotArt">' + owl('wave') + '</span></button>' +
+      '<button type="button" class="hero-owl live" id="mascot" aria-label="' + tr('Say hello to the fox', 'سلام به روباه') + '"><span class="halo"></span><span class="oshadow"></span><span class="sw" id="mascotArt">' + FOX.hero() + '</span></button>' +
       '<h1 class="greet">' + greeting() + tr(', <em>Maman</em>', '، <em>مامان</em>') + '</h1>' +
       '<p class="quip" id="quip">' + pickOf(HOMEQ[lang]) + '</p>' +
       '<p class="lede">' + tr('Slide the tiles and merge matching numbers. Can you reach 2048?', 'خونه‌ها رو بلغزون و عددهای مثل هم رو ترکیب کن. می‌تونی به ۲۰۴۸ برسی؟') + '</p>' +
@@ -1283,7 +1284,7 @@ function mountHome() {
     const q = $('#quip'); if (q) { q.textContent = pickOf(HOMEQ[lang]); q.style.animation = 'none'; void q.offsetWidth; q.style.animation = ''; }
     m.className = 'hero-owl ' + (jumpN % 2 ? 'hopA' : 'hopB');
     clearTimeout(winkT);
-    winkT = setTimeout(function () { const a = $('#mascotArt'); if (view === 'home' && a) { a.innerHTML = owl('wave'); m.className = 'hero-owl live'; } }, 1500);
+    winkT = setTimeout(function () { const a = $('#mascotArt'); if (view === 'home' && a) { a.innerHTML = FOX.hero(); m.className = 'hero-owl live'; } }, 3000);
   });
 }
 function route() {
@@ -1294,7 +1295,7 @@ function route() {
 }
 window.addEventListener('hashchange', route);
 window.addEventListener('pagehide', saveGame);
-['happy', 'wink', 'kind', 'point', 'think', 'cheer', 'excited'].forEach(function (n) { const a = new Image(); a.src = '../img/owl-' + n + '.webp'; const b = new Image(); b.src = '../img/face-' + n + '.webp'; });
+FOX.warm();
 applyLang();
 if ('serviceWorker' in navigator && location.protocol === 'https:' && location.hostname.indexOf('github.io') > 0) { window.addEventListener('load', function () { navigator.serviceWorker.register('../sw.js', { scope: '../' }).catch(function () {}); }); }
 applySky();

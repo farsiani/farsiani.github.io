@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="preload" as="image" href="img/owl-wave.webp" type="image/webp">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@500;600;700;800&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -294,7 +294,7 @@ p,h1,h2{text-wrap:pretty}
 /* ===== Games hub ===== */
 .hub{max-width:1080px;margin:0 auto}
 .hub-hero{display:flex;align-items:center;gap:14px;margin:18px 0 18px}
-.hub-fox{position:relative;flex:none;width:92px;height:92px;border-radius:50%;display:block;padding:0}
+.hub-fox{position:relative;flex:none;width:112px;height:112px;border-radius:50%;display:block;padding:0}
 .hub-fox::before{content:"";position:absolute;inset:6% 6% 4%;border-radius:50%;background:radial-gradient(circle at 50% 42%,var(--halo1) 0,var(--halo2) 72%);transition:background 1.2s ease}
 .hub-fox img{position:relative;width:100%;height:100%;object-fit:contain;transition:transform .35s var(--ease)}
 .hub-fox:active img{transform:scale(.94)}
@@ -357,7 +357,7 @@ html[data-sky=night] .hub-resume{box-shadow:inset 0 0 0 1px var(--line)}
 
 @media (min-width:640px){
   .hub-hero{margin:26px 0 24px;gap:20px}
-  .hub-fox{width:118px;height:118px}
+  .hub-fox{width:136px;height:136px}
   .hub-title{font-size:48px}
   [lang=fa] .hub-title{font-size:38px}
   .hub-grid{gap:16px}
@@ -365,7 +365,7 @@ html[data-sky=night] .hub-resume{box-shadow:inset 0 0 0 1px var(--line)}
 @media (min-width:960px){
   .page{padding-top:34px}
   .hub-hero{margin:34px 0 30px;gap:28px}
-  .hub-fox{width:152px;height:152px}
+  .hub-fox{width:176px;height:176px}
   .hub-hi{font-size:14px}
   .hub-title{font-size:62px}
   [lang=fa] .hub-title{font-size:48px}
@@ -391,7 +391,7 @@ html[data-sky=night] .hub-resume{box-shadow:inset 0 0 0 1px var(--line)}
   .sky .orb{top:74px;inset-inline-end:auto;inset-inline-start:calc(50% + 130px)}
 }
 @media (max-width:359px){
-  .hub-hero{gap:10px}.hub-fox{width:74px;height:74px}.hub-title{font-size:30px}[lang=fa] .hub-title{font-size:25px}
+  .hub-hero{gap:10px}.hub-fox{width:88px;height:88px}.hub-title{font-size:30px}[lang=fa] .hub-title{font-size:25px}
   .tile{padding:13px 12px 12px;min-height:206px}.tile .tg{-webkit-line-clamp:3}.tile .nm{font-size:25px}[lang=fa] .tile .nm{font-size:19px}.tile .tg{font-size:11.5px}
 }
 @media (prefers-reduced-motion:reduce){.tile,.pulse,.bob,.spin,.twk,.hub-fox.hop img{animation:none!important}.tile{transition:none}}
@@ -555,6 +555,7 @@ html[data-sky=night] .apptabs a:nth-child(20){--tab:#CFA9CC}html[data-sky=night]
 @media (max-width:600px){.tile.w2.t-triads .art{padding:34px 10px 6px 6px}[dir=rtl] .tile.w2.t-triads .art{padding:40px 8px 8px 14px}.tile.t-triads .art svg{max-width:184px}}
 @media (min-width:960px){.hub-grid .tile.t-triads{grid-column:span 2}.hub-grid .tile.w2.t-triads .meta{max-width:52%}.hub-grid .tile.t-triads .art svg{max-width:200px}.hub-grid .tile.t-persia{grid-column:span 2;min-height:0}.hub-grid .tile.w2.t-persia .art{top:0;left:auto;right:0;height:100%;width:42%;padding:12px 30px 12px 6px}[dir=rtl] .hub-grid .tile.w2.t-persia .art{left:0;right:auto;padding:12px 6px 12px 30px}.hub-grid .tile.w2.t-persia .meta{max-width:56%}}
 </style>
+<script src="fox.js"></script>
 </head>
 <body>
 <div class="sky" aria-hidden="true"><div class="stars" id="stars"></div><span class="orb"></span><svg class="moon" id="moon" viewBox="-1.1 -1.1 2.2 2.2"></svg></div>
@@ -994,7 +995,7 @@ function hubHTML() {
   return '<header class="top"><a class="wordmark" href="./">' + tr('Games <em>for Maman</em>', '\u0628\u0627\u0632\u06CC\u200C\u0647\u0627\u06CC <em>\u0645\u0627\u0645\u0627\u0646</em>') + '</a>' +
     '<div class="tops">' + skyPickHTML() + '<button type="button" class="langbtn" id="langBtn" lang="' + tr('fa', 'en') + '">' + tr('<span class="fa">\u0641\u0627\u0631\u0633\u06CC</span>', 'English') + '</button></div></header>' +
   '<div class="hub">' +
-    '<section class="hub-hero"><button type="button" class="hub-fox" id="fox" aria-label="' + tr('Say hello to the fox', '\u0633\u0644\u0627\u0645 \u0628\u0647 \u0631\u0648\u0628\u0627\u0647') + '"><img src="img/owl-wave.webp" alt="" width="640" height="640" draggable="false"></button>' +
+    '<section class="hub-hero"><button type="button" class="hub-fox" id="fox" aria-label="' + tr('Say hello to the fox', '\u0633\u0644\u0627\u0645 \u0628\u0647 \u0631\u0648\u0628\u0627\u0647') + '">' + FOX.today() + '</button>' +
       '<div><p class="hub-hi">' + greeting() + tr(', Maman', '\u060C \u0645\u0627\u0645\u0627\u0646 \u062C\u0627\u0646') + '</p>' +
       '<h1 class="hub-title">' + tr('Which game <em>today?</em>', '\u0627\u0645\u0631\u0648\u0632 \u06A9\u062F\u0627\u0645 \u0628\u0627\u0632\u06CC\u061F') + '</h1></div></section>' +
     (lg ? '<a class="hub-resume" href="' + lg.href + (lg.k === 'persia' ? '?lang=' + lang : '') + '" style="--c1:' + lg.c1 + ';--c2:' + lg.c2 + '"><i aria-hidden="true">' + lg.art() + '</i><span>' + tr('Pick up where you left off', '\u0627\u062F\u0627\u0645\u0647\u0654 \u0622\u062E\u0631\u06CC\u0646 \u0628\u0627\u0632\u06CC') + '<b>' + tr(lg.n[0], lg.n[1]) + '</b></span>' + chev + '</a>' : '') +
@@ -1007,7 +1008,7 @@ function route() {
   root.innerHTML = '<div class="view">' + hubHTML() + '</div>';
   $('#langBtn').addEventListener('click', function () { setLang(FA() ? 'en' : 'fa'); });
   $('#citySel').addEventListener('change', function (e) { cityKey = e.target.value; Store.set('city', cityKey); applySky(); route(); });
-  $('#fox').addEventListener('click', function () { const f = $('#fox'); f.classList.remove('hop'); void f.offsetWidth; f.classList.add('hop'); });
+  $('#fox').addEventListener('click', function () { const f = $('#fox'); f.classList.remove('hop'); void f.offsetWidth; f.classList.add('hop'); f.innerHTML = FOX.dressUp(); });
   $$('.tile').forEach(function (a) { a.addEventListener('click', function () { Store.set('last', a.getAttribute('data-k')); }); });
 }
 

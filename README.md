@@ -44,3 +44,6 @@ Made by Farshad.
 
 ## Quill tab
 `/quill/` is a daily word puzzle: one hidden five-letter English word a day (word No. 1 is 22 December 2026), six tries, with the meaning in English and Farsi at the end. Past 30 days and endless practice words too. Everything is stored on the device.
+
+## Stamp tab
+`/stamp/` (Stampwork) is a layered-print puzzle: choose an ink, a woodblock and a quarter turn, then press, until the print matches the target. 144 prints in 12 chapters, three fresh prints a day, stars and medals. Every print is checked: it can be solved within par and never in fewer presses.

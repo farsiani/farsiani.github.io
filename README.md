@@ -51,6 +51,9 @@ Made by Farshad.
 ## Shear tab
 `/shear/` is a fair-share puzzle: cut a glazed tile with straight lines so every piece holds the same motifs. 144 tiles in 12 chapters (one to three cuts, twelve tile shapes, medallions, nails and stones), three fresh tiles a day, stars and medals. Every tile is checked by the solver.
 
+## Scribe's Cipher and Falling Type tabs
+`/cipher/`: every number hides a letter; 144 pages with 12 suspects, three a day, free pages. `/falling/`: letters drop into their own columns and print a famous line; 144 lines, three a day, free play. Both in Persian and English, both use `bz/`.
+
 ## Jadval tab
 `/jadval/` is a crossword in two editions, Persian and English: 144 grids each in 12 chapters, three a day and six free sizes. The saffron squares of each grid spell a word that finishes a saying or a line of poetry.
 
